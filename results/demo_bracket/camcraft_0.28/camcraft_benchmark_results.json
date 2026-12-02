@@ -1,0 +1,2078 @@
+{
+  "cli_version": "camcraft-cli 0.28.0 (boa_engine)",
+  "live_mcp_tool_count": 158,
+  "save_post_script_refused_by_default": true,
+  "camcraft_wall_s": 4.4,
+  "camcraft_memory": {
+    "rss_mib": 59.07,
+    "peak_rss_mib": 171.05,
+    "private_mib": 37.73,
+    "peak_pagefile_mib": 208.2
+  },
+  "mcp_calls_count": 50,
+  "import": {
+    "facets": 11402,
+    "model": "demo_bracket",
+    "notes": [
+      "length unit: mm (stated by the file)"
+    ]
+  },
+  "stock": {
+    "stock": {
+      "box": {
+        "dx": 124.0,
+        "dy": 84.0,
+        "dz": 21.0
+      }
+    }
+  },
+  "wcs": {
+    "index": 1,
+    "label": "WCS (G54)",
+    "name": "G54",
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "setup": null,
+    "word": "G54"
+  },
+  "feature_discovery": {
+    "detect_pockets_count": 4,
+    "detect_pockets_summary": [
+      {
+        "area": 19.603222395016004,
+        "depth": 12.0,
+        "floor": "face:0xd186a9d3f62fb41d",
+        "floor_name": "Face 2 of 'demo_bracket'",
+        "floor_z": 8.0,
+        "index": 0,
+        "islands": 0,
+        "kind": "closed_pocket",
+        "min_corner_radius": 2.499999999998801,
+        "open_spans": [],
+        "operation_kind": "2D Pocket",
+        "slot": null,
+        "top_z": 20.0
+      },
+      {
+        "area": 19.603222395016004,
+        "depth": 12.0,
+        "floor": "face:0xd07155644b1eea86",
+        "floor_name": "Face 3 of 'demo_bracket'",
+        "floor_z": 8.0,
+        "index": 1,
+        "islands": 0,
+        "kind": "closed_pocket",
+        "min_corner_radius": 2.499999999997188,
+        "open_spans": [],
+        "operation_kind": "2D Pocket",
+        "slot": null,
+        "top_z": 20.0
+      },
+      {
+        "area": 1478.508077208112,
+        "depth": 8.0,
+        "floor": "face:0xf314c4f9df242b2f",
+        "floor_name": "Face 7 of 'demo_bracket'",
+        "floor_z": 12.0,
+        "index": 2,
+        "islands": 0,
+        "kind": "closed_pocket",
+        "min_corner_radius": 4.999999999977953,
+        "open_spans": [],
+        "operation_kind": "2D Pocket",
+        "slot": null,
+        "top_z": 20.0
+      },
+      {
+        "area": 190.198388802492,
+        "depth": 6.0,
+        "floor": "face:0xe520a8ec66548913",
+        "floor_name": "Face 9 of 'demo_bracket'",
+        "floor_z": 14.0,
+        "index": 3,
+        "islands": 0,
+        "kind": "open_pocket",
+        "min_corner_radius": 0.0,
+        "open_spans": [
+          [
+            [
+              95.0,
+              42.5
+            ],
+            [
+              95.0,
+              37.5
+            ]
+          ],
+          [
+            [
+              120.0,
+              36.0
+            ],
+            [
+              120.0,
+              44.0
+            ]
+          ]
+        ],
+        "operation_kind": "2D Pocket",
+        "slot": null,
+        "top_z": 20.0
+      }
+    ],
+    "detect_holes_count": 0,
+    "detect_holes": [],
+    "chamfer_faces_found": 3,
+    "chamfer_face_areas": [
+      111.72,
+      169.0,
+      169.0
+    ],
+    "outer_bottom_chains_found": 4,
+    "chamfer_outer_chains_found": 3
+  },
+  "tools_created": 7,
+  "ops_created": [
+    "OP1 FACE TOP",
+    "OP2 CLOSED POCKET 50X30",
+    "OP3 OPEN SLOT 25X8",
+    "OP4 OUTER CONTOUR 120X80",
+    "OP5 DRILL 4X 6.6MM THRU",
+    "OP6 DRILL 2X 5.0MM BLIND",
+    "OP8 TOP OUTER CHAMFER 1MM"
+  ],
+  "chamfer_op_info": {
+    "attempted": true,
+    "added": true,
+    "chains_picked": [
+      "chain:0x622afac59eeac29a",
+      "chain:0x9fa79e5ba78bdb81",
+      "chain:0xd31e15f992b2cee3"
+    ],
+    "geometry_pick_chains": true
+  },
+  "generate": {
+    "generated": [
+      {
+        "key": "OP8 TOP OUTER CHAMFER 1MM",
+        "kind": "2D Chamfer",
+        "name": "OP8 TOP OUTER CHAMFER 1MM",
+        "setup": null,
+        "status": "ok"
+      }
+    ]
+  },
+  "verify_initial": {
+    "findings": [
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 134 cuts past the finish surface",
+        "move": 134,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 135 cuts past the finish surface",
+        "move": 135,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 136 cuts past the finish surface",
+        "move": 136,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 137 cuts past the finish surface",
+        "move": 137,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 138 cuts past the finish surface",
+        "move": 138,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 148 cuts past the finish surface",
+        "move": 148,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 149 cuts past the finish surface",
+        "move": 149,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 150 cuts past the finish surface",
+        "move": 150,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 151 cuts past the finish surface",
+        "move": 151,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 152 cuts past the finish surface",
+        "move": 152,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 153 cuts past the finish surface",
+        "move": 153,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 154 cuts past the finish surface",
+        "move": 154,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 155 cuts past the finish surface",
+        "move": 155,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 156 cuts past the finish surface",
+        "move": 156,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 157 cuts past the finish surface",
+        "move": 157,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 158 cuts past the finish surface",
+        "move": 158,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 159 cuts past the finish surface",
+        "move": 159,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 160 cuts past the finish surface",
+        "move": 160,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 161 cuts past the finish surface",
+        "move": 161,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 162 cuts past the finish surface",
+        "move": 162,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 163 cuts past the finish surface",
+        "move": 163,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 164 cuts past the finish surface",
+        "move": 164,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 171 cuts past the finish surface",
+        "move": 171,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 172 cuts past the finish surface",
+        "move": 172,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 173 cuts past the finish surface",
+        "move": 173,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 174 cuts past the finish surface",
+        "move": 174,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 175 cuts past the finish surface",
+        "move": 175,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 176 cuts past the finish surface",
+        "move": 176,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 177 cuts past the finish surface",
+        "move": 177,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 178 cuts past the finish surface",
+        "move": 178,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 179 cuts past the finish surface",
+        "move": 179,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 180 cuts past the finish surface",
+        "move": 180,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 181 cuts past the finish surface",
+        "move": 181,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 182 cuts past the finish surface",
+        "move": 182,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 183 cuts past the finish surface",
+        "move": 183,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 184 cuts past the finish surface",
+        "move": 184,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 185 cuts past the finish surface",
+        "move": 185,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 186 cuts past the finish surface",
+        "move": 186,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 187 cuts past the finish surface",
+        "move": 187,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 194 cuts past the finish surface",
+        "move": 194,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 195 cuts past the finish surface",
+        "move": 195,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 196 cuts past the finish surface",
+        "move": 196,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 197 cuts past the finish surface",
+        "move": 197,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 198 cuts past the finish surface",
+        "move": 198,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 199 cuts past the finish surface",
+        "move": 199,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 200 cuts past the finish surface",
+        "move": 200,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 201 cuts past the finish surface",
+        "move": 201,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 202 cuts past the finish surface",
+        "move": 202,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 203 cuts past the finish surface",
+        "move": 203,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 204 cuts past the finish surface",
+        "move": 204,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 205 cuts past the finish surface",
+        "move": 205,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 206 cuts past the finish surface",
+        "move": 206,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 207 cuts past the finish surface",
+        "move": 207,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 208 cuts past the finish surface",
+        "move": 208,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 209 cuts past the finish surface",
+        "move": 209,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 210 cuts past the finish surface",
+        "move": 210,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 217 cuts past the finish surface",
+        "move": 217,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 218 cuts past the finish surface",
+        "move": 218,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 219 cuts past the finish surface",
+        "move": 219,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 220 cuts past the finish surface",
+        "move": 220,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 221 cuts past the finish surface",
+        "move": 221,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 222 cuts past the finish surface",
+        "move": 222,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 223 cuts past the finish surface",
+        "move": 223,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 224 cuts past the finish surface",
+        "move": 224,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 225 cuts past the finish surface",
+        "move": 225,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 226 cuts past the finish surface",
+        "move": 226,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 227 cuts past the finish surface",
+        "move": 227,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 228 cuts past the finish surface",
+        "move": 228,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 229 cuts past the finish surface",
+        "move": 229,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 230 cuts past the finish surface",
+        "move": 230,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 231 cuts past the finish surface",
+        "move": 231,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 232 cuts past the finish surface",
+        "move": 232,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 233 cuts past the finish surface",
+        "move": 233,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 240 cuts past the finish surface",
+        "move": 240,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 241 cuts past the finish surface",
+        "move": 241,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 242 cuts past the finish surface",
+        "move": 242,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 243 cuts past the finish surface",
+        "move": 243,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 244 cuts past the finish surface",
+        "move": 244,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 245 cuts past the finish surface",
+        "move": 245,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 246 cuts past the finish surface",
+        "move": 246,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 247 cuts past the finish surface",
+        "move": 247,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 248 cuts past the finish surface",
+        "move": 248,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 249 cuts past the finish surface",
+        "move": 249,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 250 cuts past the finish surface",
+        "move": 250,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 251 cuts past the finish surface",
+        "move": 251,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 252 cuts past the finish surface",
+        "move": 252,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 253 cuts past the finish surface",
+        "move": 253,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 254 cuts past the finish surface",
+        "move": 254,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 255 cuts past the finish surface",
+        "move": 255,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 256 cuts past the finish surface",
+        "move": 256,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 263 cuts past the finish surface",
+        "move": 263,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 264 cuts past the finish surface",
+        "move": 264,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 265 cuts past the finish surface",
+        "move": 265,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 266 cuts past the finish surface",
+        "move": 266,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 267 cuts past the finish surface",
+        "move": 267,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 268 cuts past the finish surface",
+        "move": 268,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 269 cuts past the finish surface",
+        "move": 269,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 270 cuts past the finish surface",
+        "move": 270,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 271 cuts past the finish surface",
+        "move": 271,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 272 cuts past the finish surface",
+        "move": 272,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 273 cuts past the finish surface",
+        "move": 273,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 274 cuts past the finish surface",
+        "move": 274,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 275 cuts past the finish surface",
+        "move": 275,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 276 cuts past the finish surface",
+        "move": 276,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 277 cuts past the finish surface",
+        "move": 277,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 278 cuts past the finish surface",
+        "move": 278,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      },
+      {
+        "blocks_post": true,
+        "kind": "gouge",
+        "message": "move 279 cuts past the finish surface",
+        "move": 279,
+        "op": "OP7 THREAD MILL 2X M6X1.0"
+      }
+    ],
+    "gate": {
+      "ok": true,
+      "problems": []
+    },
+    "held_by": [
+      "OP7 THREAD MILL 2X M6X1.0"
+    ],
+    "ok": false,
+    "operations": [
+      {
+        "key": "OP1 FACE TOP",
+        "kind": "Face",
+        "name": "OP1 FACE TOP",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP2 CLOSED POCKET 50X30",
+        "kind": "2D Pocket",
+        "name": "OP2 CLOSED POCKET 50X30",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP3 OPEN SLOT 25X8",
+        "kind": "2D Pocket",
+        "name": "OP3 OPEN SLOT 25X8",
+        "notes": [
+          "entry: the ramp's chord is blocked - axial dive on the floor instead at (100.917, 39.460)"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP4 OUTER CONTOUR 120X80",
+        "kind": "2D Contour",
+        "name": "OP4 OUTER CONTOUR 120X80",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP5 DRILL 4X 6.6MM THRU",
+        "kind": "Drill",
+        "name": "OP5 DRILL 4X 6.6MM THRU",
+        "notes": [
+          "through holes run 4.483 mm past the part bottom (Break-through 2.500 mm from the full diameter, plus the 1.983 mm drill point), the deepest to Z-4.483",
+          "Break-through below stock: the through hole at (10.000, 10.000) runs to Z-4.483, 4.483 mm under the stock bottom Z0.000 - whatever the stock sits on is cut there; model the parallels, spoil board or fixture under it so the fixture laws judge it, or lower the Break-through"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP6 DRILL 2X 5.0MM BLIND",
+        "kind": "Drill",
+        "name": "OP6 DRILL 2X 5.0MM BLIND",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP7 THREAD MILL 2X M6X1.0",
+        "kind": "Thread",
+        "name": "OP7 THREAD MILL 2X M6X1.0",
+        "setup": null,
+        "status": "ok",
+        "warnings": [
+          "move 134 cuts past the finish surface",
+          "move 135 cuts past the finish surface",
+          "move 136 cuts past the finish surface",
+          "move 137 cuts past the finish surface",
+          "move 138 cuts past the finish surface",
+          "move 148 cuts past the finish surface",
+          "move 149 cuts past the finish surface",
+          "move 150 cuts past the finish surface",
+          "move 151 cuts past the finish surface",
+          "move 152 cuts past the finish surface",
+          "move 153 cuts past the finish surface",
+          "move 154 cuts past the finish surface",
+          "move 155 cuts past the finish surface",
+          "move 156 cuts past the finish surface",
+          "move 157 cuts past the finish surface",
+          "move 158 cuts past the finish surface",
+          "move 159 cuts past the finish surface",
+          "move 160 cuts past the finish surface",
+          "move 161 cuts past the finish surface",
+          "move 162 cuts past the finish surface",
+          "move 163 cuts past the finish surface",
+          "move 164 cuts past the finish surface",
+          "move 171 cuts past the finish surface",
+          "move 172 cuts past the finish surface",
+          "move 173 cuts past the finish surface",
+          "move 174 cuts past the finish surface",
+          "move 175 cuts past the finish surface",
+          "move 176 cuts past the finish surface",
+          "move 177 cuts past the finish surface",
+          "move 178 cuts past the finish surface",
+          "move 179 cuts past the finish surface",
+          "move 180 cuts past the finish surface",
+          "move 181 cuts past the finish surface",
+          "move 182 cuts past the finish surface",
+          "move 183 cuts past the finish surface",
+          "move 184 cuts past the finish surface",
+          "move 185 cuts past the finish surface",
+          "move 186 cuts past the finish surface",
+          "move 187 cuts past the finish surface",
+          "move 194 cuts past the finish surface",
+          "move 195 cuts past the finish surface",
+          "move 196 cuts past the finish surface",
+          "move 197 cuts past the finish surface",
+          "move 198 cuts past the finish surface",
+          "move 199 cuts past the finish surface",
+          "move 200 cuts past the finish surface",
+          "move 201 cuts past the finish surface",
+          "move 202 cuts past the finish surface",
+          "move 203 cuts past the finish surface",
+          "move 204 cuts past the finish surface",
+          "move 205 cuts past the finish surface",
+          "move 206 cuts past the finish surface",
+          "move 207 cuts past the finish surface",
+          "move 208 cuts past the finish surface",
+          "move 209 cuts past the finish surface",
+          "move 210 cuts past the finish surface",
+          "move 217 cuts past the finish surface",
+          "move 218 cuts past the finish surface",
+          "move 219 cuts past the finish surface",
+          "move 220 cuts past the finish surface",
+          "move 221 cuts past the finish surface",
+          "move 222 cuts past the finish surface",
+          "move 223 cuts past the finish surface",
+          "move 224 cuts past the finish surface",
+          "move 225 cuts past the finish surface",
+          "move 226 cuts past the finish surface",
+          "move 227 cuts past the finish surface",
+          "move 228 cuts past the finish surface",
+          "move 229 cuts past the finish surface",
+          "move 230 cuts past the finish surface",
+          "move 231 cuts past the finish surface",
+          "move 232 cuts past the finish surface",
+          "move 233 cuts past the finish surface",
+          "move 240 cuts past the finish surface",
+          "move 241 cuts past the finish surface",
+          "move 242 cuts past the finish surface",
+          "move 243 cuts past the finish surface",
+          "move 244 cuts past the finish surface",
+          "move 245 cuts past the finish surface",
+          "move 246 cuts past the finish surface",
+          "move 247 cuts past the finish surface",
+          "move 248 cuts past the finish surface",
+          "move 249 cuts past the finish surface",
+          "move 250 cuts past the finish surface",
+          "move 251 cuts past the finish surface",
+          "move 252 cuts past the finish surface",
+          "move 253 cuts past the finish surface",
+          "move 254 cuts past the finish surface",
+          "move 255 cuts past the finish surface",
+          "move 256 cuts past the finish surface",
+          "move 263 cuts past the finish surface",
+          "move 264 cuts past the finish surface",
+          "move 265 cuts past the finish surface",
+          "move 266 cuts past the finish surface",
+          "move 267 cuts past the finish surface",
+          "move 268 cuts past the finish surface",
+          "move 269 cuts past the finish surface",
+          "move 270 cuts past the finish surface",
+          "move 271 cuts past the finish surface",
+          "move 272 cuts past the finish surface",
+          "move 273 cuts past the finish surface",
+          "move 274 cuts past the finish surface",
+          "move 275 cuts past the finish surface",
+          "move 276 cuts past the finish surface",
+          "move 277 cuts past the finish surface",
+          "move 278 cuts past the finish surface",
+          "move 279 cuts past the finish surface"
+        ]
+      },
+      {
+        "key": "OP8 TOP OUTER CHAMFER 1MM",
+        "kind": "2D Chamfer",
+        "name": "OP8 TOP OUTER CHAMFER 1MM",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      }
+    ]
+  },
+  "dropped_for_verify": [
+    {
+      "op": "OP7 THREAD MILL 2X M6X1.0",
+      "blocking_findings_count": 107,
+      "sample": [
+        {
+          "blocks_post": true,
+          "kind": "gouge",
+          "message": "move 134 cuts past the finish surface",
+          "move": 134,
+          "op": "OP7 THREAD MILL 2X M6X1.0"
+        },
+        {
+          "blocks_post": true,
+          "kind": "gouge",
+          "message": "move 135 cuts past the finish surface",
+          "move": 135,
+          "op": "OP7 THREAD MILL 2X M6X1.0"
+        },
+        {
+          "blocks_post": true,
+          "kind": "gouge",
+          "message": "move 136 cuts past the finish surface",
+          "move": 136,
+          "op": "OP7 THREAD MILL 2X M6X1.0"
+        }
+      ]
+    }
+  ],
+  "verify_final": {
+    "findings": [],
+    "gate": {
+      "ok": true,
+      "problems": []
+    },
+    "held_by": [],
+    "ok": true,
+    "operations": [
+      {
+        "key": "OP1 FACE TOP",
+        "kind": "Face",
+        "name": "OP1 FACE TOP",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP2 CLOSED POCKET 50X30",
+        "kind": "2D Pocket",
+        "name": "OP2 CLOSED POCKET 50X30",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP3 OPEN SLOT 25X8",
+        "kind": "2D Pocket",
+        "name": "OP3 OPEN SLOT 25X8",
+        "notes": [
+          "entry: the ramp's chord is blocked - axial dive on the floor instead at (100.917, 39.460)"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP4 OUTER CONTOUR 120X80",
+        "kind": "2D Contour",
+        "name": "OP4 OUTER CONTOUR 120X80",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP5 DRILL 4X 6.6MM THRU",
+        "kind": "Drill",
+        "name": "OP5 DRILL 4X 6.6MM THRU",
+        "notes": [
+          "through holes run 4.483 mm past the part bottom (Break-through 2.500 mm from the full diameter, plus the 1.983 mm drill point), the deepest to Z-4.483",
+          "Break-through below stock: the through hole at (10.000, 10.000) runs to Z-4.483, 4.483 mm under the stock bottom Z0.000 - whatever the stock sits on is cut there; model the parallels, spoil board or fixture under it so the fixture laws judge it, or lower the Break-through"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP6 DRILL 2X 5.0MM BLIND",
+        "kind": "Drill",
+        "name": "OP6 DRILL 2X 5.0MM BLIND",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP8 TOP OUTER CHAMFER 1MM",
+        "kind": "2D Chamfer",
+        "name": "OP8 TOP OUTER CHAMFER 1MM",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      }
+    ]
+  },
+  "saved_pngs": {
+    "iso_toolpaths": {
+      "path": "results/demo_bracket/camcraft_0.28/camcraft_toolpaths.png",
+      "bytes": 34721,
+      "meta": {
+        "cell": 0.3125,
+        "clean": false,
+        "gouge": {
+          "cells": 0,
+          "max": 0.0,
+          "max_at": null,
+          "volume": 0.0
+        },
+        "image": {
+          "height": 768,
+          "png_bytes": 34721,
+          "stock_pixels": 211448,
+          "toolpath": true,
+          "view": "iso",
+          "width": 1024
+        },
+        "judged_cells": 96908,
+        "legend": {
+          "clean": "blue-grey",
+          "gouge": "red",
+          "rest": "amber",
+          "unjudged": "lilac"
+        },
+        "rest": {
+          "cells": 559,
+          "max": 6.0,
+          "max_at": [
+            95.03125,
+            36.28125,
+            20.0
+          ],
+          "top_bounds": {
+            "max": [
+              119.875,
+              43.9375,
+              20.0
+            ],
+            "min": [
+              22.375,
+              36.125,
+              0.0
+            ]
+          },
+          "volume": 131.30992662364696
+        },
+        "stock_bounds": {
+          "max": [
+            119.875,
+            79.875,
+            20.0
+          ],
+          "min": [
+            -0.125,
+            -0.125,
+            0.0
+          ]
+        },
+        "tolerance": 0.01
+      }
+    },
+    "top_deviation": {
+      "path": "results/demo_bracket/camcraft_0.28/camcraft_stock_top.png",
+      "bytes": 4688,
+      "meta": {
+        "cell": 0.3125,
+        "clean": false,
+        "gouge": {
+          "cells": 0,
+          "max": 0.0,
+          "max_at": null,
+          "volume": 0.0
+        },
+        "image": {
+          "height": 768,
+          "png_bytes": 4688,
+          "stock_pixels": 533502,
+          "toolpath": false,
+          "view": "top",
+          "width": 1024
+        },
+        "judged_cells": 96908,
+        "legend": {
+          "clean": "blue-grey",
+          "gouge": "red",
+          "rest": "amber",
+          "unjudged": "lilac"
+        },
+        "rest": {
+          "cells": 559,
+          "max": 6.0,
+          "max_at": [
+            95.03125,
+            36.28125,
+            20.0
+          ],
+          "top_bounds": {
+            "max": [
+              119.875,
+              43.9375,
+              20.0
+            ],
+            "min": [
+              22.375,
+              36.125,
+              0.0
+            ]
+          },
+          "volume": 131.30992662364696
+        },
+        "stock_bounds": {
+          "max": [
+            119.875,
+            79.875,
+            20.0
+          ],
+          "min": [
+            -0.125,
+            -0.125,
+            0.0
+          ]
+        },
+        "tolerance": 0.01
+      }
+    }
+  },
+  "camproj": {
+    "path": "results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.camproj",
+    "bytes": 4357714,
+    "res": {
+      "path": "results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.camproj"
+    }
+  },
+  "post": {
+    "files": [
+      "results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.nc"
+    ],
+    "lines": 761,
+    "ops": 7,
+    "path": "results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.nc"
+  },
+  "nc_check": {
+    "ok": false,
+    "errors": 12,
+    "warnings": 0,
+    "issues": [
+      {
+        "line": 191,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 355,
+        "severity": "error",
+        "message": "Rapid plunge to Z16.0000, below the stock top 21.0"
+      },
+      {
+        "line": 383,
+        "severity": "error",
+        "message": "Rapid plunge to Z18.0000, below the stock top 21.0"
+      },
+      {
+        "line": 552,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 574,
+        "severity": "error",
+        "message": "Rapid plunge to Z17.0000, below the stock top 21.0"
+      },
+      {
+        "line": 581,
+        "severity": "error",
+        "message": "Rapid plunge to Z19.0000, below the stock top 21.0"
+      },
+      {
+        "line": 692,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 698,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 704,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 710,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 726,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      },
+      {
+        "line": 732,
+        "severity": "error",
+        "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+      }
+    ],
+    "program_number": "01001",
+    "lines": 761,
+    "feed_moves": 600,
+    "rapid_moves": 77,
+    "extents": {
+      "min": [
+        -27.0,
+        -5.695,
+        -4.483
+      ],
+      "max": [
+        147.0,
+        85.0,
+        50.0
+      ]
+    },
+    "tools": [
+      {
+        "tool": 1,
+        "h": [
+          1
+        ],
+        "d": [],
+        "min_z": 20.0,
+        "max_z": 20.0,
+        "feeds": [
+          400.0,
+          2100.0
+        ],
+        "rpm": [
+          2800.0
+        ],
+        "first_line": 7
+      },
+      {
+        "tool": 2,
+        "h": [
+          2
+        ],
+        "d": [],
+        "min_z": 0.0,
+        "max_z": 20.0,
+        "feeds": [
+          600.0,
+          2400.0
+        ],
+        "rpm": [
+          10000.0
+        ],
+        "first_line": 601
+      },
+      {
+        "tool": 3,
+        "h": [
+          3
+        ],
+        "d": [],
+        "min_z": 12.0,
+        "max_z": 21.0,
+        "feeds": [
+          450.0,
+          1800.0
+        ],
+        "rpm": [
+          12000.0
+        ],
+        "first_line": 23
+      },
+      {
+        "tool": 4,
+        "h": [
+          4
+        ],
+        "d": [],
+        "min_z": -4.483,
+        "max_z": 20.0,
+        "feeds": [
+          1910.0
+        ],
+        "rpm": [
+          9650.0
+        ],
+        "first_line": 686
+      },
+      {
+        "tool": 5,
+        "h": [
+          5
+        ],
+        "d": [],
+        "min_z": 8.0,
+        "max_z": 20.0,
+        "feeds": [
+          1800.0
+        ],
+        "rpm": [
+          12000.0
+        ],
+        "first_line": 720
+      },
+      {
+        "tool": 7,
+        "h": [
+          7
+        ],
+        "d": [],
+        "min_z": 19.0,
+        "max_z": 19.0,
+        "feeds": [
+          400.0,
+          1200.0
+        ],
+        "rpm": [
+          10000.0
+        ],
+        "first_line": 742
+      }
+    ],
+    "note": "A review aid, not a simulation: it does not know the part, the stock shape or the fixture. Verify in simulation.",
+    "path": "results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.nc"
+  },
+  "gcode_diagnostics": {
+    "nc_lines": 761,
+    "nc_bytes": 21004,
+    "warnings": [],
+    "tool_changes": 7,
+    "cycle_time_millbill_est": {
+      "cutting_min": 2.98,
+      "rapid_min": 0.11,
+      "tool_change_min": 0.58,
+      "total_min": 3.68,
+      "feed_length_mm": 5403.7,
+      "rapid_length_mm": 2714.8
+    },
+    "ops": [
+      {
+        "name": "T1",
+        "tool": 1,
+        "moves": 6,
+        "cut_moves": 4,
+        "rapid_moves": 2,
+        "cycles": 0,
+        "z_min_mm": 20.0,
+        "z_max_mm": 50.0
+      },
+      {
+        "name": "T3",
+        "tool": 3,
+        "moves": 1031,
+        "cut_moves": 1012,
+        "rapid_moves": 19,
+        "cycles": 0,
+        "z_min_mm": 12.0,
+        "z_max_mm": 50.0
+      },
+      {
+        "name": "T3",
+        "tool": 3,
+        "moves": 69,
+        "cut_moves": 52,
+        "rapid_moves": 17,
+        "cycles": 0,
+        "z_min_mm": 14.0,
+        "z_max_mm": 50.0
+      },
+      {
+        "name": "T2",
+        "tool": 2,
+        "moves": 1161,
+        "cut_moves": 1145,
+        "rapid_moves": 16,
+        "cycles": 0,
+        "z_min_mm": 0.0,
+        "z_max_mm": 50.0
+      },
+      {
+        "name": "T4",
+        "tool": 4,
+        "moves": 25,
+        "cut_moves": 4,
+        "rapid_moves": 21,
+        "cycles": 4,
+        "z_min_mm": -4.483,
+        "z_max_mm": 50.0
+      },
+      {
+        "name": "T5",
+        "tool": 5,
+        "moves": 13,
+        "cut_moves": 2,
+        "rapid_moves": 11,
+        "cycles": 2,
+        "z_min_mm": 8.0,
+        "z_max_mm": 50.0
+      },
+      {
+        "name": "T7",
+        "tool": 7,
+        "moves": 11,
+        "cut_moves": 6,
+        "rapid_moves": 5,
+        "cycles": 0,
+        "z_min_mm": 19.0,
+        "z_max_mm": 50.0
+      }
+    ]
+  },
+  "millbill_600k_exact_std": {
+    "setup_info": {
+      "up": "+Z",
+      "gcode": "results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.nc",
+      "moves": 2316,
+      "ops": 7,
+      "skipped_ops": [],
+      "dropped_ops": [],
+      "warnings": [],
+      "tools": 6,
+      "index_cells": 8208,
+      "index_entries": 88599,
+      "build_s": 2.3
+    },
+    "stats": {
+      "surface_within_tol_pct": 99.35,
+      "surface_within_tol_pct_excl_expected": 99.48,
+      "surface_within_band_pct": 99.35,
+      "band_pct": 0.0,
+      "band_factor": 1.05,
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "samples_on": "brep",
+      "surface_mm2": 30207.0,
+      "excess_cm3": 0.472,
+      "gouge_cm3": 0.003,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 20.0,
+      "excess_area_pct": 0.65,
+      "gouge_area_pct": 0.0,
+      "raw_gouge_cm3": 0.003,
+      "raw_gouge_area_pct": 0.0,
+      "expected_deviation_cm3": 0.0,
+      "expected_deviation_area_pct": 0.0,
+      "expected_deviation_kind": "authorized edge break; causal ablation bounded by specified width",
+      "probe_cap_mm": 20.0,
+      "metric": "exact"
+    },
+    "feature_residuals": [
+      {
+        "group": "pocket_or_slot_wall",
+        "face_count": 11,
+        "face_ids": [
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "area_mm2": 1370.7,
+        "within_tol_pct": 97.23,
+        "excess_area_pct": 2.77,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.1576,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "hole_wall",
+        "face_count": 5,
+        "face_ids": [
+          10,
+          11,
+          12,
+          13,
+          20
+        ],
+        "area_mm2": 1847.26,
+        "within_tol_pct": 98.83,
+        "excess_area_pct": 1.17,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.1009,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "outer_wall",
+        "face_count": 6,
+        "face_ids": [
+          1,
+          2,
+          5,
+          6,
+          14,
+          16
+        ],
+        "area_mm2": 7931.0,
+        "within_tol_pct": 98.98,
+        "excess_area_pct": 1.02,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0994,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "pocket_or_slot_floor",
+        "face_count": 2,
+        "face_ids": [
+          15,
+          31
+        ],
+        "area_mm2": 1668.72,
+        "within_tol_pct": 98.99,
+        "excess_area_pct": 1.01,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0846,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "blind_hole_floor",
+        "face_count": 2,
+        "face_ids": [
+          29,
+          30
+        ],
+        "area_mm2": 39.27,
+        "within_tol_pct": 0.26,
+        "excess_area_pct": 99.74,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 1.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0298,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "top_face",
+        "face_count": 1,
+        "face_ids": [
+          8
+        ],
+        "area_mm2": 7437.16,
+        "within_tol_pct": 100.0,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 20.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.003
+      },
+      {
+        "group": "top_chamfer",
+        "face_count": 3,
+        "face_ids": [
+          3,
+          7,
+          9
+        ],
+        "area_mm2": 449.72,
+        "within_tol_pct": 100.0,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "bottom_face",
+        "face_count": 1,
+        "face_ids": [
+          4
+        ],
+        "area_mm2": 9463.15,
+        "within_tol_pct": 100.0,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0
+      }
+    ],
+    "recommended_repairs": [
+      {
+        "action": "inspect_or_re_machine",
+        "feature_group": "blind_hole_floor",
+        "reason": "blind_hole_floor has 99.74% excess area (max 1.0 mm, 0.0298 cm3)",
+        "face_ids": [
+          29,
+          30
+        ]
+      }
+    ],
+    "top_faces_by_deviation": [
+      {
+        "face_id": 18,
+        "group": "pocket_or_slot_wall",
+        "area_mm2": 141.37,
+        "within_tol_pct": 85.86,
+        "excess_area_pct": 14.14,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.1073,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.2312,
+          -0.0006,
+          0.0
+        ],
+        "bbox_min_mm": [
+          92.5,
+          37.5,
+          8.0
+        ],
+        "bbox_max_mm": [
+          97.5,
+          42.5,
+          19.997
+        ]
+      },
+      {
+        "face_id": 20,
+        "group": "hole_wall",
+        "area_mm2": 188.5,
+        "within_tol_pct": 88.54,
+        "excess_area_pct": 11.46,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.1009,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0183,
+          -0.014,
+          0.0
+        ],
+        "bbox_min_mm": [
+          22.5,
+          37.5,
+          8.001
+        ],
+        "bbox_max_mm": [
+          27.5,
+          42.5,
+          19.999
+        ]
+      },
+      {
+        "face_id": 15,
+        "group": "pocket_or_slot_floor",
+        "area_mm2": 190.18,
+        "within_tol_pct": 91.11,
+        "excess_area_pct": 8.89,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0846,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          95.003,
+          36.001,
+          14.0
+        ],
+        "bbox_max_mm": [
+          119.986,
+          43.999,
+          14.0
+        ]
+      },
+      {
+        "face_id": 16,
+        "group": "outer_wall",
+        "area_mm2": 150.0,
+        "within_tol_pct": 73.15,
+        "excess_area_pct": 26.85,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0529,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.004,
+          44.0,
+          14.001
+        ],
+        "bbox_max_mm": [
+          119.998,
+          44.0,
+          20.0
+        ]
+      },
+      {
+        "face_id": 14,
+        "group": "outer_wall",
+        "area_mm2": 150.0,
+        "within_tol_pct": 72.74,
+        "excess_area_pct": 27.26,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0465,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.012,
+          36.0,
+          14.0
+        ],
+        "bbox_max_mm": [
+          119.998,
+          36.0,
+          20.0
+        ]
+      },
+      {
+        "face_id": 17,
+        "group": "pocket_or_slot_wall",
+        "area_mm2": 9.0,
+        "within_tol_pct": 0.0,
+        "excess_area_pct": 100.0,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0251,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.0,
+          42.503,
+          14.002
+        ],
+        "bbox_max_mm": [
+          95.0,
+          43.991,
+          19.949
+        ]
+      },
+      {
+        "face_id": 19,
+        "group": "pocket_or_slot_wall",
+        "area_mm2": 9.0,
+        "within_tol_pct": 0.0,
+        "excess_area_pct": 100.0,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0251,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.0,
+          36.017,
+          14.034
+        ],
+        "bbox_max_mm": [
+          95.0,
+          37.496,
+          19.972
+        ]
+      },
+      {
+        "face_id": 29,
+        "group": "blind_hole_floor",
+        "area_mm2": 19.63,
+        "within_tol_pct": 0.26,
+        "excess_area_pct": 99.74,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 1.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.015,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          92.552,
+          37.611,
+          8.0
+        ],
+        "bbox_max_mm": [
+          97.475,
+          42.424,
+          8.0
+        ]
+      },
+      {
+        "face_id": 30,
+        "group": "blind_hole_floor",
+        "area_mm2": 19.63,
+        "within_tol_pct": 0.26,
+        "excess_area_pct": 99.74,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 1.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0149,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          22.547,
+          37.565,
+          8.0
+        ],
+        "bbox_max_mm": [
+          27.478,
+          42.428,
+          8.0
+        ]
+      }
+    ]
+  },
+  "millbill_600k_exact_incl_thread": null
+}

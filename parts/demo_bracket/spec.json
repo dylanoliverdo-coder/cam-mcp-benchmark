@@ -1,0 +1,100 @@
+{
+  "part_name": "demo_bracket",
+  "step_file": "parts/demo_bracket/demo_bracket.step",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "source": "kulibinai/millbill (MIT License; Savrasov et al., arXiv:2611.22565)",
+  "material": "AL6061-T6",
+  "units": "mm",
+  "envelope_mm": {
+    "min": [0.0, 0.0, 0.0],
+    "max": [120.0, 80.0, 20.0],
+    "size": [120.0, 80.0, 20.0]
+  },
+  "part_volume_mm3": 175663.06,
+  "part_surface_area_mm2": 30206.98,
+  "brep_faces": 31,
+  "stock_blank_mm": {
+    "min": [-2.0, -2.0, 0.0],
+    "max": [122.0, 82.0, 21.0],
+    "allowances_mm": {
+      "xy_per_side": 2.0,
+      "top_z": 1.0,
+      "bottom_z": 0.0
+    }
+  },
+  "evaluation": {
+    "metric": "millbill_exact_brep_swept_volume",
+    "tol_mm": 0.1,
+    "band_factor": 1.05,
+    "samples": 600000,
+    "arc_tol_mm": 0.0005,
+    "probe_cap_mm": 20.0,
+    "rapids": "cut"
+  },
+  "features": [
+    {
+      "id": "F01-F02-F05-F06",
+      "type": "through_holes",
+      "count": 4,
+      "diameter_mm": 6.6,
+      "depth_mm": 20.0,
+      "positions_mm": [
+        [10.0, 10.0, 20.0],
+        [10.0, 70.0, 20.0],
+        [110.0, 10.0, 20.0],
+        [110.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "id": "F03-F04",
+      "type": "blind_holes_thread_candidates",
+      "count": 2,
+      "diameter_mm": 5.0,
+      "depth_mm": 12.0,
+      "floor_z_mm": 8.0,
+      "thread_callout": "M6x1.0",
+      "positions_mm": [
+        [25.0, 40.0, 20.0],
+        [95.0, 40.0, 20.0]
+      ]
+    },
+    {
+      "id": "F07",
+      "type": "planar_top_face",
+      "z_mm": 20.0,
+      "area_mm2": 7437.16
+    },
+    {
+      "id": "F08",
+      "type": "open_slot",
+      "bbox_xy_mm": [95.0, 36.0, 120.0, 44.0],
+      "size_mm": [25.0, 8.0],
+      "depth_mm": 6.0,
+      "floor_z_mm": 14.0,
+      "corner_radius_mm": 0.0
+    },
+    {
+      "id": "F09",
+      "type": "closed_pocket",
+      "bbox_xy_mm": [35.0, 25.0, 85.0, 55.0],
+      "size_mm": [50.0, 30.0],
+      "depth_mm": 8.0,
+      "floor_z_mm": 12.0,
+      "corner_radius_mm": 5.0
+    },
+    {
+      "id": "F10-F11-F12",
+      "type": "top_outer_chamfers",
+      "count": 3,
+      "width_mm": 1.0,
+      "angle_deg": 45.0,
+      "edges": ["X=0 (Y=0..80)", "Y=0 (X=0..120)", "Y=80 (X=0..120)"],
+      "z_range_mm": [19.0, 20.0]
+    },
+    {
+      "id": "F13",
+      "type": "outer_profile",
+      "size_mm": [120.0, 80.0, 20.0]
+    }
+  ]
+}

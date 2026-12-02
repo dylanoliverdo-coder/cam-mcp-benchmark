@@ -1,0 +1,107 @@
+{
+  "part": "parts/demo_bracket/demo_bracket.step",
+  "scorer": "MillBill 600,000-point exact swept-volume surface_metric (tolerance 0.20 mm)",
+  "source_project": "https://github.com/kulibinai/millbill",
+  "saved_runs": [
+    {
+      "session": "20261127_150443_demo_bracket",
+      "model": "nemotron-3.5-bolt-e4b",
+      "mode": "deterministic",
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "stock_bbox": [
+        -2.0,
+        -2.0,
+        0.0,
+        122.0,
+        82.0,
+        21.0
+      ],
+      "surface_within_tol_pct": 90.63,
+      "surface_within_tol_pct_excl_expected": 90.76,
+      "band_pct": 0.03,
+      "excess_area_pct": 8.87,
+      "gouge_area_pct": 0.5,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 20.0,
+      "excess_cm3": 27.624,
+      "gouge_cm3": 0.03,
+      "cycle_time_min": 6.33
+    },
+    {
+      "session": "20261127_150915_demo_bracket",
+      "model": "nemotron-3.5-bolt-e4b",
+      "mode": "parallel",
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "stock_bbox": [
+        -2.0,
+        -2.0,
+        0.0,
+        122.0,
+        82.0,
+        21.0
+      ],
+      "surface_within_tol_pct": 88.84,
+      "surface_within_tol_pct_excl_expected": 88.97,
+      "band_pct": 0.02,
+      "excess_area_pct": 11.16,
+      "gouge_area_pct": 0.0,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 5.0,
+      "excess_cm3": 29.936,
+      "gouge_cm3": 0.001,
+      "cycle_time_min": 5.86
+    },
+    {
+      "session": "20261127_155542_demo_bracket",
+      "model": "inkling-2-mini",
+      "mode": "parallel",
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "stock_bbox": [
+        -2.0,
+        -2.0,
+        0.0,
+        122.0,
+        82.0,
+        21.0
+      ],
+      "surface_within_tol_pct": 90.63,
+      "surface_within_tol_pct_excl_expected": 90.76,
+      "band_pct": 0.03,
+      "excess_area_pct": 8.87,
+      "gouge_area_pct": 0.5,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 20.0,
+      "excess_cm3": 27.624,
+      "gouge_cm3": 0.03,
+      "cycle_time_min": 6.05
+    },
+    {
+      "session": "20261127_162314_demo_bracket",
+      "model": "inkling-2-mini",
+      "mode": "parallel",
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "stock_bbox": [
+        -2.0,
+        -2.0,
+        0.0,
+        122.0,
+        82.0,
+        21.0
+      ],
+      "surface_within_tol_pct": 90.63,
+      "surface_within_tol_pct_excl_expected": 90.76,
+      "band_pct": 0.03,
+      "excess_area_pct": 8.87,
+      "gouge_area_pct": 0.5,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 20.0,
+      "excess_cm3": 29.696,
+      "gouge_cm3": 0.03,
+      "cycle_time_min": 6.03
+    }
+  ]
+}
