@@ -1,0 +1,17 @@
+{
+  "platform": "windows-x86_64",
+  "version": "camcraft-cli 0.28.0 (boa_engine)",
+  "artifact": "camcraft-cli-0.28.0-benchmark-85e458e2-win-x64.zip",
+  "cli_sha256": "85e458e252675902b02a62caebb916ba519f364e8cbc9a8e8baee11017b2e24c",
+  "post": "Haas",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "nc_sha256": "90c8d67e21046d05c97f66ddec08bc2fe56aa65124955994ddd356ef803f65a1",
+  "asset_sha256": {
+    "assets/machines/3axis-vmc.mch": "e0b355adab580ed91c8be571640efded5a6904fdceab231bcc08c73ac8354bc4",
+    "assets/posts/fanuc.cps": "87ad399b585461cdf467d13ca09cf4894d922323423dd135b6a646f059b16ebc",
+    "assets/posts/haas.cps": "83356933f2c9918a943e73bdde4fd98fd0a78d9bcacf2386cc83bafa93425e27"
+  },
+  "artifact_sha256": "404537b1a3dd12844cd390147fb6c7d7e4df69e8485f4483abc86b88e9323e95",
+  "asset_source_commit": "5273cb01911b53cee87ebbc85fd37f3dd478c6ba",
+  "air_entry_nc_sha256": "40db35f3db147e435862bf1c674daedd3114dadef512c25a1547c86eb84ff3d9"
+}

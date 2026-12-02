@@ -1,0 +1,4 @@
+*.step -text
+*.nc -text whitespace=cr-at-eol,-blank-at-eol
+*.NC -text whitespace=cr-at-eol,-blank-at-eol
+*.ngc -text whitespace=cr-at-eol,-blank-at-eol

@@ -1,0 +1,140 @@
+{
+  "up": "+Z",
+  "translation_mm": [
+    6.661338147750939e-16,
+    6.661338147750939e-16,
+    -0.0
+  ],
+  "operations": [
+    {
+      "step": 2,
+      "label": "02 facing (FM80)",
+      "process": "facing",
+      "tool_number": 1
+    },
+    {
+      "step": 3,
+      "label": "03 pocket_milling (EM20-N3)",
+      "process": "pocket_milling",
+      "tool_number": 2
+    },
+    {
+      "step": 4,
+      "label": "04 profile_milling (EM20-N3)",
+      "process": "profile_milling",
+      "tool_number": 2
+    },
+    {
+      "step": 5,
+      "label": "05 slot_milling (EM6-N3)",
+      "process": "slot_milling",
+      "tool_number": 3
+    },
+    {
+      "step": 10,
+      "label": "10 rest_finishing (EM20-N3)",
+      "process": "surface_finishing",
+      "tool_number": 2
+    },
+    {
+      "step": 6,
+      "label": "06 spot_drilling (SD6)",
+      "process": "spot_drilling",
+      "tool_number": 4
+    },
+    {
+      "step": 7,
+      "label": "07 drilling (DR-C5D)",
+      "process": "drilling",
+      "tool_number": 5
+    },
+    {
+      "step": 8,
+      "label": "08 drilling (DR-C5D)",
+      "process": "drilling",
+      "tool_number": 6
+    },
+    {
+      "step": 9,
+      "label": "09 chamfering (DR-C5D)",
+      "process": "chamfering",
+      "tool_number": 7
+    }
+  ],
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "80 mm 45 deg indexable face mill, 7 inserts",
+      "category": "face_mill",
+      "diameter_mm": 80.0,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 80.0
+      }
+    },
+    {
+      "tool_number": 2,
+      "name": "20 mm 3-flute carbide endmill, polished/ZrN (aluminium, copper, plastics)",
+      "category": "endmill",
+      "diameter_mm": 20.0,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 20.0
+      }
+    },
+    {
+      "tool_number": 3,
+      "name": "6 mm 3-flute carbide endmill, polished/ZrN (aluminium, copper, plastics)",
+      "category": "endmill",
+      "diameter_mm": 6.0,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 6.0
+      }
+    },
+    {
+      "tool_number": 4,
+      "name": "6 mm 90 deg NC spot drill, carbide",
+      "category": "spot_drill",
+      "diameter_mm": 6.0,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 6.0,
+        "TipAngle": 90
+      }
+    },
+    {
+      "tool_number": 5,
+      "name": "Solid carbide drill DIN 6537 K (5xD), 140 deg, AlTiN, 3.0-20.0 mm in 0.1 mm steps",
+      "category": "twist_drill",
+      "diameter_mm": 6.6,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 6.6,
+        "TipAngle": 140
+      }
+    },
+    {
+      "tool_number": 6,
+      "name": "Solid carbide drill DIN 6537 K (5xD), 140 deg, AlTiN, 3.0-20.0 mm in 0.1 mm steps",
+      "category": "twist_drill",
+      "diameter_mm": 5.0,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 5.0,
+        "TipAngle": 140
+      }
+    },
+    {
+      "tool_number": 7,
+      "name": "Solid carbide drill DIN 6537 K (5xD), 140 deg, AlTiN, 3.0-20.0 mm in 0.1 mm steps",
+      "category": "twist_drill",
+      "diameter_mm": 6.0,
+      "corner_radius_mm": 0.0,
+      "shape_params": {
+        "Diameter": 6.0,
+        "TipAngle": 140
+      }
+    }
+  ]
+}

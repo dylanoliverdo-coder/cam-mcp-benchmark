@@ -1,7 +1,7 @@
 """Exact MillBill 600,000-point swept-volume evaluator for posted NC programs on demo_bracket.step.
 
-Scores any unmodified G-code program (G20 inch or G21 mm) using MillBill's `exact.workpiece(...)`
-and `verify.surface_metric(...)` against `parts/demo_bracket/demo_bracket.step` and the standard
+Scores a demo-bracket program (G20 inch or G21 mm) using MillBill's `exact.workpiece(...)`
+and `verify.surface_metric(...)` with the supplied CAM setup or the benchmark tool map and the standard
 starting blank box `[-2, -2, 0] .. [122, 82, 21] mm` (`tol = 0.1 mm`, `arc_tol = 0.0005 mm`,
 `rapids = cut`).
 """
@@ -123,6 +123,7 @@ def default_blind_hole_features() -> list[dict[str, Any]]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--nc", type=Path, default=DEFAULT_NC, help="Path to posted NC program (.nc / .NC / .ngc)")
+    ap.add_argument("--setup", type=Path, help="JSON with the run's frame, operation mapping and tool definitions")
     ap.add_argument("--step", type=Path, default=DEFAULT_STEP, help="Path to target STEP file")
     ap.add_argument("--millbill-src", type=Path, default=None, help="Path to millbill/src (or set MILLBILL_SRC env var)")
     ap.add_argument("--cache-dir", type=Path, default=None, help="Optional B-rep sample cache directory")
@@ -133,6 +134,8 @@ def main() -> int:
     ap.add_argument("--sweep-thread-mill", action="store_true", help="Also run physical T6 thread-mill sweep variant")
     ap.add_argument("--export-stl", action="store_true", help="Export closed machined STL via exact.mesh_nets")
     args = ap.parse_args()
+    if args.setup is not None and args.sweep_thread_mill:
+        ap.error("--sweep-thread-mill applies only to the default demo tool map")
 
     mb_src = args.millbill_src or (Path(os.environ["MILLBILL_SRC"]) if os.environ.get("MILLBILL_SRC") else None)
     if mb_src is None or not (mb_src / "cam_agent").is_dir():
@@ -161,11 +164,14 @@ def main() -> int:
     )
     features = default_blind_hole_features()
     stock_raw = box_mesh(STOCK_MIN_MM, STOCK_MAX_MM)
+    setup = json.loads(args.setup.read_text(encoding="utf-8")) if args.setup is not None else None
+    frame = Frame(setup["up"], setup["translation_mm"]) if setup else Frame("+Z", [0.0, 0.0, 0.0])
+    operations = setup["operations"] if setup else []
 
     def _run_variant(sweep_thread: bool, stl_out: Path | None) -> dict[str, Any]:
         t0 = time.perf_counter()
-        tools = default_demo_bracket_tools(sweep_thread_mill=sweep_thread)
-        wp, per = E.workpiece(stock_raw, [(Frame("+Z", [0.0, 0.0, 0.0]), args.nc, [], tools)], rapids=True, arc_tol=E.ARC_TOL, cell=2.0)
+        tools = setup["tools"] if setup else default_demo_bracket_tools(sweep_thread_mill=sweep_thread)
+        wp, per = E.workpiece(stock_raw, [(frame, args.nc, operations, tools)], rapids=True, arc_tol=E.ARC_TOL, cell=2.0)
         sd = surface_metric(samples, wp.inside, args.tol_mm, features=features, max_probe=20.0)
         P, N, w, face = samples["P"], samples["N"], samples["w"], samples["face"]
         L = stl_eval.probe_ladder(args.tol_mm, 20.0)
@@ -183,6 +189,7 @@ def main() -> int:
         return {
             "sweep_thread_mill": sweep_thread,
             "stats": sd["stats"],
+            "skipped_ops": per[0]["skipped_ops"],
             "feature_residuals": feat_res,
             "recommended_repairs": recs,
             "top_faces_by_deviation": [f for f in per_face if f["excess_area_pct"] > 0 or f["gouge_area_pct"] > 0][:15],
@@ -196,6 +203,7 @@ def main() -> int:
     report = {
         "nc_file": args.nc.name,
         "step_file": args.step.name,
+        "setup_file": args.setup.name if args.setup is not None else None,
         "stock_bbox_mm": [*STOCK_MIN_MM, *STOCK_MAX_MM],
         "tol_mm": args.tol_mm,
         "samples": args.samples,

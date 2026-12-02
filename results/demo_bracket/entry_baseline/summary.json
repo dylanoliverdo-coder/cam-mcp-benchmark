@@ -1,0 +1,191 @@
+{
+  "fixture": "../../../parts/demo_bracket/demo_bracket.step",
+  "verifier_commit": "a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec",
+  "samples": 600000,
+  "tol_mm": 0.1,
+  "arc_tol_mm": 0.0005,
+  "stock_bbox_mm": [
+    -2,
+    -2,
+    0,
+    122,
+    82,
+    21
+  ],
+  "arms": [
+    {
+      "arm": "camcraft",
+      "version": "camcraft-cli 0.28.0 (boa_engine)",
+      "program": "camcraft.nc",
+      "program_sha256": "40db35f3db147e435862bf1c674daedd3114dadef512c25a1547c86eb84ff3d9",
+      "generation_seconds": 5.18,
+      "operations": 7,
+      "covered_features": 7,
+      "surface_within_tol_pct": 99.53,
+      "surface_within_tol_pct_excl_expected": 99.67,
+      "excess_cm3": 0.314,
+      "gouge_cm3": 0.003,
+      "cycle_estimate_min": 4.69,
+      "static_nc_check": {
+        "errors": 13,
+        "warnings": 0,
+        "stock_top_z": 21.0,
+        "issues": [
+          {
+            "line": 115,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 203,
+            "severity": "error",
+            "message": "Rapid plunge to Z16.0000, below the stock top 21.0"
+          },
+          {
+            "line": 327,
+            "severity": "error",
+            "message": "Rapid plunge to Z19.0000, below the stock top 21.0"
+          },
+          {
+            "line": 372,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 398,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 425,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 452,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 489,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 495,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 501,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 507,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 524,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          },
+          {
+            "line": 530,
+            "severity": "error",
+            "message": "Rapid plunge to Z20.0000, below the stock top 21.0"
+          }
+        ]
+      },
+      "ordered_replay": [
+        {
+          "cell_mm": 0.1,
+          "milling_axial_descents_checked": 8,
+          "below_stock_top_rapids_checked": 44,
+          "milling_axial_descents_in_stock": 0,
+          "rapids_in_stock": 0
+        },
+        {
+          "cell_mm": 0.05,
+          "milling_axial_descents_checked": 8,
+          "below_stock_top_rapids_checked": 44,
+          "milling_axial_descents_in_stock": 0,
+          "rapids_in_stock": 0
+        }
+      ],
+      "stock_bite_threshold_mm": 0.01,
+      "score_receipt": "camcraft_score.json",
+      "entry_receipt": "camcraft_entry_replay.json"
+    },
+    {
+      "arm": "freecad",
+      "version": "FreeCADCmd 26.3.0 (20261018)",
+      "program": "freecad.ngc",
+      "program_sha256": "6e7277ad2e03419f8fad79c0c7f7c7a4e7672f4b6148f287d36e1aa7fad10f03",
+      "generation_seconds": 4.27,
+      "operations": 8,
+      "covered_features": 7,
+      "surface_within_tol_pct": 99.57,
+      "surface_within_tol_pct_excl_expected": 99.7,
+      "excess_cm3": 0.286,
+      "gouge_cm3": 0.006,
+      "cycle_estimate_min": 3.32,
+      "static_nc_check": {
+        "errors": 0,
+        "warnings": 0,
+        "stock_top_z": 21.0,
+        "issues": []
+      },
+      "ordered_replay": [
+        {
+          "cell_mm": 0.1,
+          "milling_axial_descents_checked": 13,
+          "below_stock_top_rapids_checked": 19,
+          "milling_axial_descents_in_stock": 0,
+          "rapids_in_stock": 0
+        },
+        {
+          "cell_mm": 0.05,
+          "milling_axial_descents_checked": 13,
+          "below_stock_top_rapids_checked": 19,
+          "milling_axial_descents_in_stock": 0,
+          "rapids_in_stock": 0
+        }
+      ],
+      "stock_bite_threshold_mm": 0.01,
+      "score_receipt": "freecad_score.json",
+      "entry_receipt": "freecad_entry_replay.json"
+    }
+  ],
+  "entry_replay_controls": [
+    {
+      "control": "Original CamCraft program",
+      "cell_mm": 0.1,
+      "nc_sha256": "90c8d67e21046d05c97f66ddec08bc2fe56aa65124955994ddd356ef803f65a1",
+      "material_cutting_axial_entries": 4,
+      "rapids_into_stock": 0
+    },
+    {
+      "control": "Original CamCraft program",
+      "cell_mm": 0.05,
+      "nc_sha256": "90c8d67e21046d05c97f66ddec08bc2fe56aa65124955994ddd356ef803f65a1",
+      "material_cutting_axial_entries": 4,
+      "rapids_into_stock": 0
+    },
+    {
+      "control": "FreeCAD before air leads",
+      "cell_mm": 0.1,
+      "nc_sha256": "28954a4604a3898d59187ec4a37342ca7a441b66778b2a7105ebd910f8586c5d",
+      "material_cutting_axial_entries": 3,
+      "rapids_into_stock": 0
+    },
+    {
+      "control": "FreeCAD before air leads",
+      "cell_mm": 0.05,
+      "nc_sha256": "28954a4604a3898d59187ec4a37342ca7a441b66778b2a7105ebd910f8586c5d",
+      "material_cutting_axial_entries": 3,
+      "rapids_into_stock": 0
+    }
+  ]
+}

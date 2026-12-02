@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import base64
 import ctypes
+import hashlib
 import importlib
 import json
 import os
@@ -21,6 +22,7 @@ import queue
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -33,9 +35,15 @@ if str(HARNESS_DIR) not in sys.path:
 
 DEFAULT_STEP = REPO_ROOT / "parts" / "demo_bracket" / "demo_bracket.step"
 DEFAULT_OUT = REPO_ROOT / "out" / "camcraft_demo_bracket"
+REFERENCE_BUILD = REPO_ROOT / "results" / "demo_bracket" / "camcraft_0.28" / "build.json"
 
 STOCK_MIN_MM = [-2.0, -2.0, 0.0]
 STOCK_MAX_MM = [122.0, 82.0, 21.0]
+
+
+def sha256_file(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def get_process_memory_mb(pid: int) -> dict[str, float]:
@@ -203,6 +211,8 @@ def main() -> int:
     ap.add_argument("--nc-check-module", default=None, help="Optional dotted Python module exposing check_nc(text, stock_top_z=...)")
     ap.add_argument("--tol-mm", type=float, default=0.1, help="Surface tolerance in mm (default: 0.1)")
     ap.add_argument("--samples", type=int, default=600000, help="Number of B-rep samples (default: 600000)")
+    ap.add_argument("--air-entry", action="store_true", help="Generate the baseline with air entries and a helical pocket")
+    ap.add_argument("--reproduce", action="store_true", help="Require the reference executable, STEP, and posted NC hashes")
     args = ap.parse_args()
 
     cli_path = args.camcraft_cli or (Path(shutil.which("camcraft-cli")) if shutil.which("camcraft-cli") else None)
@@ -211,7 +221,26 @@ def main() -> int:
     if not args.step.is_file():
         ap.error(f"STEP file not found: {args.step}")
 
+    cli_path = cli_path.resolve()
+    cli_sha256 = sha256_file(cli_path)
+    build = json.loads(REFERENCE_BUILD.read_text(encoding="utf-8")) if args.reproduce else None
+    hash_key = "air_entry_nc_sha256" if args.air_entry else "nc_sha256"
+    expected_nc_sha256 = build[hash_key] if build is not None else None
+    if build is not None:
+        if cli_sha256 != build["cli_sha256"]:
+            ap.error(f"CamCraft executable SHA-256 {cli_sha256} does not match the reference build in {REFERENCE_BUILD.name}")
+        if sha256_file(args.step) != build["step_sha256"] or args.post != build["post"]:
+            ap.error("--reproduce requires the original demo bracket STEP and the Haas post")
+        for relative_path, expected_sha256 in build["asset_sha256"].items():
+            asset = cli_path.parent / relative_path
+            if not asset.is_file() or sha256_file(asset) != expected_sha256:
+                ap.error(f"CamCraft asset {relative_path} does not match the reference bundle")
+    mb_src = args.millbill_src or (Path(os.environ["MILLBILL_SRC"]) if os.environ.get("MILLBILL_SRC") else None)
+    if mb_src is not None and not (mb_src / "cam_agent").is_dir():
+        ap.error("MillBill source path must contain the cam_agent directory")
+
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    nc_path = args.out_dir / "demo_bracket_camcraft.nc"
     t_start = time.perf_counter()
     client = CamCraftMcpClient(cli_path, args.out_dir / "camcraft_mcp_stderr.log")
     try:
@@ -280,26 +309,47 @@ def main() -> int:
             if added_t.get("number") != tnum:
                 client.call_tool("set_tool_number", {"tool": tname, "number": tnum}, allow_error=True)
 
+        stock_clearance = {"reference": "top_of_stock", "offset": 1.0}
+        retract = {"retract_z": stock_clearance} if args.air_entry else {}
+        pocket_strategy = {"strategy": "offset_rings"} if args.air_entry else {}
+        contour_entry = {"entry": "arc"} if args.air_entry else {}
         ops_created: list[str] = []
         client.call_tool("add_operation", {"kind": "Face", "name": "OP1 FACE TOP", "source": "stock", "tool": "T1 50MM FACE MILL", "params": {"cut_z": {"reference": "top_of_model", "offset": 0.0}, "top_z": {"reference": "top_of_stock", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 1.0, "stepover": 35.0, "feed": 2100.0, "plunge_feed": 400.0, "climb": True}})
         ops_created.append("OP1 FACE TOP")
 
-        client.call_tool("add_operation", {"kind": "2D Pocket", "name": "OP2 CLOSED POCKET 50X30", "source": "demo_bracket", "tool": "T3 6MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 12.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 4.0, "stepover": 2.5, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 1800.0, "plunge_feed": 450.0, "entry": "helix", "climb": True}})
+        client.call_tool("add_operation", {"kind": "2D Pocket", "name": "OP2 CLOSED POCKET 50X30", "source": "demo_bracket", "tool": "T3 6MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 12.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 4.0, "stepover": 2.5, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 1800.0, "plunge_feed": 450.0, "entry": "helix", "climb": True, **pocket_strategy, **retract}})
         if closed_pocket_feat is not None:
             client.call_tool("set_operation_geometry", {"operation": "OP2 CLOSED POCKET 50X30", "picks": [{"model": "demo_bracket", "id": closed_pocket_feat["floor"]}]})
         ops_created.append("OP2 CLOSED POCKET 50X30")
 
-        client.call_tool("add_operation", {"kind": "2D Pocket", "name": "OP3 OPEN SLOT 25X8", "source": "demo_bracket", "tool": "T3 6MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 14.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 3.0, "stepover": 2.5, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 1800.0, "plunge_feed": 450.0, "entry": "ramp", "climb": True}})
-        if open_slot_feat is not None:
+        slot_params = {
+            "top_z": {"reference": "top_of_model", "offset": 0.0},
+            "bottom_z": {"reference": "bottom_of_model", "offset": 14.0},
+            "clearance_z": {"reference": "top_of_stock", "offset": 29.0},
+            "stepdown": 3.0, "stepover": 2.5, "stock_to_leave": 0.0,
+            "feed": 1800.0, "plunge_feed": 450.0, "climb": True,
+        }
+        if args.air_entry:
+            # The 6 mm cutter's first XY position is beyond the raw blank, including its radius.
+            slot_kind = "Slot"
+            slot_params.update(a=[126.0, 40.0], b=[99.0, 40.0], width=8.0, entry="plunge", **retract)
+        else:
+            slot_kind = "2D Pocket"
+            slot_params.update(floor_stock=0.0, entry="ramp")
+        client.call_tool("add_operation", {
+            "kind": slot_kind, "name": "OP3 OPEN SLOT 25X8", "source": "demo_bracket",
+            "tool": "T3 6MM 3FL ENDMILL", "params": slot_params,
+        })
+        if open_slot_feat is not None and not args.air_entry:
             client.call_tool("set_operation_geometry", {"operation": "OP3 OPEN SLOT 25X8", "picks": [{"model": "demo_bracket", "id": open_slot_feat["floor"]}]})
         ops_created.append("OP3 OPEN SLOT 25X8")
 
-        client.call_tool("add_operation", {"kind": "2D Contour", "name": "OP4 OUTER CONTOUR 120X80", "source": "demo_bracket", "tool": "T2 10MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "side": "outside", "stepdown": 5.0, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 2400.0, "plunge_feed": 600.0, "climb": True}})
+        client.call_tool("add_operation", {"kind": "2D Contour", "name": "OP4 OUTER CONTOUR 120X80", "source": "demo_bracket", "tool": "T2 10MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "side": "outside", "stepdown": 5.0, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 2400.0, "plunge_feed": 600.0, "climb": True, **contour_entry, **retract}})
         if outer_bottom_chains:
             client.call_tool("set_operation_geometry", {"operation": "OP4 OUTER CONTOUR 120X80", "picks": [{"model": "demo_bracket", "id": c["id"]} for c in outer_bottom_chains]}, allow_error=True)
         ops_created.append("OP4 OUTER CONTOUR 120X80")
 
-        client.call_tool("add_operation", {"kind": "Drill", "name": "OP5 DRILL 4X 6.6MM THRU", "source": "demo_bracket", "tool": "T4 6.6MM CARBIDE DRILL", "params": {"cycle": "peck", "peck": 5.0, "break_through": 2.5, "break_through_from": "full_diameter", "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1910.0, "plunge_feed": 1910.0}})
+        client.call_tool("add_operation", {"kind": "Drill", "name": "OP5 DRILL 4X 6.6MM THRU", "source": "demo_bracket", "tool": "T4 6.6MM CARBIDE DRILL", "params": {"cycle": "peck", "peck": 5.0, "break_through": 2.5, "break_through_from": "full_diameter", "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1910.0, "plunge_feed": 1910.0, **retract}})
         client.call_tool("detect_holes", {"name": "OP5 DRILL 4X 6.6MM THRU"})
         job_after_detect = client.call_tool("get_job", {})
         all_detected_holes: list[dict[str, Any]] = []
@@ -355,11 +405,11 @@ def main() -> int:
         client.call_tool("edit_operation", {"name": "OP5 DRILL 4X 6.6MM THRU", "params": {"holes": thru_holes}})
         ops_created.append("OP5 DRILL 4X 6.6MM THRU")
 
-        client.call_tool("add_operation", {"kind": "Drill", "name": "OP6 DRILL 2X 5.0MM BLIND", "source": "demo_bracket", "tool": "T5 5.0MM M6 TAP DRILL", "params": {"cycle": "peck", "peck": 4.0, "holes": blind_holes, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1800.0, "plunge_feed": 1800.0}})
+        client.call_tool("add_operation", {"kind": "Drill", "name": "OP6 DRILL 2X 5.0MM BLIND", "source": "demo_bracket", "tool": "T5 5.0MM M6 TAP DRILL", "params": {"cycle": "peck", "peck": 4.0, "holes": blind_holes, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1800.0, "plunge_feed": 1800.0, **retract}})
         ops_created.append("OP6 DRILL 2X 5.0MM BLIND")
 
         thread_holes = [{"xy": list(h["xy"]), "radius": float(h.get("radius", 2.5)), "entry_z": 20.0, "floor_z": 10.0, "through": False, "stepped": False} for h in blind_holes]
-        if not client.call_tool("add_operation", {"kind": "Thread", "name": "OP7 THREAD MILL 2X M6X1.0", "source": "demo_bracket", "tool": "T6 M6X1.0 THREAD MILL", "params": {"holes": thread_holes, "pitch": 1.0, "hand": "right", "top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 10.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 350.0, "plunge_feed": 200.0, "climb": True}}, allow_error=True).get("_is_error"):
+        if not args.air_entry and not client.call_tool("add_operation", {"kind": "Thread", "name": "OP7 THREAD MILL 2X M6X1.0", "source": "demo_bracket", "tool": "T6 M6X1.0 THREAD MILL", "params": {"holes": thread_holes, "pitch": 1.0, "hand": "right", "top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 10.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 350.0, "plunge_feed": 200.0, "climb": True}}, allow_error=True).get("_is_error"):
             ops_created.append("OP7 THREAD MILL 2X M6X1.0")
 
         if not client.call_tool("add_operation", {"kind": "2D Chamfer", "name": "OP8 TOP OUTER CHAMFER 1MM", "source": "demo_bracket", "tool": "T7 10MM 90DEG CHAMFER MILL", "params": {"width": 1.0, "angle_deg": 45.0, "side": "outside", "top_z": {"reference": "top_of_model", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1200.0, "plunge_feed": 400.0, "climb": True}}, allow_error=True).get("_is_error"):
@@ -379,7 +429,8 @@ def main() -> int:
             for f in verify_res.get("findings") or []:
                 if f.get("blocks_post") and f.get("op"):
                     held_ops.add(str(f["op"]))
-            for cand in ("OP7 THREAD MILL 2X M6X1.0", "OP8 TOP OUTER CHAMFER 1MM"):
+            optional_ops = () if args.air_entry else ("OP7 THREAD MILL 2X M6X1.0", "OP8 TOP OUTER CHAMFER 1MM")
+            for cand in optional_ops:
                 if cand in held_ops and cand in ops_created:
                     op_f = [f for f in (verify_res.get("findings") or []) if f.get("op") == cand and f.get("blocks_post")]
                     dropped_for_verify.append({"op": cand, "blocking_findings_count": len(op_f), "sample": op_f[:3]})
@@ -400,23 +451,39 @@ def main() -> int:
 
         camproj_path = args.out_dir / "demo_bracket_camcraft.camproj"
         client.call_tool("save_project", {"path": str(camproj_path.resolve()), "overwrite": True})
-        nc_path = args.out_dir / "demo_bracket_camcraft.nc"
-        post_res = client.call_tool("post", {"output": str(nc_path.resolve()), "post": args.post}, timeout=60.0, allow_error=True)
+        post_error = None
+        nc_sha256 = None
+        if args.air_entry and len(ops_created) != 7:
+            post_error = "The air-entry baseline requires all seven operations"
+        elif verify_res.get("ok") is not True:
+            post_error = "Final verification failed"
+        else:
+            with tempfile.TemporaryDirectory(prefix=".camcraft-post-", dir=args.out_dir) as post_dir:
+                staged_nc = Path(post_dir) / nc_path.name
+                post_res = client.call_tool("post", {"output": str(staged_nc.resolve()), "post": args.post}, timeout=60.0, allow_error=True)
+                if post_res.get("_is_error"):
+                    post_error = post_res.get("error") or post_res.get("text") or "CamCraft refused to post"
+                elif not staged_nc.is_file() or staged_nc.stat().st_size == 0:
+                    post_error = "CamCraft did not write a new NC file"
+                else:
+                    candidate_sha256 = sha256_file(staged_nc)
+                    if expected_nc_sha256 is not None and candidate_sha256 != expected_nc_sha256:
+                        post_error = f"Posted NC SHA-256 {candidate_sha256} does not match the reference program"
+                    else:
+                        staged_nc.replace(nc_path)
+                        nc_sha256 = candidate_sha256
+    finally:
         peak_mem = client.close()
-    except Exception:
-        client.close()
-        raise
 
     wall_s = round(time.perf_counter() - t_start, 2)
 
     nc_check_res = None
-    if nc_path.is_file() and args.nc_check_module:
+    if nc_sha256 is not None and args.nc_check_module:
         nc_mod = importlib.import_module(args.nc_check_module)
         nc_check_res = nc_mod.check_nc(nc_path.read_text(encoding="utf-8", errors="replace"), stock_top_z=21.0)
 
     millbill_eval = None
-    mb_src = args.millbill_src or (Path(os.environ["MILLBILL_SRC"]) if os.environ.get("MILLBILL_SRC") else None)
-    if nc_path.is_file() and mb_src is not None and (mb_src / "cam_agent").is_dir():
+    if nc_sha256 is not None and mb_src is not None:
         import score_nc_millbill_exact as scorer
 
         if str(mb_src) not in sys.path:
@@ -436,6 +503,8 @@ def main() -> int:
         millbill_eval = {"stats": sd["stats"], "gcode_warnings": parsed["warnings"], "cycle_time_millbill_est": gcode.cycle_time_min(parsed)}
 
     out = {
+        "cli_sha256": cli_sha256,
+        "recipe": "air-entry" if args.air_entry else "original",
         "live_mcp_tool_count": live_tool_count,
         "save_post_script_refused_by_default": save_post_refused,
         "camcraft_wall_s": wall_s,
@@ -448,15 +517,17 @@ def main() -> int:
         "verify_initial_ok": verify_initial.get("ok"),
         "verify_final": verify_res,
         "saved_pngs": saved_pngs,
-        "post_ok": not post_res.get("_is_error"),
-        "nc_file": nc_path.name if nc_path.is_file() else None,
+        "post_ok": nc_sha256 is not None,
+        "post_error": post_error,
+        "nc_file": nc_path.name if nc_sha256 is not None else None,
+        "nc_sha256": nc_sha256,
         "nc_check": nc_check_res,
         "millbill_600k_exact": millbill_eval,
     }
     out_json = args.out_dir / "camcraft_benchmark_results.json"
     out_json.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
-    return 0
+    return 1 if post_error is not None else 0
 
 
 if __name__ == "__main__":
