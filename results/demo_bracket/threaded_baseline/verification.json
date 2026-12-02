@@ -1,0 +1,164 @@
+{
+  "program": "camcraft.nc",
+  "cli_sha256": "85e458e252675902b02a62caebb916ba519f364e8cbc9a8e8baee11017b2e24c",
+  "nc_sha256": "a9f08b362fd3511d91ea298570801fae60444ffd138124e5751169959261cbe9",
+  "verification_step_sha256": "da1ca13da8e16623d26e5ebec2001eaabd08f9ee87595fa2712620474d390f8a",
+  "verification_step_geometry": {
+    "before_mm3": 175663.05858035755,
+    "after_mm3": 175516.18912380224,
+    "volume_removed_mm3": 146.869456555316,
+    "solid_count": 1,
+    "valid": true
+  },
+  "simulated_blank_mm": {
+    "min": [
+      -2.0,
+      -2.0,
+      0.0
+    ],
+    "max": [
+      122.0,
+      82.0,
+      21.0
+    ],
+    "allowances_mm": {
+      "xy_per_side": 2.0,
+      "top_z": 1.0,
+      "bottom_z": 0.0
+    }
+  },
+  "post_ok": true,
+  "dropped_operations": [],
+  "native_verification": {
+    "findings": [],
+    "gate": {
+      "ok": true,
+      "problems": []
+    },
+    "held_by": [],
+    "ok": true,
+    "operations": [
+      {
+        "key": "OP1 FACE TOP",
+        "kind": "Face",
+        "name": "OP1 FACE TOP",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP2 CLOSED POCKET 50X30",
+        "kind": "2D Pocket",
+        "name": "OP2 CLOSED POCKET 50X30",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP3 OPEN SLOT 25X8",
+        "kind": "Slot",
+        "name": "OP3 OPEN SLOT 25X8",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP4 OUTER CONTOUR 120X80",
+        "kind": "2D Contour",
+        "name": "OP4 OUTER CONTOUR 120X80",
+        "notes": [
+          "entry: oblique vertical arc posted as chords - no standard plane"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP5 DRILL 4X 6.6MM THRU",
+        "kind": "Drill",
+        "name": "OP5 DRILL 4X 6.6MM THRU",
+        "notes": [
+          "through holes run 4.483 mm past the part bottom (Break-through 2.500 mm from the full diameter, plus the 1.983 mm drill point), the deepest to Z-4.483",
+          "Break-through below stock: the through hole at (10.000, 10.000) runs to Z-4.483, 4.483 mm under the stock bottom Z0.000 - whatever the stock sits on is cut there; model the parallels, spoil board or fixture under it so the fixture laws judge it, or lower the Break-through"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP6 DRILL 2X 5.0MM BLIND",
+        "kind": "Drill",
+        "name": "OP6 DRILL 2X 5.0MM BLIND",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP7 THREAD MILL 2X M6X1.0",
+        "kind": "Thread",
+        "name": "OP7 THREAD MILL 2X M6X1.0",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP8 TOP OUTER CHAMFER 1MM",
+        "kind": "2D Chamfer",
+        "name": "OP8 TOP OUTER CHAMFER 1MM",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      }
+    ]
+  },
+  "negative_controls": [
+    {
+      "case": "original_smooth_bore_step",
+      "operations": 8,
+      "verify_ok": false,
+      "blocking_gouge_findings": 90,
+      "native_post_error": "post blocked - 90 warning(s)",
+      "posted_nc_exists": false
+    },
+    {
+      "case": "oversized_thread_sweep",
+      "operations": 8,
+      "verify_ok": false,
+      "blocking_gouge_findings": 42,
+      "native_post_error": "post blocked - 42 warning(s)",
+      "posted_nc_exists": false
+    }
+  ],
+  "millbill_score_scope": "original STEP, T6 excluded",
+  "millbill_reference": "a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec",
+  "millbill_600k_exact": {
+    "stats": {
+      "surface_within_tol_pct": 99.53,
+      "surface_within_tol_pct_excl_expected": 99.67,
+      "surface_within_band_pct": 99.54,
+      "band_pct": 0.0,
+      "band_factor": 1.05,
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "samples_on": "brep",
+      "surface_mm2": 30207.0,
+      "excess_cm3": 0.314,
+      "gouge_cm3": 0.003,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 20.0,
+      "excess_area_pct": 0.47,
+      "gouge_area_pct": 0.0,
+      "probe_cap_mm": 20.0,
+      "metric": "exact"
+    },
+    "gcode_warnings": [],
+    "cycle_time_millbill_est": {
+      "cutting_min": 10.12,
+      "rapid_min": 0.09,
+      "tool_change_min": 0.67,
+      "total_min": 10.87,
+      "feed_length_mm": 7913.1,
+      "rapid_length_mm": 2062.2
+    }
+  }
+}

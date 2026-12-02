@@ -13,6 +13,10 @@ Both reruns use the same part, blank, tool diameters and 600,000-point scorer. C
 
 [Programs, verification receipts and Mastercam rerun instructions](results/demo_bracket/entry_baseline/README.md)
 
+## CamCraft threaded baseline
+
+The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. CamCraft verification reported zero findings against the declared thread crest envelope, and the stock replay found zero milling descents or rapids into stock.
+
 ## Original 3-Way Comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
 
 | Arm | Within `±0.1 mm` | Excl. Drill Cones | Excess Area / Vol | Gouge Area / Vol | Posted NC Cycle Estimate | Independent `nc_check` | Recorded Run Time / Peak RSS |

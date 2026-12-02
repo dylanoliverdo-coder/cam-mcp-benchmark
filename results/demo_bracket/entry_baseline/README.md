@@ -7,6 +7,8 @@ Both programs cover facing, closed pocket, open slot, outside profile, through d
 | CamCraft 0.28 | [Haas](camcraft.nc) | 99.53% | 0.314 / 0.003 cm³ | 4.69 min | 7 |
 | FreeCAD 26.3 | [LinuxCNC](freecad.ngc) | 99.57% | 0.286 / 0.006 cm³ | 3.32 min | 8 |
 
+The [threaded CamCraft variant](../threaded_baseline/README.md) adds OP7 for both M6×1.0 locations and includes its own posted NC and verification receipts.
+
 ## Entry verification
 
 - CamCraft used offset rings with a helical entry for the closed pocket. It positioned the entire slot cutter outside the raw blank before descending, then entered horizontally. The contour used an arc entry.

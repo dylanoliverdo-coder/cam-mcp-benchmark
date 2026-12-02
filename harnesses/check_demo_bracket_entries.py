@@ -32,7 +32,7 @@ def footprint(grid, move, radius):
     return None
 
 
-def replay_entry(raw_nc: bytes, nc_name: str, cell: float, setup: dict) -> dict:
+def replay_entry(raw_nc: bytes, nc_name: str, cell: float, setup: dict, *, check_thread_mill=False) -> dict:
     from cam_agent.services import exact, gcode
     from cam_agent.services.cnc import code_body
     from cam_agent.services.dexel import DexelMap, shape_for
@@ -54,14 +54,22 @@ def replay_entry(raw_nc: bytes, nc_name: str, cell: float, setup: dict) -> dict:
     unmapped = []
 
     for operation, tool in zip(program["ops"], metadata):
-        shape = shape_for(tool["tool"], tool["process"] or "") if tool["tool"] else None
+        thread_mill = check_thread_mill and tool["category"] == "thread_mill"
+        profile = tool["tool"]
+        process = tool["process"] or ""
+        if thread_mill:
+            # Use the full crest radius to probe entries. Leave the tap-drilled stock
+            # in place throughout this operation for a conservative clearance check.
+            profile = {**profile, "category": "endmill"}
+            process = ""
+        shape = shape_for(profile, process) if profile else None
         moves = [move for move in operation["moves"] if min(move[2], move[5]) < hi[2] - 1e-6]
         if shape is None:
             if moves:
                 unmapped.append({"operation": operation["name"], "below_top_segments": len(moves)})
             continue
 
-        is_mill = tool["category"] not in DRILLS
+        is_mill = thread_mill or tool["category"] not in DRILLS
         row = {"operation": operation["name"], "tool": tool["tool"]["tool_number"],
                "below_top_rapids": 0, "milling_axial_descents": 0, "descending_xy_feed_segments": 0}
         for index, move in enumerate(operation["moves"], start=1):
@@ -83,12 +91,13 @@ def replay_entry(raw_nc: bytes, nc_name: str, cell: float, setup: dict) -> dict:
 
             region = footprint(grid, move, shape.R) if category else None
             if region is None:
-                if cutting:
+                if cutting and not thread_mill:
                     stock.cut(shape, *move[:6])
                 continue
 
             before = stock.h[region].copy()
-            if not cutting:
+            preserve_stock = not cutting or thread_mill
+            if preserve_stock:
                 owner = stock.owner[region].copy()
             stock.cut(shape, *move[:6])
             bite = np.maximum(before - lo[2], 0) - np.maximum(stock.h[region] - lo[2], 0)
@@ -99,8 +108,7 @@ def replay_entry(raw_nc: bytes, nc_name: str, cell: float, setup: dict) -> dict:
                     "from_xyz_mm": list(move[:3]), "to_xyz_mm": list(move[3:6]),
                     "max_bite_mm": round(deepest, 4), "stock_mm3": round(float(bite.sum() * cell**2), 4),
                 })
-            if not cutting:
-                # Inspect the rapid footprint without letting a rapid remove material from the evolving blank.
+            if preserve_stock:
                 stock.h[region] = before
                 stock.owner[region] = owner
         operation_rows.append(row)
@@ -120,6 +128,7 @@ def main() -> int:
     parser.add_argument("--nc", type=Path, required=True)
     parser.add_argument("--millbill-src", type=Path, default=os.environ.get("MILLBILL_SRC"))
     parser.add_argument("--setup", type=Path, help="Optional tool and operation map for a saved MillBill run")
+    parser.add_argument("--threaded", action="store_true", help="Check thread-mill entry against the tap-drilled bores")
     parser.add_argument("--cell-mm", type=float, choices=(0.1, 0.05), default=0.05)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -127,7 +136,11 @@ def main() -> int:
         parser.error("provide --millbill-src or set MILLBILL_SRC")
     sys.path.insert(0, str(args.millbill_src.resolve()))
     setup = json.loads(args.setup.read_text(encoding="utf-8")) if args.setup else {}
-    result = replay_entry(args.nc.read_bytes(), args.nc.name, args.cell_mm, setup)
+    result = replay_entry(
+        args.nc.read_bytes(), args.nc.name, args.cell_mm, setup, check_thread_mill=args.threaded,
+    )
+    if args.threaded:
+        result["thread_mill_entry_check"] = "full cutter diameter; no thread stock removal credited"
     receipt = json.dumps(result, indent=2) + "\n"
     if args.out is not None:
         args.out.write_text(receipt, encoding="utf-8")

@@ -33,7 +33,9 @@ HARNESS_DIR = Path(__file__).resolve().parent
 if str(HARNESS_DIR) not in sys.path:
     sys.path.insert(0, str(HARNESS_DIR))
 
-DEFAULT_STEP = REPO_ROOT / "parts" / "demo_bracket" / "demo_bracket.step"
+PART_DIR = REPO_ROOT / "parts" / "demo_bracket"
+DEFAULT_STEP = PART_DIR / "demo_bracket.step"
+PART_SPEC = PART_DIR / "spec.json"
 DEFAULT_OUT = REPO_ROOT / "out" / "camcraft_demo_bracket"
 REFERENCE_BUILD = REPO_ROOT / "results" / "demo_bracket" / "camcraft_0.28" / "build.json"
 
@@ -202,7 +204,7 @@ class CamCraftMcpClient:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--camcraft-cli", type=Path, default=None, help="Path to camcraft-cli binary (or on PATH)")
-    ap.add_argument("--step", type=Path, default=DEFAULT_STEP, help="Path to demo_bracket.step")
+    ap.add_argument("--step", type=Path, help="Override the selected recipe's bracket STEP")
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help="Output directory")
     ap.add_argument("--post", default="Haas", help="Built-in CamCraft post processor name (default: Haas)")
     ap.add_argument("--millbill-src", type=Path, default=None, help="Optional path to millbill/src for exact 600k scoring")
@@ -212,8 +214,13 @@ def main() -> int:
     ap.add_argument("--tol-mm", type=float, default=0.1, help="Surface tolerance in mm (default: 0.1)")
     ap.add_argument("--samples", type=int, default=600000, help="Number of B-rep samples (default: 600000)")
     ap.add_argument("--air-entry", action="store_true", help="Generate the baseline with air entries and a helical pocket")
+    ap.add_argument("--threaded", action="store_true", help="Post the air-entry recipe with both nominal M6 threads")
     ap.add_argument("--reproduce", action="store_true", help="Require the reference executable, STEP, and posted NC hashes")
     args = ap.parse_args()
+    args.air_entry = args.air_entry or args.threaded
+    thread_spec = json.loads(PART_SPEC.read_text(encoding="utf-8"))["threaded_variant"]
+    target_step = PART_DIR / thread_spec["verification_step"] if args.threaded else DEFAULT_STEP
+    args.step = args.step or target_step
 
     cli_path = args.camcraft_cli or (Path(shutil.which("camcraft-cli")) if shutil.which("camcraft-cli") else None)
     if cli_path is None or not cli_path.is_file():
@@ -224,13 +231,15 @@ def main() -> int:
     cli_path = cli_path.resolve()
     cli_sha256 = sha256_file(cli_path)
     build = json.loads(REFERENCE_BUILD.read_text(encoding="utf-8")) if args.reproduce else None
-    hash_key = "air_entry_nc_sha256" if args.air_entry else "nc_sha256"
-    expected_nc_sha256 = build[hash_key] if build is not None else None
+    recipe = "threaded" if args.threaded else "air-entry" if args.air_entry else "original"
+    nc_hash_keys = {"threaded": "threaded_nc_sha256", "air-entry": "air_entry_nc_sha256", "original": "nc_sha256"}
+    expected_nc_sha256 = build[nc_hash_keys[recipe]] if build is not None else None
     if build is not None:
         if cli_sha256 != build["cli_sha256"]:
             ap.error(f"CamCraft executable SHA-256 {cli_sha256} does not match the reference build in {REFERENCE_BUILD.name}")
-        if sha256_file(args.step) != build["step_sha256"] or args.post != build["post"]:
-            ap.error("--reproduce requires the original demo bracket STEP and the Haas post")
+        target_hash_key = "thread_envelope_sha256" if args.threaded else "step_sha256"
+        if sha256_file(args.step) != build[target_hash_key] or args.post != build["post"]:
+            ap.error("--reproduce requires the selected recipe's reference STEP and the Haas post")
         for relative_path, expected_sha256 in build["asset_sha256"].items():
             asset = cli_path.parent / relative_path
             if not asset.is_file() or sha256_file(asset) != expected_sha256:
@@ -301,7 +310,7 @@ def main() -> int:
             ("T3 6MM 3FL ENDMILL", 3, {"kind": "end_mill", "diameter": 6.0, "flutes": 3, "flute_len": 18.0, "shank_d": 6.0, "shank_len": 35.0, "holder_d": 44.0, "holder_len": 35.0, "rpm": 12000.0, "feed": 1800.0}),
             ("T4 6.6MM CARBIDE DRILL", 4, {"kind": "drill", "diameter": 6.6, "flutes": 2, "flute_len": 35.0, "shank_d": 6.6, "shank_len": 45.0, "holder_d": 44.0, "holder_len": 35.0, "tip_angle": 118.0, "rpm": 9650.0, "feed": 1910.0}),
             ("T5 5.0MM M6 TAP DRILL", 5, {"kind": "drill", "diameter": 5.0, "flutes": 2, "flute_len": 28.0, "shank_d": 5.0, "shank_len": 38.0, "holder_d": 44.0, "holder_len": 35.0, "tip_angle": 118.0, "rpm": 12000.0, "feed": 1800.0}),
-            ("T6 M6X1.0 THREAD MILL", 6, {"kind": "thread_mill_single", "diameter": 4.5, "flutes": 3, "flute_len": 2.0, "shank_d": 2.8, "shank_len": 35.0, "holder_d": 44.0, "holder_len": 35.0, "pitch": 1.0, "pitch_min": 0.5, "tip_angle": 60.0, "rpm": 8000.0, "feed": 350.0}),
+            ("T6 M6X1.0 THREAD MILL", 6, {"kind": "thread_mill_single", "diameter": thread_spec["thread_mill_diameter_mm"], "flutes": 3, "flute_len": 2.0, "shank_d": 2.8, "shank_len": 35.0, "holder_d": 44.0, "holder_len": 35.0, "pitch": 1.0, "pitch_min": 0.5, "tip_angle": 60.0, "rpm": 8000.0, "feed": 350.0}),
             ("T7 10MM 90DEG CHAMFER MILL", 7, {"kind": "taper", "diameter": 10.0, "flutes": 4, "flute_len": 8.0, "shank_d": 10.0, "shank_len": 35.0, "holder_d": 44.0, "holder_len": 35.0, "tip_angle": 90.0, "rpm": 10000.0, "feed": 1200.0}),
         ]
         for tname, tnum, tdef in tools_to_add:
@@ -359,7 +368,7 @@ def main() -> int:
                 break
         thru_holes = [h for h in all_detected_holes if abs(float(h.get("radius", 0)) - 3.3) < 0.25]
         blind_holes = [h for h in all_detected_holes if abs(float(h.get("radius", 0)) - 2.5) < 0.25]
-        if len(thru_holes) != 4 or len(blind_holes) != 2:
+        if len(thru_holes) != 4 or len(blind_holes) != 2 or args.threaded:
             spec_thru: list[dict[str, Any]] = []
             spec_blind: list[dict[str, Any]] = []
             for spec_cand in (args.step.parent / "spec.json", REPO_ROOT / "parts" / "demo_bracket" / "spec.json"):
@@ -397,7 +406,8 @@ def main() -> int:
                     {"xy": [110.0, 10.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
                     {"xy": [110.0, 70.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
                 ]
-            if len(blind_holes) != 2:
+            if len(blind_holes) != 2 or args.threaded:
+                # In the threaded target the upper bore shows the crest diameter. Drill the declared minor bores.
                 blind_holes = spec_blind or [
                     {"xy": [25.0, 40.0], "radius": 2.5, "entry_z": 20.0, "floor_z": 8.0, "through": False, "stepped": False},
                     {"xy": [95.0, 40.0], "radius": 2.5, "entry_z": 20.0, "floor_z": 8.0, "through": False, "stepped": False},
@@ -408,9 +418,37 @@ def main() -> int:
         client.call_tool("add_operation", {"kind": "Drill", "name": "OP6 DRILL 2X 5.0MM BLIND", "source": "demo_bracket", "tool": "T5 5.0MM M6 TAP DRILL", "params": {"cycle": "peck", "peck": 4.0, "holes": blind_holes, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1800.0, "plunge_feed": 1800.0, **retract}})
         ops_created.append("OP6 DRILL 2X 5.0MM BLIND")
 
-        thread_holes = [{"xy": list(h["xy"]), "radius": float(h.get("radius", 2.5)), "entry_z": 20.0, "floor_z": 10.0, "through": False, "stepped": False} for h in blind_holes]
-        if not args.air_entry and not client.call_tool("add_operation", {"kind": "Thread", "name": "OP7 THREAD MILL 2X M6X1.0", "source": "demo_bracket", "tool": "T6 M6X1.0 THREAD MILL", "params": {"holes": thread_holes, "pitch": 1.0, "hand": "right", "top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 10.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 350.0, "plunge_feed": 200.0, "climb": True}}, allow_error=True).get("_is_error"):
-            ops_created.append("OP7 THREAD MILL 2X M6X1.0")
+        if args.threaded or not args.air_entry:
+            bottom = thread_spec["cut_floor_z_mm"]
+            pitch = thread_spec["pitch_mm"]
+            thread_holes = [
+                {"xy": list(h["xy"]), "radius": h["radius"], "entry_z": h["entry_z"],
+                 "floor_z": bottom, "through": False, "stepped": False}
+                for h in blind_holes
+            ]
+            thread_params = {
+                "holes": thread_holes, "pitch": pitch, "hand": "right",
+                "top_z": {"reference": "top_of_model", "offset": 0.0},
+                "bottom_z": {"reference": "bottom_of_model", "offset": bottom},
+                "clearance_z": {"reference": "top_of_stock", "offset": 29.0},
+                "feed": 350.0, "plunge_feed": 200.0, "climb": True,
+            }
+            if args.threaded:
+                # The pitch-derived profile starts from the modeled tap-drill diameter.
+                # Leave the difference between that profile and the nominal major radius.
+                if len(thread_holes) != 2 or thread_holes[0]["radius"] != thread_holes[1]["radius"]:
+                    raise RuntimeError("The threaded bracket requires both matching tap-drill bores")
+                minor_radius = thread_holes[0]["radius"]
+                radial_cut = thread_spec["major_diameter_mm"] / 2 - minor_radius
+                thread_params["depth_allowance"] = round(thread_spec["camcraft_profile_depth_per_pitch"] * pitch - radial_cut, 7)
+                thread_params["top_z"] = stock_clearance
+            thread_name = "OP7 THREAD MILL 2X M6X1.0"
+            response = client.call_tool("add_operation", {
+                "kind": "Thread", "name": thread_name, "source": "demo_bracket",
+                "tool": "T6 M6X1.0 THREAD MILL", "params": thread_params,
+            }, allow_error=not args.threaded)
+            if not response.get("_is_error"):
+                ops_created.append(thread_name)
 
         if not client.call_tool("add_operation", {"kind": "2D Chamfer", "name": "OP8 TOP OUTER CHAMFER 1MM", "source": "demo_bracket", "tool": "T7 10MM 90DEG CHAMFER MILL", "params": {"width": 1.0, "angle_deg": 45.0, "side": "outside", "top_z": {"reference": "top_of_model", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "feed": 1200.0, "plunge_feed": 400.0, "climb": True}}, allow_error=True).get("_is_error"):
             ops_created.append("OP8 TOP OUTER CHAMFER 1MM")
@@ -453,10 +491,13 @@ def main() -> int:
         client.call_tool("save_project", {"path": str(camproj_path.resolve()), "overwrite": True})
         post_error = None
         nc_sha256 = None
-        if args.air_entry and len(ops_created) != 7:
-            post_error = "The air-entry baseline requires all seven operations"
+        expected_ops = 8 if args.threaded else 7
+        if args.air_entry and len(ops_created) != expected_ops:
+            post_error = f"The {recipe} recipe requires all {expected_ops} operations"
         elif verify_res.get("ok") is not True:
             post_error = "Final verification failed"
+        elif args.threaded and verify_res.get("gate", {}).get("ok") is not True:
+            post_error = "The threaded recipe requires a clear native post gate"
         else:
             with tempfile.TemporaryDirectory(prefix=".camcraft-post-", dir=args.out_dir) as post_dir:
                 staged_nc = Path(post_dir) / nc_path.name
@@ -495,7 +536,8 @@ def main() -> int:
         from cam_agent.services.voxel import Frame
         import eval_stl_vs_step as stl_eval
 
-        samples = stl_eval.load_or_generate_brep_samples(args.step, n_samples=args.samples, cache_dir=args.cache_dir, freecadcmd=args.freecad_cmd, millbill_src=mb_src)
+        score_step = DEFAULT_STEP if args.threaded else args.step
+        samples = stl_eval.load_or_generate_brep_samples(score_step, n_samples=args.samples, cache_dir=args.cache_dir, freecadcmd=args.freecad_cmd, millbill_src=mb_src)
         stock_raw = box_mesh(STOCK_MIN_MM, STOCK_MAX_MM)
         wp, per = E.workpiece(stock_raw, [(Frame("+Z", [0.0, 0.0, 0.0]), nc_path, [], scorer.default_demo_bracket_tools(sweep_thread_mill=False))], rapids=True, arc_tol=E.ARC_TOL, cell=2.0)
         sd = surface_metric(samples, wp.inside, args.tol_mm, features=scorer.default_blind_hole_features(), max_probe=20.0)
@@ -504,7 +546,7 @@ def main() -> int:
 
     out = {
         "cli_sha256": cli_sha256,
-        "recipe": "air-entry" if args.air_entry else "original",
+        "recipe": recipe,
         "live_mcp_tool_count": live_tool_count,
         "save_post_script_refused_by_default": save_post_refused,
         "camcraft_wall_s": wall_s,
@@ -524,6 +566,8 @@ def main() -> int:
         "nc_check": nc_check_res,
         "millbill_600k_exact": millbill_eval,
     }
+    if args.threaded and millbill_eval is not None:
+        out["millbill_score_scope"] = "original STEP, T6 excluded"
     out_json = args.out_dir / "camcraft_benchmark_results.json"
     out_json.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))

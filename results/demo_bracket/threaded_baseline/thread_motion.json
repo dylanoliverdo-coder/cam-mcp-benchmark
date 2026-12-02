@@ -1,0 +1,97 @@
+{
+  "nc_sha256": "a9f08b362fd3511d91ea298570801fae60444ffd138124e5751169959261cbe9",
+  "operation_count": 8,
+  "operation": "OP7",
+  "tool": 6,
+  "cutter_diameter_mm": 4.5,
+  "thread_bores": [
+    {
+      "xy_mm": [
+        25.0,
+        40.0
+      ],
+      "direction": "ascending G3",
+      "entry_z_mm": [
+        [
+          22.0,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ]
+      ],
+      "lead_arcs": 10,
+      "helical_radii_mm": [
+        0.35,
+        0.45,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "max_sweep_dia_mm": 6.0,
+      "pitch_mm": 1.0,
+      "full_radius_turns": 10.0,
+      "full_radius_tool_tip_z_mm": [
+        10.25,
+        20.25
+      ]
+    },
+    {
+      "xy_mm": [
+        95.0,
+        40.0
+      ],
+      "direction": "ascending G3",
+      "entry_z_mm": [
+        [
+          22.0,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ],
+        [
+          20.5,
+          10.0
+        ]
+      ],
+      "lead_arcs": 10,
+      "helical_radii_mm": [
+        0.35,
+        0.45,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "max_sweep_dia_mm": 6.0,
+      "pitch_mm": 1.0,
+      "full_radius_turns": 10.0,
+      "full_radius_tool_tip_z_mm": [
+        10.25,
+        20.25
+      ]
+    }
+  ]
+}
