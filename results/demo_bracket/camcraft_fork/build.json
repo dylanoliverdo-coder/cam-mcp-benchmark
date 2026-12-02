@@ -1,0 +1,21 @@
+{
+  "source_repository": "https://github.com/dylanoliverdo-coder/Camcraft",
+  "source_commit": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "upstream_pull_request": "https://github.com/NeoTech/Camcraft/pull/5267",
+  "platform": "windows-x86_64",
+  "version": "camcraft-cli 0.29.0 (boa_engine)",
+  "rust_toolchain": "1.100.0-x86_64-pc-windows-msvc",
+  "cargo_command": "cargo build --locked -p camcraft-app --bin camcraft-cli",
+  "artifact": "camcraft-cli-0.29.0-fork-34c077d19-win-x64.zip",
+  "artifact_sha256": "50a5fad0d4282447e181db9016127e7e4f69fbd9cd323bb5fe6a67d03a97002a",
+  "cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+  "post": "Haas",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "air_entry_nc_sha256": "40db35f3db147e435862bf1c674daedd3114dadef512c25a1547c86eb84ff3d9",
+  "threaded_nc_sha256": "a9f08b362fd3511d91ea298570801fae60444ffd138124e5751169959261cbe9",
+  "asset_sha256": {
+    "assets/machines/3axis-vmc.mch": "e0b355adab580ed91c8be571640efded5a6904fdceab231bcc08c73ac8354bc4",
+    "assets/posts/fanuc.cps": "87ad399b585461cdf467d13ca09cf4894d922323423dd135b6a646f059b16ebc",
+    "assets/posts/haas.cps": "83356933f2c9918a943e73bdde4fd98fd0a78d9bcacf2386cc83bafa93425e27"
+  }
+}

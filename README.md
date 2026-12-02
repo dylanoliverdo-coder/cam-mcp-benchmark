@@ -6,7 +6,7 @@ Three CAM workflows compared on a single part on the open MIT **`demo_bracket.st
 
 | Posted program | Within ±0.1 mm | Cycle estimate | Milling axial entries into stock | Rapids into stock |
 |---|---:|---:|---:|---:|
-| CamCraft 0.28 | 99.53% | 4.69 min | 0 | 0 |
+| [CamCraft 0.29 fork](results/demo_bracket/camcraft_fork/build.json) | 99.53% | 4.69 min | 0 | 0 |
 | FreeCAD 26.3 | 99.57% | 3.32 min | 0 | 0 |
 
 Both reruns use the same part, blank, tool diameters and 600,000-point scorer. CamCraft uses offset rings with helical entry and cuts the open slot from the air side. FreeCAD uses a helical ramp around the innermost offset, two slot passes from the air side and tangent air leads on the face and chamfer. The ordered cutter-stock replay passed both programs at 0.10 mm and 0.05 mm XY spacing.
@@ -15,7 +15,7 @@ Both reruns use the same part, blank, tool diameters and 600,000-point scorer. C
 
 ## CamCraft threaded baseline
 
-The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. CamCraft verification reported zero findings against the declared thread crest envelope, and the stock replay found zero milling descents or rapids into stock.
+The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
 
 ## Original 3-Way Comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
 
@@ -68,9 +68,22 @@ python harnesses/score_nc_millbill_exact.py \
 
 All three commands score saved output with the original blank and STEP. Scoring requires neither a model endpoint nor a CAM license. The Mastercam SDK notes describe the original generation workflow.
 
-### Regenerate the CamCraft NC
+### Regenerate the current CamCraft baselines
 
-Extract the Windows x64 reference bundle named in [`build.json`](results/demo_bracket/camcraft_0.28/build.json) with its `assets/` directory beside the executable. The manifest identifies the ZIP, executable, post assets, source STEP and expected NC by SHA-256.
+Use the Windows x64 ZIP identified by the [fork build manifest](results/demo_bracket/camcraft_fork/build.json). Keep the extracted `assets/` directory beside the executable. Both recipes import the original `demo_bracket.step`.
+
+```bash
+python harnesses/run_camcraft_mcp.py --air-entry --reproduce \
+  --camcraft-cli /path/to/fork/camcraft-cli.exe --out-dir out/camcraft-air-entry
+python harnesses/run_camcraft_mcp.py --threaded --reproduce \
+  --camcraft-cli /path/to/fork/camcraft-cli.exe --out-dir out/camcraft-threaded
+```
+
+The manifest pins [the fork source](https://github.com/dylanoliverdo-coder/Camcraft/tree/34c077d19e1d83165aec33e2d901a9b2be208104) and records the ZIP, executable, assets, STEP and both posted programs by SHA-256. To rebuild from source, check out that commit, run `cargo build --locked -p camcraft-app --bin camcraft-cli`, and copy the source `assets/` directory beside the binary. Run without `--reproduce` for a locally rebuilt executable and compare the posted NC SHA-256 with the manifest.
+
+### Regenerate the historical CamCraft comparison
+
+Extract the Windows x64 reference bundle named in [`build.json`](results/demo_bracket/camcraft_0.28/build.json) with its `assets/` directory beside the executable. This CamCraft 0.28.0 bundle reproduces the archived three-way comparison.
 
 ```bash
 python harnesses/run_camcraft_mcp.py --reproduce \
@@ -91,5 +104,5 @@ A posting refusal or an NC hash mismatch exits with an error and leaves the scor
 
 Licensed under **Apache-2.0** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Full credit to:
 - **MillBill** (`kulibinai/millbill`, MIT, Savrasov et al., arXiv:2611.22565) for `demo_bracket.step` and the exact 600,000-point B-rep swept-volume evaluation methodology.
-- **CamCraft** (`NeoTech/Camcraft`, Apache-2.0) for the headless Rust CAM kernel and 158-tool MCP server.
+- **CamCraft** (`NeoTech/Camcraft`, Apache-2.0) for the headless Rust CAM kernel and 158-tool MCP server. The current benchmark build includes the thread-verification fix submitted as [#5267](https://github.com/NeoTech/Camcraft/pull/5267).
 - **FunSize77/MastercamMCP** (MIT) and **Praket7/mastercam-mcp** (Apache-2.0) for Mastercam MCP bridge and safety-layer foundations.

@@ -98,7 +98,6 @@
     }
   ],
   "threaded_variant": {
-    "verification_step": "demo_bracket_thread_envelope.step",
     "major_diameter_mm": 6.0,
     "pitch_mm": 1.0,
     "cut_floor_z_mm": 10.0,

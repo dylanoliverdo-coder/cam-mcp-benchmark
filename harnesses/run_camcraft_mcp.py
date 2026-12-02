@@ -37,7 +37,9 @@ PART_DIR = REPO_ROOT / "parts" / "demo_bracket"
 DEFAULT_STEP = PART_DIR / "demo_bracket.step"
 PART_SPEC = PART_DIR / "spec.json"
 DEFAULT_OUT = REPO_ROOT / "out" / "camcraft_demo_bracket"
-REFERENCE_BUILD = REPO_ROOT / "results" / "demo_bracket" / "camcraft_0.28" / "build.json"
+DEMO_RESULTS = REPO_ROOT / "results" / "demo_bracket"
+HISTORICAL_BUILD = DEMO_RESULTS / "camcraft_0.28" / "build.json"
+FORK_BUILD = DEMO_RESULTS / "camcraft_fork" / "build.json"
 
 STOCK_MIN_MM = [-2.0, -2.0, 0.0]
 STOCK_MAX_MM = [122.0, 82.0, 21.0]
@@ -204,7 +206,7 @@ class CamCraftMcpClient:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--camcraft-cli", type=Path, default=None, help="Path to camcraft-cli binary (or on PATH)")
-    ap.add_argument("--step", type=Path, help="Override the selected recipe's bracket STEP")
+    ap.add_argument("--step", type=Path, default=DEFAULT_STEP, help="Override the original bracket STEP")
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help="Output directory")
     ap.add_argument("--post", default="Haas", help="Built-in CamCraft post processor name (default: Haas)")
     ap.add_argument("--millbill-src", type=Path, default=None, help="Optional path to millbill/src for exact 600k scoring")
@@ -219,8 +221,6 @@ def main() -> int:
     args = ap.parse_args()
     args.air_entry = args.air_entry or args.threaded
     thread_spec = json.loads(PART_SPEC.read_text(encoding="utf-8"))["threaded_variant"]
-    target_step = PART_DIR / thread_spec["verification_step"] if args.threaded else DEFAULT_STEP
-    args.step = args.step or target_step
 
     cli_path = args.camcraft_cli or (Path(shutil.which("camcraft-cli")) if shutil.which("camcraft-cli") else None)
     if cli_path is None or not cli_path.is_file():
@@ -230,15 +230,16 @@ def main() -> int:
 
     cli_path = cli_path.resolve()
     cli_sha256 = sha256_file(cli_path)
-    build = json.loads(REFERENCE_BUILD.read_text(encoding="utf-8")) if args.reproduce else None
+    step_sha256 = sha256_file(args.step)
+    reference_build = FORK_BUILD if args.air_entry else HISTORICAL_BUILD
+    build = json.loads(reference_build.read_text(encoding="utf-8")) if args.reproduce else None
     recipe = "threaded" if args.threaded else "air-entry" if args.air_entry else "original"
     nc_hash_keys = {"threaded": "threaded_nc_sha256", "air-entry": "air_entry_nc_sha256", "original": "nc_sha256"}
     expected_nc_sha256 = build[nc_hash_keys[recipe]] if build is not None else None
     if build is not None:
         if cli_sha256 != build["cli_sha256"]:
-            ap.error(f"CamCraft executable SHA-256 {cli_sha256} does not match the reference build in {REFERENCE_BUILD.name}")
-        target_hash_key = "thread_envelope_sha256" if args.threaded else "step_sha256"
-        if sha256_file(args.step) != build[target_hash_key] or args.post != build["post"]:
+            ap.error(f"CamCraft executable SHA-256 {cli_sha256} does not match the reference build in {reference_build.relative_to(REPO_ROOT)}")
+        if step_sha256 != build["step_sha256"] or args.post != build["post"]:
             ap.error("--reproduce requires the selected recipe's reference STEP and the Haas post")
         for relative_path, expected_sha256 in build["asset_sha256"].items():
             asset = cli_path.parent / relative_path
@@ -326,7 +327,7 @@ def main() -> int:
         client.call_tool("add_operation", {"kind": "Face", "name": "OP1 FACE TOP", "source": "stock", "tool": "T1 50MM FACE MILL", "params": {"cut_z": {"reference": "top_of_model", "offset": 0.0}, "top_z": {"reference": "top_of_stock", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 1.0, "stepover": 35.0, "feed": 2100.0, "plunge_feed": 400.0, "climb": True}})
         ops_created.append("OP1 FACE TOP")
 
-        client.call_tool("add_operation", {"kind": "2D Pocket", "name": "OP2 CLOSED POCKET 50X30", "source": "demo_bracket", "tool": "T3 6MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 12.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 4.0, "stepover": 2.5, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 1800.0, "plunge_feed": 450.0, "entry": "helix", "climb": True, **pocket_strategy, **retract}})
+        client.call_tool("add_operation", {"kind": "2D Pocket", "name": "OP2 CLOSED POCKET 50X30", "source": "demo_bracket", "tool": "T3 6MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 12.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "stepdown": 4.0, "stepover": 2.5, "stock_to_leave": 0.0, "feed": 1800.0, "plunge_feed": 450.0, "entry": "helix", "climb": True, **pocket_strategy, **retract}})
         if closed_pocket_feat is not None:
             client.call_tool("set_operation_geometry", {"operation": "OP2 CLOSED POCKET 50X30", "picks": [{"model": "demo_bracket", "id": closed_pocket_feat["floor"]}]})
         ops_created.append("OP2 CLOSED POCKET 50X30")
@@ -344,7 +345,7 @@ def main() -> int:
             slot_params.update(a=[126.0, 40.0], b=[99.0, 40.0], width=8.0, entry="plunge", **retract)
         else:
             slot_kind = "2D Pocket"
-            slot_params.update(floor_stock=0.0, entry="ramp")
+            slot_params.update(entry="ramp")
         client.call_tool("add_operation", {
             "kind": slot_kind, "name": "OP3 OPEN SLOT 25X8", "source": "demo_bracket",
             "tool": "T3 6MM 3FL ENDMILL", "params": slot_params,
@@ -353,7 +354,7 @@ def main() -> int:
             client.call_tool("set_operation_geometry", {"operation": "OP3 OPEN SLOT 25X8", "picks": [{"model": "demo_bracket", "id": open_slot_feat["floor"]}]})
         ops_created.append("OP3 OPEN SLOT 25X8")
 
-        client.call_tool("add_operation", {"kind": "2D Contour", "name": "OP4 OUTER CONTOUR 120X80", "source": "demo_bracket", "tool": "T2 10MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "side": "outside", "stepdown": 5.0, "stock_to_leave": 0.0, "floor_stock": 0.0, "feed": 2400.0, "plunge_feed": 600.0, "climb": True, **contour_entry, **retract}})
+        client.call_tool("add_operation", {"kind": "2D Contour", "name": "OP4 OUTER CONTOUR 120X80", "source": "demo_bracket", "tool": "T2 10MM 3FL ENDMILL", "params": {"top_z": {"reference": "top_of_model", "offset": 0.0}, "bottom_z": {"reference": "bottom_of_model", "offset": 0.0}, "clearance_z": {"reference": "top_of_stock", "offset": 29.0}, "side": "outside", "stepdown": 5.0, "stock_to_leave": 0.0, "feed": 2400.0, "plunge_feed": 600.0, "climb": True, **contour_entry, **retract}})
         if outer_bottom_chains:
             client.call_tool("set_operation_geometry", {"operation": "OP4 OUTER CONTOUR 120X80", "picks": [{"model": "demo_bracket", "id": c["id"]} for c in outer_bottom_chains]}, allow_error=True)
         ops_created.append("OP4 OUTER CONTOUR 120X80")
@@ -407,7 +408,7 @@ def main() -> int:
                     {"xy": [110.0, 70.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
                 ]
             if len(blind_holes) != 2 or args.threaded:
-                # In the threaded target the upper bore shows the crest diameter. Drill the declared minor bores.
+                # Use the declared minor bores for the nominal-thread recipe.
                 blind_holes = spec_blind or [
                     {"xy": [25.0, 40.0], "radius": 2.5, "entry_z": 20.0, "floor_z": 8.0, "through": False, "stepped": False},
                     {"xy": [95.0, 40.0], "radius": 2.5, "entry_z": 20.0, "floor_z": 8.0, "through": False, "stepped": False},
@@ -536,8 +537,7 @@ def main() -> int:
         from cam_agent.services.voxel import Frame
         import eval_stl_vs_step as stl_eval
 
-        score_step = DEFAULT_STEP if args.threaded else args.step
-        samples = stl_eval.load_or_generate_brep_samples(score_step, n_samples=args.samples, cache_dir=args.cache_dir, freecadcmd=args.freecad_cmd, millbill_src=mb_src)
+        samples = stl_eval.load_or_generate_brep_samples(args.step, n_samples=args.samples, cache_dir=args.cache_dir, freecadcmd=args.freecad_cmd, millbill_src=mb_src)
         stock_raw = box_mesh(STOCK_MIN_MM, STOCK_MAX_MM)
         wp, per = E.workpiece(stock_raw, [(Frame("+Z", [0.0, 0.0, 0.0]), nc_path, [], scorer.default_demo_bracket_tools(sweep_thread_mill=False))], rapids=True, arc_tol=E.ARC_TOL, cell=2.0)
         sd = surface_metric(samples, wp.inside, args.tol_mm, features=scorer.default_blind_hole_features(), max_probe=20.0)
@@ -546,6 +546,7 @@ def main() -> int:
 
     out = {
         "cli_sha256": cli_sha256,
+        "verification_step_sha256": step_sha256,
         "recipe": recipe,
         "live_mcp_tool_count": live_tool_count,
         "save_post_script_refused_by_default": save_post_refused,
@@ -567,7 +568,7 @@ def main() -> int:
         "millbill_600k_exact": millbill_eval,
     }
     if args.threaded and millbill_eval is not None:
-        out["millbill_score_scope"] = "original STEP, T6 excluded"
+        out["millbill_score_scope"] = "verification STEP, T6 excluded"
     out_json = args.out_dir / "camcraft_benchmark_results.json"
     out_json.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))

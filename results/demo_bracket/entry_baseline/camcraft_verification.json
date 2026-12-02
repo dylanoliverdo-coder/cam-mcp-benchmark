@@ -1,0 +1,83 @@
+{
+  "program": "camcraft.nc",
+  "source_commit": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+  "nc_sha256": "40db35f3db147e435862bf1c674daedd3114dadef512c25a1547c86eb84ff3d9",
+  "verification_step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "post_ok": true,
+  "dropped_operations": [],
+  "native_verification": {
+    "findings": [],
+    "gate": {
+      "ok": true,
+      "problems": []
+    },
+    "held_by": [],
+    "ok": true,
+    "operations": [
+      {
+        "key": "OP1 FACE TOP",
+        "kind": "Face",
+        "name": "OP1 FACE TOP",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP2 CLOSED POCKET 50X30",
+        "kind": "2D Pocket",
+        "name": "OP2 CLOSED POCKET 50X30",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP3 OPEN SLOT 25X8",
+        "kind": "Slot",
+        "name": "OP3 OPEN SLOT 25X8",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP4 OUTER CONTOUR 120X80",
+        "kind": "2D Contour",
+        "name": "OP4 OUTER CONTOUR 120X80",
+        "notes": [
+          "entry: oblique vertical arc posted as chords - no standard plane"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP5 DRILL 4X 6.6MM THRU",
+        "kind": "Drill",
+        "name": "OP5 DRILL 4X 6.6MM THRU",
+        "notes": [
+          "through holes run 4.483 mm past the part bottom (Break-through 2.500 mm from the full diameter, plus the 1.983 mm drill point), the deepest to Z-4.483",
+          "Break-through below stock: the through hole at (10.000, 10.000) runs to Z-4.483, 4.483 mm under the stock bottom Z0.000 - whatever the stock sits on is cut there; model the parallels, spoil board or fixture under it so the fixture laws judge it, or lower the Break-through"
+        ],
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP6 DRILL 2X 5.0MM BLIND",
+        "kind": "Drill",
+        "name": "OP6 DRILL 2X 5.0MM BLIND",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      },
+      {
+        "key": "OP8 TOP OUTER CHAMFER 1MM",
+        "kind": "2D Chamfer",
+        "name": "OP8 TOP OUTER CHAMFER 1MM",
+        "setup": null,
+        "status": "ok",
+        "warnings": []
+      }
+    ]
+  }
+}

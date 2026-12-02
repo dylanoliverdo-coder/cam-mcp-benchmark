@@ -12,8 +12,5 @@
     "assets/posts/haas.cps": "83356933f2c9918a943e73bdde4fd98fd0a78d9bcacf2386cc83bafa93425e27"
   },
   "artifact_sha256": "404537b1a3dd12844cd390147fb6c7d7e4df69e8485f4483abc86b88e9323e95",
-  "asset_source_commit": "5273cb01911b53cee87ebbc85fd37f3dd478c6ba",
-  "air_entry_nc_sha256": "40db35f3db147e435862bf1c674daedd3114dadef512c25a1547c86eb84ff3d9",
-  "thread_envelope_sha256": "da1ca13da8e16623d26e5ebec2001eaabd08f9ee87595fa2712620474d390f8a",
-  "threaded_nc_sha256": "a9f08b362fd3511d91ea298570801fae60444ffd138124e5751169959261cbe9"
+  "asset_source_commit": "5273cb01911b53cee87ebbc85fd37f3dd478c6ba"
 }

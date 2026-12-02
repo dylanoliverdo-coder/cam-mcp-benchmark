@@ -15,10 +15,10 @@
   "arms": [
     {
       "arm": "camcraft",
-      "version": "camcraft-cli 0.28.0 (boa_engine)",
+      "version": "camcraft-cli 0.29.0 (boa_engine)",
       "program": "camcraft.nc",
       "program_sha256": "40db35f3db147e435862bf1c674daedd3114dadef512c25a1547c86eb84ff3d9",
-      "generation_seconds": 5.18,
+      "generation_seconds": 19.68,
       "operations": 7,
       "covered_features": 7,
       "surface_within_tol_pct": 99.53,
@@ -116,7 +116,10 @@
       ],
       "stock_bite_threshold_mm": 0.01,
       "score_receipt": "camcraft_score.json",
-      "entry_receipt": "camcraft_entry_replay.json"
+      "entry_receipt": "camcraft_entry_replay.json",
+      "source_commit": "34c077d19e1d83165aec33e2d901a9b2be208104",
+      "build_manifest": "../camcraft_fork/build.json",
+      "native_verification_receipt": "camcraft_verification.json"
     },
     {
       "arm": "freecad",

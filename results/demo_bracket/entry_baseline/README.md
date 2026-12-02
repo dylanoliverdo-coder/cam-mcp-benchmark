@@ -4,7 +4,7 @@ Both programs cover facing, closed pocket, open slot, outside profile, through d
 
 | Arm | Posted NC | In tolerance | Excess / gouge | Estimated cycle | Native operations |
 |---|---|---:|---:|---:|---:|
-| CamCraft 0.28 | [Haas](camcraft.nc) | 99.53% | 0.314 / 0.003 cm³ | 4.69 min | 7 |
+| CamCraft 0.29 fork | [Haas](camcraft.nc) | 99.53% | 0.314 / 0.003 cm³ | 4.69 min | 7 |
 | FreeCAD 26.3 | [LinuxCNC](freecad.ngc) | 99.57% | 0.286 / 0.006 cm³ | 3.32 min | 8 |
 
 The [threaded CamCraft variant](../threaded_baseline/README.md) adds OP7 for both M6×1.0 locations and includes its own posted NC and verification receipts.
@@ -17,11 +17,11 @@ The [threaded CamCraft variant](../threaded_baseline/README.md) adds OP7 for bot
 - The raw-stock-height checker still reports 13 rapid flags for the new CamCraft post and zero for FreeCAD. The ordered replay computes contact with material left at each move. Its scope is 3-axis work-coordinate cutter motion against the benchmark blank. Machine-coordinate homes, holders, fixtures and machine limits are outside that replay.
 - The geometric scores use a separate final-stock evaluation at ±0.1 mm over the original 600,000 B-rep samples. Cycle times are estimates from the posted NC.
 
-[Summary and hashes](summary.json) · [CamCraft entry replay](camcraft_entry_replay.json) · [FreeCAD entry replay](freecad_entry_replay.json) · [CamCraft geometry](camcraft_score.json) · [FreeCAD geometry](freecad_score.json)
+[Summary and hashes](summary.json) · [CamCraft verification](camcraft_verification.json) · [CamCraft entry replay](camcraft_entry_replay.json) · [FreeCAD entry replay](freecad_entry_replay.json) · [CamCraft geometry](camcraft_score.json) · [FreeCAD geometry](freecad_score.json)
 
 ## Regenerate and score
 
-Use the scorer and FreeCADCmd version in the [repository quick-start](../../../README.md#reproduce-the-scores). Set `MILLBILL_SRC` to the public MillBill checkout and `FREECADCMD` to the FreeCADCmd executable. Extract the pinned [CamCraft bundle](../camcraft_0.28/build.json) with its assets beside the executable.
+Use the scorer and FreeCADCmd version in the [repository quick-start](../../../README.md#reproduce-the-scores). Set `MILLBILL_SRC` to the public MillBill checkout and `FREECADCMD` to the FreeCADCmd executable. Extract the pinned [CamCraft fork bundle](../camcraft_fork/build.json) with its assets beside the executable.
 
 ```bash
 python harnesses/run_camcraft_mcp.py --air-entry --reproduce \
@@ -37,7 +37,7 @@ python harnesses/score_nc_millbill_exact.py --nc out/entry-freecad/program.ngc \
   --cache-dir out/brep-samples --out-dir out/entry-freecad-score
 ```
 
-The pinned CamCraft recipe regenerated the checked-in program byte for byte. Repeating the FreeCAD generation yielded the same program with a new post timestamp. The commands can run with a saved bracket and its open-source dependencies.
+The pinned fork verified all seven operations on the original STEP and regenerated the checked-in program byte for byte. The geometry scores use that same NC. Repeating the FreeCAD generation yielded the same program with a new post timestamp. The commands can run with a saved bracket and its open-source dependencies.
 
 ## Mastercam rerun
 
