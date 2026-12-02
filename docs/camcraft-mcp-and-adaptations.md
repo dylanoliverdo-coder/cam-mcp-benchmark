@@ -6,18 +6,20 @@
 
 ### Tool Inventory by Category (158 Tools)
 
-| Category | Count | Representative Tools |
+Exact counts matching [`results/demo_bracket/camcraft_0.28/camcraft_mcp_inventory.json`](../results/demo_bracket/camcraft_0.28/camcraft_mcp_inventory.json):
+
+| Category (`inventory` key) | Count | Representative Tools |
 |---|---:|---|
-| Tools, Holders & Assemblies | 33 | `add_tool`, `edit_tool`, `set_tool_holder`, `set_tool_cutter_params`, `set_tool_assembly`, `convert_tool_step_to_profile` |
-| Operations, Patterns & Recipes | 20 | `add_operation`, `edit_operation`, `set_operation_geometry`, `set_operation_do_not_touch`, `create_pattern_folder`, `save_cut_recipe` |
-| Workholding & Fixtures | 19 | `add_builtin_vise`, `add_fixture_plate`, `place_on_plate`, `locate_part`, `get_fixture_findings`, `add_accessory` |
-| Stock, Setups & WCS | 19 | `fit_stock`, `set_stock`, `set_wcs`, `set_work_offset`, `add_setup`, `place_setup_origin`, `set_wcs_from_features` |
-| CAD Import & Feature Discovery | 17 | `import_model`, `detect_pockets`, `detect_holes`, `list_features`, `pick_in_box`, `lay_part_on_face`, `repair_model` |
-| Project, Material & Cutting Data | 16 | `open_project`, `save_project`, `get_job`, `undo`, `redo`, `set_work_material`, `suggest_cutting_data`, `apply_cutting_data` |
-| DXF / SVG / Sketch Profiles | 11 | `import_dxf`, `import_svg`, `add_sketch_recipe`, `add_quick_op`, `insert_text` |
-| Posting & Machine Definitions | 10 | `post`, `list_posts`, `select_post`, `preview_post`, `get_post_options`, `set_post_options`, `load_machine` |
-| Simulation, Verification & Rendering | 3 | `generate`, `verify`, `render_stock` |
-| Other Utility Tools | 10 | `list_operation_types`, `set_tool`, `set_tool_number`, `rename_operation`, `reorder_operation` |
+| Tools, Holders & Assemblies (`tools_and_holders`) | 36 | `add_tool`, `edit_tool`, `set_tool`, `set_tool_number`, `set_tool_holder`, `set_tool_cutter_params`, `set_tool_assembly`, `convert_tool_step_to_profile` |
+| Operations, Patterns & Recipes (`operations_and_recipes`) | 30 | `list_operation_types`, `add_operation`, `edit_operation`, `set_operation_geometry`, `set_operation_do_not_touch`, `create_pattern_folder`, `add_sketch_recipe`, `add_quick_op`, `save_cut_recipe` |
+| Workholding & Fixtures (`workholding_and_fixtures`) | 23 | `add_builtin_vise`, `add_fixture_plate`, `place_on_plate`, `locate_part`, `get_fixture_findings`, `add_accessory`, `add_mod_vise_pair` |
+| Stock, Setups & WCS (`stock_and_wcs`) | 19 | `fit_stock`, `set_stock`, `render_stock`, `set_wcs`, `set_work_offset`, `add_setup`, `place_setup_origin` |
+| CAD Import & Feature Discovery (`cad_and_features`) | 17 | `import_model`, `detect_pockets`, `detect_holes`, `list_features`, `pick_in_box`, `lay_part_on_face`, `set_wcs_from_features`, `repair_model` |
+| Project, Material & Cutting Data (`project_and_doc`) | 13 | `open_project`, `save_project`, `get_job`, `undo`, `redo`, `set_units`, `set_work_material`, `suggest_cutting_data`, `apply_cutting_data` |
+| Posting & Machine Definitions (`posting_and_machines`) | 9 | `post`, `list_posts`, `select_post`, `preview_post`, `get_post_options`, `set_post_options`, `load_machine`, `edit_machine`, `save_post_script` |
+| DXF / SVG / Sketch Profiles (`dxf_svg_sketch`) | 7 | `import_dxf`, `import_svg`, `move_dxf_profile`, `move_profile_chains`, `split_profile`, `insert_text`, `insert_outline_text` |
+| Simulation & Verification (`simulation_verify_render`) | 2 | `generate`, `verify` |
+| Other Specialized Tools (`other`) | 2 | `set_lathe_insert_zone`, `set_mod_jaw` |
 
 ### Built-in Safety Gates
 

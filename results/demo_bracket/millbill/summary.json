@@ -1,6 +1,6 @@
 {
   "part": "parts/demo_bracket/demo_bracket.step",
-  "scorer": "MillBill 600,000-point exact swept-volume surface_metric (tolerance 0.20 mm)",
+  "scorer": "MillBill 600,000-point exact swept-volume surface_metric (±0.1 mm tolerance)",
   "source_project": "https://github.com/kulibinai/millbill",
   "saved_runs": [
     {

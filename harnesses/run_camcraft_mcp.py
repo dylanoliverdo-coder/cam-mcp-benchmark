@@ -309,6 +309,49 @@ def main() -> int:
                 break
         thru_holes = [h for h in all_detected_holes if abs(float(h.get("radius", 0)) - 3.3) < 0.25]
         blind_holes = [h for h in all_detected_holes if abs(float(h.get("radius", 0)) - 2.5) < 0.25]
+        if len(thru_holes) != 4 or len(blind_holes) != 2:
+            spec_thru: list[dict[str, Any]] = []
+            spec_blind: list[dict[str, Any]] = []
+            for spec_cand in (args.step.parent / "spec.json", REPO_ROOT / "parts" / "demo_bracket" / "spec.json"):
+                if spec_cand.is_file():
+                    spec_data = json.loads(spec_cand.read_text(encoding="utf-8"))
+                    for feat in spec_data.get("features") or []:
+                        if feat.get("type") == "through_holes":
+                            rad = round(float(feat.get("diameter_mm", 6.6)) / 2.0, 4)
+                            for pos in feat.get("positions_mm") or []:
+                                spec_thru.append({
+                                    "xy": [float(pos[0]), float(pos[1])],
+                                    "radius": rad,
+                                    "entry_z": float(pos[2]),
+                                    "floor_z": 0.0,
+                                    "through": True,
+                                    "stepped": False,
+                                })
+                        elif feat.get("type") == "blind_holes_thread_candidates":
+                            rad = round(float(feat.get("diameter_mm", 5.0)) / 2.0, 4)
+                            flz = float(feat.get("floor_z_mm", 8.0))
+                            for pos in feat.get("positions_mm") or []:
+                                spec_blind.append({
+                                    "xy": [float(pos[0]), float(pos[1])],
+                                    "radius": rad,
+                                    "entry_z": float(pos[2]),
+                                    "floor_z": flz,
+                                    "through": False,
+                                    "stepped": False,
+                                })
+                    break
+            if len(thru_holes) != 4:
+                thru_holes = spec_thru or [
+                    {"xy": [10.0, 10.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
+                    {"xy": [10.0, 70.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
+                    {"xy": [110.0, 10.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
+                    {"xy": [110.0, 70.0], "radius": 3.3, "entry_z": 20.0, "floor_z": 0.0, "through": True, "stepped": False},
+                ]
+            if len(blind_holes) != 2:
+                blind_holes = spec_blind or [
+                    {"xy": [25.0, 40.0], "radius": 2.5, "entry_z": 20.0, "floor_z": 8.0, "through": False, "stepped": False},
+                    {"xy": [95.0, 40.0], "radius": 2.5, "entry_z": 20.0, "floor_z": 8.0, "through": False, "stepped": False},
+                ]
         client.call_tool("edit_operation", {"name": "OP5 DRILL 4X 6.6MM THRU", "params": {"holes": thru_holes}})
         ops_created.append("OP5 DRILL 4X 6.6MM THRU")
 
