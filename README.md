@@ -4,23 +4,37 @@ This benchmark runs CamCraft, FreeCAD and Mastercam on one public 6061-T6 bracke
 
 [Matched inch results, NC and native projects](results/demo_bracket/profile_leads_inch/README.md) · [Original STEP](parts/demo_bracket/demo_bracket.step) · [Earlier inch runs](results/demo_bracket/standard_inch/README.md) · [Reproduce the scores](#reproduce-the-scores)
 
-For Mastercam contour programming, the [cutter compensation skill](.agents/skills/mastercam-cutter-comp/SKILL.md) checks the first chain selection against a section of the original STEP and compares the posted D3 slot and D8 rest finishes with verified Mastercam motion.
+## December 3 · Mastercam shop results
 
-**December 3 shop handback.** The shop reports that the native D3 and D8 chains passed. It preserved the first lab post that returned HOLD and produced a corrected Mastercam G20 repost that passed. The native stock STL has four reported non-manifold edges. [Shop result and open checks](results/demo_bracket/mastercam_shop_2026-12-03/README.md)
+The shop used the CamCraft process plan on the licensed Mastercam seat. It reports the following results for the digital run.
+
+| What the shop checked | Result |
+|---|---|
+| D3 slot-wall and D8 slot-root rest finishes | **2/2 native chains passed** |
+| First lab post | **HOLD** · original post preserved |
+| Corrected native G20 repost | **PASS** · posted cutter-comp check |
+| T1 face-mill angle | **PASS** · automatic change, restore and reopen |
+| Native stock STL | **4 non-manifold edges** |
+| Corrected repost’s surface score and cycle estimate | Pending receipt and replay of the shop NC |
+
+The shop verified the archive hashes and CRC. Its review records geometry residuals and post/material discrepancies. Physical tooling and thread-fit checks remain open. Dylan retains spindle release. [Shop handback record](results/demo_bracket/mastercam_shop_2026-12-03/README.md) · [Machine-readable shop results](results/demo_bracket/mastercam_shop_2026-12-03/shop-result.json) · [Cutter-comp checks](.agents/skills/mastercam-cutter-comp/SKILL.md)
+
+## Head-to-head results · standard inch tools
+
+Each cell links to the score for that posted NC. It gives the share of 600,000 surface samples within ±0.1 mm of the original STEP and the estimated cycle time including tool changes. These twelve posts precede the December 3 shop handback. For threaded programs the time includes thread milling and the standard surface score excludes its sweep.
+
+| Program | CamCraft 0.29 fork | FreeCAD 26.3 | Mastercam 2027 |
+|---|---:|---:|---:|
+| Air-entry | [99.57% · 4.38 min](results/demo_bracket/profile_leads_inch/camcraft-air-entry/score.json) | [99.56% · 3.29 min](results/demo_bracket/profile_leads_inch/freecad-air-entry/score.json) | [99.56% · 3.12 min](results/demo_bracket/standard_inch/mastercam-air-entry/score.json) |
+| Air-entry with M6 threads | [99.57% · 10.60 min](results/demo_bracket/profile_leads_inch/camcraft-air-entry-threaded/score.json) | [99.56% · 3.83 min](results/demo_bracket/profile_leads_inch/freecad-air-entry-threaded/score.json) | [99.56% · 3.61 min](results/demo_bracket/standard_inch/mastercam-air-entry-threaded/score.json) |
+| Finishing | [99.47% · 8.02 min](results/demo_bracket/profile_leads_inch/camcraft-shop-finish/score.json) | [99.48% · 4.87 min](results/demo_bracket/profile_leads_inch/freecad-finishing/score.json) | [99.48% · 4.04 min](results/demo_bracket/standard_inch/mastercam-shop-finish/score.json) |
+| Finishing with M6 threads | [99.47% · 14.25 min](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/score.json) | [99.48% · 5.41 min](results/demo_bracket/profile_leads_inch/freecad-finishing-threaded/score.json) | [99.40% · 4.54 min](results/demo_bracket/standard_inch/mastercam-shop-finish-threaded/score.json) |
+
+The finishing programs rough and finish the pocket, size the open slot with D3 wear and rest-machine its square roots with a 1/8″ end mill and D8 wear. The threaded versions cut both M6×1 bores. [Operation counts, excess stock, gouge and thread measurements](results/demo_bracket/profile_leads_inch/README.md#posted-results)
+
+CamCraft and FreeCAD match Mastercam’s 90° tangent lead on the outside profile across 36 cutting laps, within .0001″ per checked coordinate or arc-center offset. The 16 stock-entry replays for those eight posts found zero endmill plunges and zero rapids into remaining stock.
 
 ![Outside-profile entry and exit measured from each system’s posted G-code](results/demo_bracket/profile_leads_inch/profile-detail.png)
-
-## Matched outside-profile leads · standard inch tools
-
-CamCraft and FreeCAD now enter and leave the north wall on the same 90° tangent arcs as Mastercam. All 36 outside-profile cutting laps across eight regenerated programs match the reference posts within .0001″ per checked coordinate or arc-center offset. All 16 stock-entry replays found zero endmill plunges and zero rapids into remaining stock.
-
-| Workflow | Air-entry score | Air-entry time | Finishing score | Finishing time |
-|---|---:|---:|---:|---:|
-| CamCraft | 99.57% | 4.38 min | 99.47% | 8.02 min |
-| FreeCAD | 99.56% | 3.29 min | 99.48% | 4.87 min |
-| Mastercam | 99.56% | 3.12 min | 99.48% | 4.04 min |
-
-The finishing programs rough and finish the pocket, size the open slot with D3 wear and rest-machine its square roots with a 1/8″ end mill and D8 wear. The threaded variants cut both M6×1 bores. FreeCAD’s finishing jobs use the included LinuxCNC wear post with zero-based diameter wear. Times in the table are NC estimates for the unthreaded programs. [Full-part plots, threaded variants and verification](results/demo_bracket/profile_leads_inch/README.md)
 
 ## Original tooling · air-entry baseline
 

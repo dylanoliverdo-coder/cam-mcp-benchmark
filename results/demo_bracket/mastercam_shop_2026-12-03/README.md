@@ -14,4 +14,6 @@ The shop ran the CamCraft process plan on the licensed Mastercam seat for the [p
 
 The shop identifies the deliverable as `shop-handoff-digital-20261203.zip`. It contains the native MCAM, untouched posted NC, native stock STL, actual maps, receipts and repeatable checks. Its `handback/README.txt` records geometry residuals, post and material discrepancies, and outstanding physical tooling and thread checks. The lab has received the shop's summary. Archive inspection and independent replay of this shop post are pending transfer of the ZIP.
 
+The corrected repost’s surface score, excess stock, raw gouge and cycle estimate are pending lab replay. [Machine-readable results](shop-result.json)
+
 Digital work stopped at verification. Dylan retains spindle release. The [head-to-head scores](../profile_leads_inch/README.md) belong to the earlier comparison runs.

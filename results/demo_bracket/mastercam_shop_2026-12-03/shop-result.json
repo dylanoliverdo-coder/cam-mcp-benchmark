@@ -1,0 +1,41 @@
+{
+  "run_date": "2026-12-03",
+  "workflow": "CamCraft process plan executed in Mastercam 2027",
+  "evidence_source": "shop handback summary",
+  "native_chain_checks": {
+    "D3_slot_wall": "PASS",
+    "D8_slot_root_rest_finish": "PASS"
+  },
+  "first_lab_post": {
+    "status": "HOLD",
+    "preserved": true
+  },
+  "corrected_native_repost": {
+    "units": "G20",
+    "posted_cutter_comp_check": "PASS"
+  },
+  "T1_face_mill_angle_change_restore_reopen": "PASS",
+  "native_stock_stl": {
+    "non_manifold_edges": 4
+  },
+  "archive": {
+    "filename": "shop-handoff-digital-20261203.zip",
+    "hash_and_crc_check": "PASS (shop reported)"
+  },
+  "lab_replay": {
+    "status": "pending archive transfer",
+    "within_tol_pct": null,
+    "excess_cm3": null,
+    "raw_gouge_cm3": null,
+    "cycle_min": null
+  },
+  "shop_review_items": [
+    "geometry residuals",
+    "post and material discrepancies"
+  ],
+  "physical_checks_pending": [
+    "tooling",
+    "thread fit"
+  ],
+  "spindle_release_owner": "Dylan"
+}

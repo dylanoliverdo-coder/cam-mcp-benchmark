@@ -8,6 +8,8 @@ The plots show the cutter center. The entry and exit share one tangent point on 
 
 ## Posted results
 
+The later [December 3 Mastercam shop result](../mastercam_shop_2026-12-03/README.md) records the corrected G20 repost and native chain checks. Its own NC score is pending lab replay.
+
 | Run | Ops | In tolerance | Excess / raw gouge (cm³) | Est. min | Evidence |
 |---|---:|---:|---:|---:|---|
 | CamCraft · air-entry | 7 | 99.57% | 0.326 / 0.003 | 4.38 | [NC](camcraft-air-entry/program.nc) · [Score](camcraft-air-entry/score.json) · [Project](camcraft-air-entry/program.camproj.gz) · [Laps](camcraft-air-entry/profile-comparison.json) |
