@@ -1,0 +1,43 @@
+{
+  "reference_sha256": "46e54b1e5b2d16b7ee748a14eaa0e74f315c7479409825b7865258761ecb231c",
+  "nc_sha256": "dadd15c8e31750beb03ad18ddaf1d94b066b62f33b1da844047c00b9445751ea",
+  "tolerance_in": 0.0002,
+  "laps": [
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "z_in": 0.5906,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "z_in": 0.3937,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "z_in": 0.1969,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "z_in": 0.0,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    }
+  ]
+}

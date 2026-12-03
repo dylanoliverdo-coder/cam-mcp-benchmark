@@ -1,0 +1,71 @@
+{
+  "translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "up": "+Z",
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "50MM FACE MILL",
+      "category": "face_mill",
+      "diameter_mm": 50.0
+    },
+    {
+      "tool_number": 2,
+      "name": "10MM 3FL ENDMILL",
+      "category": "endmill",
+      "diameter_mm": 10.0
+    },
+    {
+      "tool_number": 3,
+      "name": "6MM 3FL ENDMILL",
+      "category": "endmill",
+      "diameter_mm": 6.0
+    },
+    {
+      "tool_number": 4,
+      "name": "6.6MM CARBIDE DRILL",
+      "category": "twist_drill",
+      "diameter_mm": 6.6,
+      "shape_params": {
+        "Diameter": 6.6,
+        "TipAngle": 118.0
+      }
+    },
+    {
+      "tool_number": 5,
+      "name": "5.0MM M6 TAP DRILL",
+      "category": "twist_drill",
+      "diameter_mm": 5.0,
+      "shape_params": {
+        "Diameter": 5.0,
+        "TipAngle": 118.0
+      }
+    },
+    {
+      "tool_number": 6,
+      "name": "M6X1.0 THREAD MILL",
+      "category": "thread_mill",
+      "diameter_mm": 4.5
+    },
+    {
+      "tool_number": 7,
+      "name": "10MM 90DEG CHAMFER MILL",
+      "category": "chamfer_mill",
+      "diameter_mm": 10.0,
+      "shape_params": {
+        "Diameter": 10.0,
+        "CuttingEdgeAngle": 90.0,
+        "TipDiameter": 0.0
+      }
+    },
+    {
+      "tool_number": 8,
+      "category": "endmill",
+      "diameter_mm": 3.175
+    }
+  ],
+  "operations": []
+}

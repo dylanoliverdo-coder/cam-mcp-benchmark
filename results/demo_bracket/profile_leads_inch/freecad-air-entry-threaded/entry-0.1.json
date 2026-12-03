@@ -1,0 +1,84 @@
+{
+  "nc_file": "program.ngc",
+  "nc_sha256": "dadd15c8e31750beb03ad18ddaf1d94b066b62f33b1da844047c00b9445751ea",
+  "cell_mm": 0.1,
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "stock_bite_threshold_mm": 0.01,
+  "excluded_machine_coordinate_blocks": 0,
+  "parse_warnings": [],
+  "unmapped_below_top_moves": [],
+  "operations": [
+    {
+      "operation": "01 FACE FROM AIR",
+      "tool": 1,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "02 THROUGH DRILL",
+      "tool": 4,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "03 BLIND DRILL",
+      "tool": 5,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "04 POCKET HELIX",
+      "tool": 3,
+      "below_top_rapids": 5,
+      "milling_axial_descents": 5,
+      "descending_xy_feed_segments": 320
+    },
+    {
+      "operation": "05 SLOT SOUTH",
+      "tool": 3,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "06 SLOT NORTH",
+      "tool": 3,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "tool": 2,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 4,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "08 CHAMFER FROM AIR",
+      "tool": 7,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "THREAD MILL TWO M6X1",
+      "tool": 6,
+      "below_top_rapids": 8,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    }
+  ],
+  "findings": [],
+  "ok": true
+}

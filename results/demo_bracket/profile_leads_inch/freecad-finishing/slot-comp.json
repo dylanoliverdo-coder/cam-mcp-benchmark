@@ -1,0 +1,47 @@
+{
+  "compensation": "G41 D3",
+  "engage_and_cancel": [
+    {
+      "code": 41,
+      "x_mm": 134.4651,
+      "d3": true
+    },
+    {
+      "code": 40,
+      "x_mm": 136.464,
+      "d3": false
+    }
+  ],
+  "floor_tool_center_y_mm": {
+    "40.825": 40.8254,
+    "39.175": 39.1744
+  },
+  "wear_assumption": "Programmed centers use nominal cutter geometry. D3 starts at zero wear.",
+  "rest_finish": {
+    "register": 8,
+    "lead_moves": [
+      {
+        "code": 41,
+        "xy_from_mm": [
+          104.0003,
+          40.4114
+        ],
+        "xy_to_mm": [
+          104.0003,
+          42.4129
+        ]
+      },
+      {
+        "code": 40,
+        "xy_from_mm": [
+          104.0994,
+          37.5869
+        ],
+        "xy_to_mm": [
+          104.0994,
+          39.5884
+        ]
+      }
+    ]
+  }
+}

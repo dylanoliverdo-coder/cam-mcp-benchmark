@@ -1,0 +1,237 @@
+{
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "runs": [
+    {
+      "folder": "camcraft-air-entry",
+      "nc_file": "program.nc",
+      "nc_sha256": "69fb75d3e8bd0b32eb5e35b6440b475979f6db01e3679403f36b9c83023b3d54",
+      "project": "program.camproj.gz",
+      "project_sha256": "42f83db977b0e40dd6a069b42202740a1c2bb0a871a832102975ecf3fa83bc0c",
+      "mastercam_reference": "mastercam-air-entry",
+      "operations": 7,
+      "laps": 4,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.57,
+      "excess_cm3": 0.326,
+      "raw_gouge_cm3": 0.003,
+      "cycle_min": 4.38,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        }
+      ]
+    },
+    {
+      "folder": "freecad-air-entry",
+      "nc_file": "program.ngc",
+      "nc_sha256": "b764bd7f1254dceeb67b5bd43da3fadb5c603a73d16067d09ee291adde83fe7c",
+      "project": "program.FCStd",
+      "project_sha256": "e91827bb2351b031065ca62c42ac56c2cfc9cf5e4926ca686bc402746644aef2",
+      "mastercam_reference": "mastercam-air-entry",
+      "operations": 8,
+      "laps": 4,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.56,
+      "excess_cm3": 0.338,
+      "raw_gouge_cm3": 0.007,
+      "cycle_min": 3.29,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        }
+      ]
+    },
+    {
+      "folder": "camcraft-air-entry-threaded",
+      "nc_file": "program.nc",
+      "nc_sha256": "eb05679a5e4c705f2f076bfd8efb2675aedce10f1f724bb433051dbe0a55b3cc",
+      "project": "program.camproj.gz",
+      "project_sha256": "da47bf9a6c3f4a8ab4742ff27806f6f46b590d15c5b4ca9201643671c759e9c5",
+      "mastercam_reference": "mastercam-air-entry-threaded",
+      "operations": 8,
+      "laps": 4,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.57,
+      "excess_cm3": 0.326,
+      "raw_gouge_cm3": 0.003,
+      "cycle_min": 10.6,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        }
+      ]
+    },
+    {
+      "folder": "freecad-air-entry-threaded",
+      "nc_file": "program.ngc",
+      "nc_sha256": "dadd15c8e31750beb03ad18ddaf1d94b066b62f33b1da844047c00b9445751ea",
+      "project": "program.FCStd",
+      "project_sha256": "b60749e6f0e476f65611c8c76580cbb6681d9c9df4df17c99765c84a728361ff",
+      "mastercam_reference": "mastercam-air-entry-threaded",
+      "operations": 9,
+      "laps": 4,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.56,
+      "excess_cm3": 0.338,
+      "raw_gouge_cm3": 0.007,
+      "cycle_min": 3.83,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 0
+        }
+      ]
+    },
+    {
+      "folder": "camcraft-shop-finish",
+      "nc_file": "program.nc",
+      "nc_sha256": "1c035579acd115dafe6d416fa7dab835df4a1d3ce02b6989db5774f2c96da2c9",
+      "project": "program.camproj.gz",
+      "project_sha256": "3ec08f068ff0509607e1d70f5ecc0023efad4d6e898de99a6ebb3356373d0f8b",
+      "mastercam_reference": "mastercam-shop-finish",
+      "operations": 15,
+      "laps": 5,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.47,
+      "excess_cm3": 0.299,
+      "raw_gouge_cm3": 0.013,
+      "cycle_min": 8.02,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 5
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 5
+        }
+      ]
+    },
+    {
+      "folder": "freecad-finishing",
+      "nc_file": "program.ngc",
+      "nc_sha256": "957a7863644818e9546eb2cd1d6fa9cc3bfc99ba3fe9aa598803431171b599e2",
+      "project": "program.FCStd",
+      "project_sha256": "98fe3c22bbba132c5fabdc6c2abb68f26aec2ad80245a4d69d4a35574c78a93c",
+      "mastercam_reference": "mastercam-shop-finish",
+      "operations": 20,
+      "laps": 5,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.48,
+      "excess_cm3": 0.299,
+      "raw_gouge_cm3": 0.015,
+      "cycle_min": 4.87,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 6
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 6
+        }
+      ]
+    },
+    {
+      "folder": "camcraft-shop-finish-threaded",
+      "nc_file": "program.nc",
+      "nc_sha256": "c9a53881e82f2887ebf5583e529c4ecdbad033906f9ad6a7c35cb8b3682bbc88",
+      "project": "program.camproj.gz",
+      "project_sha256": "6dc970ab15ef68eaed6ac4f064e9a022b2d03ff24e518fd5a2ad22c2f1692936",
+      "mastercam_reference": "mastercam-shop-finish-threaded",
+      "operations": 16,
+      "laps": 5,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.47,
+      "excess_cm3": 0.299,
+      "raw_gouge_cm3": 0.013,
+      "cycle_min": 14.25,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 5
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 5
+        }
+      ]
+    },
+    {
+      "folder": "freecad-finishing-threaded",
+      "nc_file": "program.ngc",
+      "nc_sha256": "37a8f1749962e6fc8969badc63255ea80efb195467b674c4141b7c0984007ee8",
+      "project": "program.FCStd",
+      "project_sha256": "4ef4dd38c86a6419fd23fe6321a9b6284b575006ea426e2fa8d5598209be5601",
+      "mastercam_reference": "mastercam-shop-finish-threaded",
+      "operations": 21,
+      "laps": 5,
+      "max_component_delta_in": 0.0001,
+      "within_tol_pct": 99.48,
+      "excess_cm3": 0.299,
+      "raw_gouge_cm3": 0.015,
+      "cycle_min": 5.41,
+      "entry": [
+        {
+          "cell_mm": 0.1,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 6
+        },
+        {
+          "cell_mm": 0.05,
+          "endmill_axial_contacts": 0,
+          "rapids_into_stock": 0,
+          "hole_rim_chamfer_contacts": 6
+        }
+      ]
+    }
+  ]
+}

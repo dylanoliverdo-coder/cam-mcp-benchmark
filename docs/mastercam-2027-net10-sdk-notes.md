@@ -33,4 +33,10 @@ Typed tool edits bind approval to the document revision and the original tool ge
 
 ## 7. Export a saved Stock Model
 
-The combined 2027 regeneration and export command produced zero bytes on the public bracket despite reporting regeneration success. A separate `OperationsManager.ExportStockModelToSTL(opId, path)` call on a clean Stock Model after reopening the saved project exported both meshes on the lab seat. The successful sequence follows the 2026 harness, which exports an existing Stock Model. Whether reopening is needed in 2027 remains open. [Native exports and mesh checks](../results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)
+The combined 2027 regeneration and export command produced zero bytes on the public bracket despite reporting regeneration success. A separate `OperationsManager.ExportStockModelToSTL(opId, path)` call on a clean Stock Model after reopening the saved project exported both meshes on the lab seat. The successful sequence follows the 2026 harness, which exports an existing Stock Model. In a later in-session rerun, the bridge reported successful regeneration while the new Stock Model stayed dirty. A second request and an explicit managed regeneration left it dirty, so the export was still held on that run. [Native exports and mesh checks](../results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)
+
+## 8. Check open-chain travelbefore choosing compensation
+
+Mastercam can reverse an open chain assembled from wireframe, even when the input entities were drawn in the intended order. Assign the compensation side against the actual travel direction. Multiplane AutoContour uses tool-plane chain geometry and the clear side of the part for this decision. On the bracket, a correct G41 slot floor pass has cutter centers at Y39 and Y41 mm, with the lower wall traversed toward the opening and the upper wall traversed toward the root. The programmed center path already includes the nominal cutter radius. [Posted finish evidence](../results/demo_bracket/shop_finish/README.md#cutter-compensation)
+
+An air-entry replay only checks the stock present during approach and rapid moves. The wrong-sided finish passed those checks and still cut deep into the walls. Verify the posted cutter sweep against the protected part surfaces as well.

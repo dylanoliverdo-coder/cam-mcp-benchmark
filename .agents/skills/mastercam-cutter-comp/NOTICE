@@ -1,0 +1,67 @@
+NOTICE
+
+cam-mcp-benchmark
+Copyright 2026 cam-mcp-benchmark contributors
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It includes benchmark fixtures, evaluation methodology, and references to the
+following third-party open-source projects:
+
+------------------------------------------------------------------------------
+1. kulibinai/millbill (MIT License)
+------------------------------------------------------------------------------
+- Repository: https://github.com/kulibinai/millbill
+- Paper: Savrasov et al., arXiv:2611.22565
+- Included asset: `parts/demo_bracket/demo_bracket.step` (120 x 80 x 20 mm
+  demo bracket CAD fixture) and reference evaluation methodology (`surface_metric`
+  600,000-point B-rep swept-volume scoring).
+
+MIT License
+
+Copyright (c) kulibinai / MillBill contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+2. NeoTech/Camcraft (Apache License, Version 2.0)
+------------------------------------------------------------------------------
+- Repository: https://github.com/NeoTech/Camcraft
+- Scope: Open-source Rust CAM engine (`camcraft-cli 0.28.0`) and built-in
+  JSON-RPC 2.0 MCP server evaluated in Arm 2 (`results/demo_bracket/camcraft_0.28/`)
+  and documented in `docs/camcraft-mcp-and-adaptations.md`.
+- Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------------
+3. FunSize77/MastercamMCP (MIT License)
+------------------------------------------------------------------------------
+- Repository: https://github.com/FunSize77/MastercamMCP
+- Upstream commit: `1eaa25857`
+- Copyright (c) 2026 Jericka Rhodes
+- Scope: Base Mastercam 2027 NET-Hook C# bridge plugin and Python MCP server
+  architecture referenced in Arm 3 (`results/demo_bracket/mastercam_2027_mcp/`)
+  and `docs/mastercam-2027-net10-sdk-notes.md`.
+
+------------------------------------------------------------------------------
+4. Praket7/mastercam-mcp (Apache License, Version 2.0)
+------------------------------------------------------------------------------
+- Repository: https://github.com/Praket7/mastercam-mcp
+- Upstream commit: `5d8c927cb`
+- Scope: Safety policy (`HARD_READ_ONLY`), approval/rollback ledger, and
+  hash-chained audit log design adapted for Mastercam MCP safety verification.
+- Licensed under the Apache License, Version 2.0 (see LICENSE).

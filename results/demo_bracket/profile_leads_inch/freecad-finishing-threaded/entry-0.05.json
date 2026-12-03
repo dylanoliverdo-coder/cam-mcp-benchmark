@@ -1,0 +1,277 @@
+{
+  "nc_file": "program.ngc",
+  "nc_sha256": "37a8f1749962e6fc8969badc63255ea80efb195467b674c4141b7c0984007ee8",
+  "cell_mm": 0.05,
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "stock_bite_threshold_mm": 0.01,
+  "excluded_machine_coordinate_blocks": 0,
+  "parse_warnings": [],
+  "unmapped_below_top_moves": [],
+  "operations": [
+    {
+      "operation": "01 FACE FROM AIR",
+      "tool": 1,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "DRILL 4X LETTER F THRU",
+      "tool": 4,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "DRILL 2X NUMBER 9 BLIND",
+      "tool": 5,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 4,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "POCKET HELIX ROUGH",
+      "tool": 3,
+      "below_top_rapids": 5,
+      "milling_axial_descents": 5,
+      "descending_xy_feed_segments": 304
+    },
+    {
+      "operation": "POCKET FLOOR FINISH",
+      "tool": 3,
+      "below_top_rapids": 5,
+      "milling_axial_descents": 5,
+      "descending_xy_feed_segments": 152
+    },
+    {
+      "operation": "POCKET WALL FINISH",
+      "tool": 3,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT ROUGH SOUTH",
+      "tool": 3,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT ROUGH NORTH",
+      "tool": 3,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT FLOOR FINISH SOUTH",
+      "tool": 3,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT FLOOR FINISH NORTH",
+      "tool": 3,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT WALL FINISH WEAR D3",
+      "tool": 3,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "tool": 8,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 3,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "tool": 8,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "tool": 2,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 4,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "OUTSIDE PROFILE WALL FINISH",
+      "tool": 2,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "08 CHAMFER FROM AIR",
+      "tool": 7,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "FOURTH SIDE LOWER EDGE BREAK 0.010 IN",
+      "tool": 7,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "FOURTH SIDE UPPER EDGE BREAK 0.010 IN",
+      "tool": 7,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "THREAD MILL TWO M6X1",
+      "tool": 6,
+      "below_top_rapids": 8,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    }
+  ],
+  "findings": [
+    {
+      "operation": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "segment": 5,
+      "kind": "axial",
+      "from_xyz_mm": [
+        9.999979999999999,
+        9.999979999999999,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        9.999979999999999,
+        9.999979999999999,
+        16.48206
+      ],
+      "max_bite_mm": 0.2512,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "segment": 8,
+      "kind": "axial",
+      "from_xyz_mm": [
+        9.999979999999999,
+        69.99986,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        9.999979999999999,
+        69.99986,
+        16.48206
+      ],
+      "max_bite_mm": 0.2513,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "segment": 11,
+      "kind": "axial",
+      "from_xyz_mm": [
+        109.99978,
+        69.99986,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        109.99978,
+        69.99986,
+        16.48206
+      ],
+      "max_bite_mm": 0.2515,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "segment": 14,
+      "kind": "axial",
+      "from_xyz_mm": [
+        109.99978,
+        9.999979999999999,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        109.99978,
+        9.999979999999999,
+        16.48206
+      ],
+      "max_bite_mm": 0.2514,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "segment": 5,
+      "kind": "axial",
+      "from_xyz_mm": [
+        25.001219999999996,
+        39.999919999999996,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        25.001219999999996,
+        39.999919999999996,
+        17.25676
+      ],
+      "max_bite_mm": 0.2534,
+      "stock_mm3": 0.5168
+    },
+    {
+      "operation": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "tool": 7,
+      "segment": 8,
+      "kind": "axial",
+      "from_xyz_mm": [
+        95.00108,
+        39.999919999999996,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        95.00108,
+        39.999919999999996,
+        17.25676
+      ],
+      "max_bite_mm": 0.2534,
+      "stock_mm3": 0.5168
+    }
+  ],
+  "ok": false
+}

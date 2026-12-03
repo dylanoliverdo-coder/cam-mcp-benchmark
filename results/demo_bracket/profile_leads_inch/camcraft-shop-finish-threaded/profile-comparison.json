@@ -1,0 +1,52 @@
+{
+  "reference_sha256": "21ba1e5bec987d3da0ac4b722ca10f4523c188d976056119e3a03e80d83e1f55",
+  "nc_sha256": "c9a53881e82f2887ebf5583e529c4ecdbad033906f9ad6a7c35cb8b3682bbc88",
+  "tolerance_in": 0.0002,
+  "laps": [
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.5906,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.3937,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.1969,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.0,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OUTER PROFILE WALL FINISH",
+      "z_in": 0.0,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    }
+  ]
+}

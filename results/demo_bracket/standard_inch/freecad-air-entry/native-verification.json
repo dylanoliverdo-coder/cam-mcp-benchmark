@@ -1,0 +1,212 @@
+{
+  "operations": [
+    {
+      "op": "01 FACE",
+      "tool": "T1",
+      "tool_diameter": 50.8,
+      "commands": 17,
+      "depths": {
+        "StartDepth": 21.0,
+        "FinalDepth": 20.0,
+        "StepDown": 1.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0,
+        "passes": [
+          20.0
+        ]
+      },
+      "feed_length_mm": 594.5,
+      "rapid_length_mm": 58.0,
+      "min_z": 20.0,
+      "xy_extent": [
+        -28.5,
+        0.9,
+        120.1,
+        79.1
+      ]
+    },
+    {
+      "op": "02 THROUGH DRILL",
+      "tool": "T4",
+      "tool_diameter": 6.5278,
+      "commands": 12,
+      "depths": {
+        "StartDepth": 20.0,
+        "FinalDepth": -2.5,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0
+      },
+      "feed_length_mm": 257.1,
+      "rapid_length_mm": 56.0,
+      "min_z": -2.5,
+      "xy_extent": [
+        10.0,
+        10.0,
+        110.0,
+        70.0
+      ]
+    },
+    {
+      "op": "03 BLIND DRILL",
+      "tool": "T5",
+      "tool_diameter": 4.9784,
+      "commands": 10,
+      "depths": {
+        "StartDepth": 20.0,
+        "FinalDepth": 8.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0
+      },
+      "feed_length_mm": 85.4,
+      "rapid_length_mm": 56.0,
+      "min_z": 8.0,
+      "xy_extent": [
+        25.0,
+        40.0,
+        95.0,
+        40.0
+      ]
+    },
+    {
+      "op": "04 POCKET HELIX",
+      "tool": "T3",
+      "tool_diameter": 6.35,
+      "commands": 104,
+      "depths": {
+        "StartDepth": 20.0,
+        "FinalDepth": 12.0,
+        "StepDown": 4.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0,
+        "passes": [
+          16.0,
+          12.0
+        ]
+      },
+      "feed_length_mm": 1422.7,
+      "rapid_length_mm": 115.9,
+      "min_z": 12.0,
+      "xy_extent": [
+        38.17,
+        28.18,
+        81.82,
+        51.83
+      ]
+    },
+    {
+      "op": "05 SLOT SOUTH",
+      "tool": "T3",
+      "tool_diameter": 6.35,
+      "commands": 16,
+      "depths": {
+        "StartDepth": 20.0,
+        "FinalDepth": 14.0,
+        "StepDown": 3.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0
+      },
+      "feed_length_mm": 68.7,
+      "rapid_length_mm": 96.8,
+      "min_z": 14.0,
+      "xy_extent": [
+        98.17,
+        39.17,
+        126.0,
+        39.17
+      ]
+    },
+    {
+      "op": "06 SLOT NORTH",
+      "tool": "T3",
+      "tool_diameter": 6.35,
+      "commands": 16,
+      "depths": {
+        "StartDepth": 20.0,
+        "FinalDepth": 14.0,
+        "StepDown": 3.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0
+      },
+      "feed_length_mm": 68.7,
+      "rapid_length_mm": 96.8,
+      "min_z": 14.0,
+      "xy_extent": [
+        98.17,
+        40.83,
+        126.0,
+        40.83
+      ]
+    },
+    {
+      "op": "07 OUTLINE RAMP",
+      "tool": "T2",
+      "tool_diameter": 9.525,
+      "commands": 69,
+      "depths": {
+        "StartDepth": 20.0,
+        "FinalDepth": 0.0,
+        "StepDown": 5.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0,
+        "passes": [
+          15.0,
+          10.0,
+          5.0,
+          0.0
+        ]
+      },
+      "feed_length_mm": 2136.8,
+      "rapid_length_mm": 78.0,
+      "min_z": 0.0,
+      "xy_extent": [
+        -4.76,
+        -4.76,
+        124.76,
+        84.76
+      ]
+    },
+    {
+      "op": "08 CHAMFER",
+      "tool": "T7",
+      "tool_diameter": 9.524999999999999,
+      "commands": 25,
+      "depths": {
+        "StartDepth": 21.0,
+        "StepDown": 1.0,
+        "SafeHeight": 22.0,
+        "ClearanceHeight": 50.0
+      },
+      "feed_length_mm": 662.5,
+      "rapid_length_mm": 199.1,
+      "min_z": 18.78,
+      "xy_extent": [
+        -0.2,
+        -0.2,
+        128.76,
+        80.2
+      ]
+    }
+  ],
+  "issues": [],
+  "warnings": [],
+  "total_path_length_mm": 6053.0,
+  "estimated_cutting_time_min": 2.9,
+  "stock_bbox": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "model_bbox": [
+    -0.0,
+    -0.0,
+    0.0,
+    120.0,
+    80.0,
+    20.0
+  ],
+  "ok": true,
+  "op_errors": []
+}

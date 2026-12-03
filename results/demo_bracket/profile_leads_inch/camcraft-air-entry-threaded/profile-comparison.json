@@ -1,0 +1,43 @@
+{
+  "reference_sha256": "46e54b1e5b2d16b7ee748a14eaa0e74f315c7479409825b7865258761ecb231c",
+  "nc_sha256": "eb05679a5e4c705f2f076bfd8efb2675aedce10f1f724bb433051dbe0a55b3cc",
+  "tolerance_in": 0.0002,
+  "laps": [
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.5906,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.3937,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.1969,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    },
+    {
+      "operation": "OP4 OUTER CONTOUR 120X80",
+      "z_in": 0.0,
+      "in_line_in": 0.3937,
+      "in_radius_in": 0.1969,
+      "out_radius_in": 0.1969,
+      "out_line_in": 0.3937,
+      "max_coordinate_difference_in": 0.0001
+    }
+  ]
+}

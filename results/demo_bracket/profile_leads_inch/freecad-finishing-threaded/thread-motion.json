@@ -1,0 +1,39 @@
+{
+  "nc_sha256": "37a8f1749962e6fc8969badc63255ea80efb195467b674c4141b7c0984007ee8",
+  "bores": [
+    {
+      "center_mm": [
+        25.0,
+        40.0
+      ],
+      "ascending_G3_blocks": 20,
+      "turns": 10.0,
+      "mean_pitch_mm": 0.999998,
+      "swept_major_diameter_range_mm": [
+        5.99948,
+        5.99948
+      ],
+      "full_radius_tip_z_range_mm": [
+        9.99998,
+        19.99996
+      ]
+    },
+    {
+      "center_mm": [
+        95.0,
+        40.0
+      ],
+      "ascending_G3_blocks": 20,
+      "turns": 10.0,
+      "mean_pitch_mm": 0.999998,
+      "swept_major_diameter_range_mm": [
+        5.99948,
+        5.99948
+      ],
+      "full_radius_tip_z_range_mm": [
+        9.99998,
+        19.99996
+      ]
+    }
+  ]
+}

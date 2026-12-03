@@ -1,0 +1,78 @@
+{
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "units": "mm",
+  "section_height_mm": 16,
+  "origin_world_mm": [
+    0,
+    0,
+    0
+  ],
+  "plane_x_world": [
+    1,
+    0,
+    0
+  ],
+  "tool_z_world": [
+    0,
+    0,
+    1
+  ],
+  "chains": [
+    {
+      "name": "OPEN SLOT WALL FINISH WEAR D3",
+      "mode": "wear",
+      "side": "left",
+      "register": 3,
+      "clear_gaps_uv_mm": [[[120,36],[131,36]],[[120,44],[131,44]],[[95,37.5],[95,42.5]]],
+      "diameter_mm": 6.35,
+      "geometry": "nominal_wall",
+      "closed": false,
+      "vertices_uv_mm": [
+        [
+          131,
+          36
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          95,
+          44
+        ],
+        [
+          131,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "mode": "wear",
+      "side": "left",
+      "register": 8,
+      "clear_gaps_uv_mm": [[[95,37.5],[95,42.5]]],
+      "diameter_mm": 3.175,
+      "geometry": "nominal_wall",
+      "closed": false,
+      "vertices_uv_mm": [
+        [
+          104,
+          36
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          95,
+          44
+        ],
+        [
+          104,
+          44
+        ]
+      ]
+    }
+  ]
+}

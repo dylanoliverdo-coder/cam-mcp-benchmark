@@ -1,0 +1,143 @@
+{
+  "original_step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "surface_area_tolerance_mm": 0.1,
+  "surface_samples": 600000,
+  "camcraft_fork_commit": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "mastercam_version": "29.1.193.0 Update 1",
+  "mastercam_rejected_pre_correction": {
+    "surface_within_tol_pct": 89.63,
+    "raw_gouge_cm3": 7.058
+  },
+  "runs": {
+    "mastercam-baseline": {
+      "nc": "mastercam-baseline.nc",
+      "nc_sha256": "4bada12e729edd8b1a55400517d7508e250696fb6b00daf8b69b1c54d0e0bc8d",
+      "source_nc_sha256": "e9c20327af6969a71ac8dec56d67d2a4c5eec0fc7221525cdb9d2d9f14364a9d",
+      "redacted_nc_path_comments": 2,
+      "surface_within_tol_pct": 99.46,
+      "excess_cm3": 0.256,
+      "raw_gouge_cm3": 0.014,
+      "cycle_est_min": 4.0,
+      "ordered_replay": [
+        {
+          "spacing_mm": 0.1,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 0,
+          "max_chamfer_mill_axial_bite_mm": 0,
+          "parse_warnings": []
+        },
+        {
+          "spacing_mm": 0.05,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 0,
+          "max_chamfer_mill_axial_bite_mm": 0,
+          "parse_warnings": []
+        }
+      ]
+    },
+    "mastercam-threaded": {
+      "nc": "mastercam-threaded.nc",
+      "nc_sha256": "5c498052b9a26b9f00accf06bad9f77d4843fc0eb3d196b895af53960cfe4b41",
+      "source_nc_sha256": "c3cb6458179d6d925afac4404990ee3c46bab97b84ef2af650bed88c3bda3dca",
+      "redacted_nc_path_comments": 2,
+      "surface_within_tol_pct": 99.38,
+      "excess_cm3": 0.256,
+      "raw_gouge_cm3": 0.024,
+      "cycle_est_min": 4.51,
+      "ordered_replay": [
+        {
+          "spacing_mm": 0.1,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 0,
+          "max_chamfer_mill_axial_bite_mm": 0,
+          "parse_warnings": []
+        },
+        {
+          "spacing_mm": 0.05,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 0,
+          "max_chamfer_mill_axial_bite_mm": 0,
+          "parse_warnings": []
+        }
+      ]
+    },
+    "camcraft-baseline": {
+      "nc": "camcraft-baseline.nc",
+      "nc_sha256": "642f34ac0dca41b10a2ab45860785a8e8a91bd755540942e6bf27da712dd416f",
+      "source_nc_sha256": "642f34ac0dca41b10a2ab45860785a8e8a91bd755540942e6bf27da712dd416f",
+      "redacted_nc_path_comments": 0,
+      "surface_within_tol_pct": 99.47,
+      "excess_cm3": 0.253,
+      "raw_gouge_cm3": 0.013,
+      "cycle_est_min": 8.59,
+      "ordered_replay": [
+        {
+          "spacing_mm": 0.1,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 5,
+          "max_chamfer_mill_axial_bite_mm": 0.189,
+          "parse_warnings": [
+            "arc in G18 linearised"
+          ]
+        },
+        {
+          "spacing_mm": 0.05,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 5,
+          "max_chamfer_mill_axial_bite_mm": 0.219,
+          "parse_warnings": [
+            "arc in G18 linearised"
+          ]
+        }
+      ]
+    },
+    "camcraft-threaded": {
+      "nc": "camcraft-threaded.nc",
+      "nc_sha256": "1766e9ba124fbddec8a350cf4bee6f4973acc24adafced72835887bb6498ca42",
+      "source_nc_sha256": "1766e9ba124fbddec8a350cf4bee6f4973acc24adafced72835887bb6498ca42",
+      "redacted_nc_path_comments": 0,
+      "surface_within_tol_pct": 99.47,
+      "excess_cm3": 0.253,
+      "raw_gouge_cm3": 0.013,
+      "cycle_est_min": 14.77,
+      "ordered_replay": [
+        {
+          "spacing_mm": 0.1,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 5,
+          "max_chamfer_mill_axial_bite_mm": 0.189,
+          "parse_warnings": [
+            "arc in G18 linearised"
+          ]
+        },
+        {
+          "spacing_mm": 0.05,
+          "non_chamfer_mill_stock_contacts": 0,
+          "rapid_stock_contacts": 0,
+          "rest_tool_axial_descents_checked": 4,
+          "chamfer_mill_axial_stock_contacts": 5,
+          "max_chamfer_mill_axial_bite_mm": 0.219,
+          "parse_warnings": [
+            "arc in G18 linearised"
+          ]
+        }
+      ]
+    }
+  },
+  "rest_rough_stepdown_mm": 2.0,
+  "rest_radial_finish_allowance_mm": 0.25
+}

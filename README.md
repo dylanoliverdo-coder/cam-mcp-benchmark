@@ -1,8 +1,28 @@
-# cam-mcp-benchmark
+# CAM MCP benchmark
 
-CAM workflows compared on a single part on the open MIT **`demo_bracket.step`** (`120 × 80 × 20 mm`, AL6061-T6, starting blank `[-2, -2, 0] .. [122, 82, 21] mm`), evaluated under **one identical geometric verifier**: MillBill's exact 600,000-point B-rep swept-volume scorer (`tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, `rapids = cut`).
+This benchmark runs CamCraft, FreeCAD and Mastercam on one public 6061-T6 bracket and measures the stock left by each program against the original STEP. The comparison uses 600,000 surface samples, a ±0.1 mm tolerance and the same starting blank.
 
-## Air-entry baseline
+[Matched inch results, NC and native projects](results/demo_bracket/profile_leads_inch/README.md) · [Original STEP](parts/demo_bracket/demo_bracket.step) · [Earlier inch runs](results/demo_bracket/standard_inch/README.md) · [Reproduce the scores](#reproduce-the-scores)
+
+For Mastercam contour programming, the [cutter compensation skill](.agents/skills/mastercam-cutter-comp/SKILL.md) checks the first chain selection against a section of the original STEP and compares the posted D3 slot and D8 rest finishes with verified Mastercam motion.
+
+**December 3 shop handback.** The shop reports that the native D3 and D8 chains passed. It preserved the first lab post that returned HOLD and produced a corrected Mastercam G20 repost that passed. The native stock STL has four reported non-manifold edges. [Shop result and open checks](results/demo_bracket/mastercam_shop_2026-12-03/README.md)
+
+![Outside-profile entry and exit measured from each system’s posted G-code](results/demo_bracket/profile_leads_inch/profile-detail.png)
+
+## Matched outside-profile leads · standard inch tools
+
+CamCraft and FreeCAD now enter and leave the north wall on the same 90° tangent arcs as Mastercam. All 36 outside-profile cutting laps across eight regenerated programs match the reference posts within .0001″ per checked coordinate or arc-center offset. All 16 stock-entry replays found zero endmill plunges and zero rapids into remaining stock.
+
+| Workflow | Air-entry score | Air-entry time | Finishing score | Finishing time |
+|---|---:|---:|---:|---:|
+| CamCraft | 99.57% | 4.38 min | 99.47% | 8.02 min |
+| FreeCAD | 99.56% | 3.29 min | 99.48% | 4.87 min |
+| Mastercam | 99.56% | 3.12 min | 99.48% | 4.04 min |
+
+The finishing programs rough and finish the pocket, size the open slot with D3 wear and rest-machine its square roots with a 1/8″ end mill and D8 wear. The threaded variants cut both M6×1 bores. FreeCAD’s finishing jobs use the included LinuxCNC wear post with zero-based diameter wear. Times in the table are NC estimates for the unthreaded programs. [Full-part plots, threaded variants and verification](results/demo_bracket/profile_leads_inch/README.md)
+
+## Original tooling · air-entry baseline
 
 | Posted program | Surface area within ±0.1 mm | Cycle estimate | Milling axial entries into stock | Rapids into stock |
 |---|---:|---:|---:|---:|
@@ -14,11 +34,16 @@ All three runs use the same original STEP, nominal blank and 600,000-point score
 
 [Programs, tool data and verification receipts](results/demo_bracket/entry_baseline/README.md)
 
+[Shop-finish follow-up with D3 and D8 wear compensation](results/demo_bracket/shop_finish/README.md)
+
 ## Threaded variants
 
 The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
 
 The operator-assisted [Mastercam threaded run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#threaded-variant) also posted both bores from the original STEP. Its posted motion and entry replay passed. The standard geometry comparison excludes the thread-mill sweep. In the lab follow-up, Mastercam exported both native Stock Models from saved operations. The baseline STL is watertight. The threaded STL has 48 non-manifold edges near the two bores. [Native stock exports and checks](results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)
+
+<details>
+<summary><strong>Historical runs, viewport captures and first-pass findings</strong></summary>
 
 ## Historical three-way comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
 
@@ -46,6 +71,8 @@ Recorded wall times cover different workflow boundaries. MillBill includes the s
    - **Arm 2 (CamCraft 0.28)** automatically found the closed pocket, open slot, and both flat-bottom blind holes via `detect_pockets`, and found all 3× 1 mm top outer chamfers via `list_features` (cutting them to **`100.00%`** within ±0.1 mm), while `detect_holes` returned `0` on this tessellated STEP (so the harness falls back to `parts/demo_bracket/spec.json` hole positions). Its strict built-in `verify` gate caught a shank collision on a `4.0 mm` thread-mill shank (fixed to `2.8 mm`) and then held `OP7` M6×1.0 thread milling because `demo_bracket.step` models unthreaded Ø5.0 mm tap-drill cylinders rather than helical thread crests; the remaining seven operations passed CamCraft’s native verification and posted.
    - **Arm 1 (MillBill)** used deterministic process sequencing, tool selection and CAM repair in the headline run. Its two model calls extracted a drawing note and wrote a report summary. The saved NC includes chamfering and rest finishing and leaves undrilled material across `F01–F06`. [Saved runs and programs](results/demo_bracket/millbill/summary.json)
 3. **Header path scrubbing:** Only two parenthesized local file-path comment lines in `results/demo_bracket/mastercam_2027_mcp/demo_bracket.NC` were scrubbed to relative filenames; zero G-code motion blocks were altered.
+
+</details>
 
 ## Reproduce the scores
 

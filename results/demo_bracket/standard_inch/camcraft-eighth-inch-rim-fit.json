@@ -1,0 +1,84 @@
+{
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "camcraft_revision": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "original_selection": {
+    "picks": [
+      {
+        "id": "chain:0x8355dd37cd410db5",
+        "model": "demo_bracket",
+        "name": "Edge 18 of 'demo_bracket'"
+      }
+    ]
+  },
+  "tool_definition_simulated": {
+    "corner_r": 0.0,
+    "diameter": 3.175,
+    "feed": 1200.0,
+    "flute_len": 3.0,
+    "flutes": 3,
+    "holder_d": 44.0,
+    "holder_len": 35.0,
+    "kind": "taper",
+    "material_group": "aluminum",
+    "nose_radius": 0.0,
+    "pitch": 0.0,
+    "rpm": 10000.0,
+    "shank_d": 3.175,
+    "shank_len": 32.0,
+    "tip_angle": 90.0,
+    "tool_material": "carbide",
+    "width": 0.0
+  },
+  "bore_diameter_mm": 5.0,
+  "centered_radial_clearance_mm": 0.9125000000000001,
+  "break_width_mm": 0.254,
+  "full_edge_trials": [
+    {
+      "case": "tip on edge",
+      "climb": true,
+      "minimum_cone_radius_mm": 0.0,
+      "generation": {
+        "text": "generate: LOWER RIM EIGHTH FIT TRIAL - could not generate the toolpath: LOWER RIM EIGHTH FIT TRIAL: invalid machining parameters: the chamfer tool on the selected open edge cuts the model at Z 14.004 near (94.876, 40.000) - the edge ends at a wall, or the model stands within the tool's 1.587 mm radius above the chamfer; pick an edge that ends in air, or a smaller tool",
+        "_is_error": true
+      }
+    },
+    {
+      "case": "offset band",
+      "climb": true,
+      "minimum_cone_radius_mm": 1.0795,
+      "generation": {
+        "text": "generate: LOWER RIM EIGHTH FIT TRIAL - could not generate the toolpath: LOWER RIM EIGHTH FIT TRIAL: invalid machining parameters: the chamfer tool on the selected open edge cuts the model at Z 14.004 near (94.876, 42.616) - the edge ends at a wall, or the model stands within the tool's 1.587 mm radius above the chamfer; pick an edge that ends in air, or a smaller tool",
+        "_is_error": true
+      }
+    },
+    {
+      "case": "offset band reversed",
+      "climb": false,
+      "minimum_cone_radius_mm": 1.0795,
+      "generation": {
+        "text": "generate: LOWER RIM EIGHTH FIT TRIAL - could not generate the toolpath: LOWER RIM EIGHTH FIT TRIAL: invalid machining parameters: the chamfer tool on the selected open edge cuts the model at Z 14.004 near (94.876, 37.383) - the edge ends at a wall, or the model stands within the tool's 1.587 mm radius above the chamfer; pick an edge that ends in air, or a smaller tool",
+        "_is_error": true
+      }
+    }
+  ],
+  "step_intersection_checks": {
+    "description": "Centered full-diameter cylinder from chamfer tip plane to part top, and a conservative bounding box enclosing a full-diameter tip-on-edge ride from -45 to +45 degrees above the slot floor. No holder in workpiece height. Checks of access and adjacent walls, not a posted partial path.",
+    "centered_overlap_mm3": 0.0,
+    "central_arc_deg": 90,
+    "centerline_arc_radius_mm": 2.5,
+    "above_floor_swept_box_xyz_mm": [
+      [
+        95.18026695296636,
+        36.64473304703363,
+        14.0
+      ],
+      [
+        99.0875,
+        43.35526695296637,
+        20.0
+      ]
+    ],
+    "central_arc_above_floor_box_overlap_mm3": 0.0,
+    "conservative_slot_wall_clearance_mm": 0.1802669529663632
+  }
+}

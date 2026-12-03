@@ -1,0 +1,241 @@
+{
+  "post": "linuxcnc_legacy",
+  "up": "+Z",
+  "translation": [
+    0,
+    0,
+    0
+  ],
+  "stock": {
+    "xy_margin": 2,
+    "z_top": 1,
+    "z_bottom": 0
+  },
+  "tools": [
+    {
+      "tool_number": 1,
+      "tool_id": "T1",
+      "name": "2 IN FACE MILL",
+      "category": "face_mill",
+      "diameter_mm": 50.8,
+      "freecad_shape": "endmill.fcstd",
+      "flutes": 5,
+      "shape_params": {
+        "Length": 75,
+        "CuttingEdgeHeight": 12
+      },
+      "spindle_rpm": 2800,
+      "feed_mm_min": 2100,
+      "plunge_feed_mm_min": 400
+    },
+    {
+      "tool_number": 2,
+      "tool_id": "T2",
+      "name": "3/8 IN FLAT ENDMILL",
+      "category": "endmill",
+      "diameter_mm": 9.525,
+      "freecad_shape": "endmill.fcstd",
+      "flutes": 3,
+      "shape_params": {
+        "Length": 70,
+        "CuttingEdgeHeight": 25
+      },
+      "spindle_rpm": 10000,
+      "feed_mm_min": 2400,
+      "plunge_feed_mm_min": 600
+    },
+    {
+      "tool_number": 3,
+      "tool_id": "T3",
+      "name": "1/4 IN FLAT ENDMILL",
+      "category": "endmill",
+      "diameter_mm": 6.35,
+      "freecad_shape": "endmill.fcstd",
+      "flutes": 3,
+      "shape_params": {
+        "Length": 65,
+        "CuttingEdgeHeight": 18
+      },
+      "spindle_rpm": 12000,
+      "feed_mm_min": 1800,
+      "plunge_feed_mm_min": 450
+    },
+    {
+      "tool_number": 4,
+      "tool_id": "T4",
+      "name": "LETTER F THROUGH DRILL",
+      "category": "twist_drill",
+      "diameter_mm": 6.5278,
+      "freecad_shape": "drill.fcstd",
+      "flutes": 2,
+      "shape_params": {
+        "Length": 80,
+        "TipAngle": 118
+      },
+      "spindle_rpm": 9650,
+      "feed_mm_min": 1910,
+      "plunge_feed_mm_min": 1910
+    },
+    {
+      "tool_number": 5,
+      "tool_id": "T5",
+      "name": "NUMBER 9 TAP DRILL",
+      "category": "twist_drill",
+      "diameter_mm": 4.9784,
+      "freecad_shape": "drill.fcstd",
+      "flutes": 2,
+      "shape_params": {
+        "Length": 70,
+        "TipAngle": 118
+      },
+      "spindle_rpm": 12000,
+      "feed_mm_min": 1800,
+      "plunge_feed_mm_min": 1800
+    },
+    {
+      "tool_number": 7,
+      "tool_id": "T7",
+      "name": "3/8 IN 90 DEG CHAMFER MILL",
+      "category": "chamfer_mill",
+      "diameter_mm": 9.525,
+      "freecad_shape": "chamfer.fcstd",
+      "flutes": 4,
+      "shape_params": {
+        "Length": 65,
+        "CuttingEdgeAngle": 90,
+        "TipDiameter": 0,
+        "CuttingEdgeHeight": 4.7625,
+        "ShankDiameter": 9.525
+      },
+      "spindle_rpm": 10000,
+      "feed_mm_min": 1200,
+      "plunge_feed_mm_min": 400
+    }
+  ],
+  "operations": [
+    {
+      "step": 1,
+      "label": "01 FACE",
+      "op_type": "MillFace",
+      "tool_number": 1,
+      "start_depth": 21,
+      "final_depth": 20,
+      "doc_mm": 1,
+      "coolant_mode": "Flood",
+      "faces": [
+        "Face8"
+      ],
+      "woc_mm": 35,
+      "process": "facing"
+    },
+    {
+      "step": 2,
+      "label": "02 THROUGH DRILL",
+      "op_type": "Drilling",
+      "tool_number": 4,
+      "start_depth": 20,
+      "final_depth": -2.5,
+      "doc_mm": 20,
+      "coolant_mode": "Flood",
+      "faces": [
+        "Face10",
+        "Face11",
+        "Face12",
+        "Face13"
+      ],
+      "peck_mm": 5,
+      "process": "drilling",
+      "a34_tip_endpoint": true
+    },
+    {
+      "step": 3,
+      "label": "03 BLIND DRILL",
+      "op_type": "Drilling",
+      "tool_number": 5,
+      "start_depth": 20,
+      "final_depth": 8,
+      "doc_mm": 12,
+      "coolant_mode": "Flood",
+      "faces": [
+        "Face20",
+        "Face18"
+      ],
+      "peck_mm": 4,
+      "process": "drilling",
+      "a34_tip_endpoint": true
+    },
+    {
+      "step": 4,
+      "label": "04 POCKET HELIX",
+      "op_type": "Pocket",
+      "tool_number": 3,
+      "start_depth": 20,
+      "final_depth": 12,
+      "doc_mm": 4,
+      "coolant_mode": "Flood",
+      "faces": [
+        "Face31"
+      ],
+      "woc_mm": 2.5,
+      "process": "pocket_milling"
+    },
+    {
+      "step": 5,
+      "label": "05 SLOT SOUTH",
+      "op_type": "Slot",
+      "tool_number": 3,
+      "start_depth": 20,
+      "final_depth": 14,
+      "doc_mm": 3,
+      "coolant_mode": "Flood",
+      "lane": 39.175,
+      "process": "slot_milling",
+      "end_x": 98.175
+    },
+    {
+      "step": 6,
+      "label": "06 SLOT NORTH",
+      "op_type": "Slot",
+      "tool_number": 3,
+      "start_depth": 20,
+      "final_depth": 14,
+      "doc_mm": 3,
+      "coolant_mode": "Flood",
+      "lane": 40.825,
+      "process": "slot_milling",
+      "end_x": 98.175
+    },
+    {
+      "step": 7,
+      "label": "07 OUTLINE RAMP",
+      "op_type": "Profile",
+      "tool_number": 2,
+      "start_depth": 20,
+      "final_depth": 0,
+      "doc_mm": 5,
+      "coolant_mode": "Flood",
+      "process": "profile_milling"
+    },
+    {
+      "step": 8,
+      "label": "08 CHAMFER",
+      "op_type": "Deburr",
+      "tool_number": 7,
+      "start_depth": 20,
+      "final_depth": 19,
+      "doc_mm": 1,
+      "coolant_mode": "Flood",
+      "faces": [
+        "Face8"
+      ],
+      "chamfer_faces": [
+        "Face3",
+        "Face7",
+        "Face9"
+      ],
+      "process": "chamfering",
+      "deburr_mode": "modelled_chamfer",
+      "chamfer_size": 1
+    }
+  ]
+}
