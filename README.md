@@ -6,6 +6,8 @@ This benchmark runs CamCraft, FreeCAD and Mastercam on one public 6061-T6 bracke
 
 For Mastercam contour programming, the [cutter compensation skill](.agents/skills/mastercam-cutter-comp/SKILL.md) checks the first chain selection against a section of the original STEP and compares the posted D3 slot and D8 rest finishes with verified Mastercam motion.
 
+**December 3 shop handback.** The shop reports that the native D3 and D8 chains passed. It preserved the first lab post that returned HOLD and produced a corrected Mastercam G20 repost that passed. The native stock STL has four reported non-manifold edges. [Shop result and open checks](results/demo_bracket/mastercam_shop_2026-12-03/README.md)
+
 ![Outside-profile entry and exit measured from each system’s posted G-code](results/demo_bracket/profile_leads_inch/profile-detail.png)
 
 ## Matched outside-profile leads · standard inch tools
