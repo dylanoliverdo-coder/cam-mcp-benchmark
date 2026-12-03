@@ -46,7 +46,7 @@ The finishing programs rough and finish the pocket, size the open slot with D3 w
 
 CamCraft and FreeCAD match Mastercam’s 90° tangent lead on the outside profile across 36 cutting laps, within .0001″ per checked coordinate or arc-center offset. The 16 stock-entry replays for those eight posts found zero endmill plunges and zero rapids into remaining stock.
 
-The outside-profile match covers that operation only. On the open slot, FreeCAD and the Mastercam reference use 60° tangent leads. CamCraft closes its D3 guide in air and uses straight leads. On the two FreeCAD finishing posts, ten LinuxCNC interpreter runs tested the two wear registers separately. A .002″ diameter-wear change shifted the corresponding wall passes .001″ radially. [Outside-profile arc detail](results/demo_bracket/profile_leads_inch/profile-detail.png) · [FreeCAD projects, post and wear measurements](docs/freecad-26-3.md)
+The outside-profile match covers that operation only. On the open slot, FreeCAD and the Mastercam reference use 60° tangent leads. CamCraft closes its D3 guide in air and uses straight leads. On the two FreeCAD finishing posts, ten LinuxCNC interpreter runs tested the two wear registers separately. A .002″ diameter-wear change shifted the corresponding wall passes .001″ radially. [Outside-profile arc detail](results/demo_bracket/profile_leads_inch/profile-detail.png) · [FreeCAD projects, post and wear measurements](docs/freecad-26-3-and-linuxcnc-wear-notes.md)
 
 ## Original tooling · air-entry baseline
 
@@ -154,12 +154,16 @@ A posting refusal or an NC hash mismatch exits with an error and leaves the scor
 | Where to look | What it contains |
 |---|---|
 | [Original part and setup](parts/demo_bracket/) | STEP, stock bounds, tolerance and feature dimensions. |
-| [First three-way comparison](results/demo_bracket/comparison.md) | MillBill, CamCraft 0.28 and the first Mastercam MCP post, with links to the later runs. |
+| [Cross-phase comparison](results/demo_bracket/comparison.md) | December 3 shop status, the 12 scored inch posts, original-tooling baselines and Round 1 per-feature results. |
 | [Air-entry baselines](results/demo_bracket/entry_baseline/README.md) · [CamCraft threading](results/demo_bracket/threaded_baseline/README.md) · [Operator-assisted Mastercam](results/demo_bracket/mastercam_2027_operator_assisted/README.md) | Original-tooling baselines, both M6 bores, and the two native Mastercam stock exports. |
 | [Early shop finishing](results/demo_bracket/shop_finish/README.md) · [First inch runs](results/demo_bracket/standard_inch/README.md) · [Matched inch posts](results/demo_bracket/profile_leads_inch/README.md) | Separate finishing operations, D3/D8 wear, smaller rest tool, lead geometry, and results by workflow. |
 | [CamCraft guided run](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/README.md) · [December 3 shop handback](results/demo_bracket/mastercam_shop_2026-12-03/README.md) | The source project used for the route, then the licensed-seat result and its open checks. |
 | [Reproduction harnesses](harnesses/) · [Mastercam cutter-comp skill](.agents/skills/mastercam-cutter-comp/SKILL.md) | Commands for scoring, regenerating, plotting and checking posted motion, plus native D3/D8 chain preflight. |
-| [CamCraft fork](docs/camcraft-mcp-and-adaptations.md) · [FreeCAD 26.3](docs/freecad-26-3.md) · [Mastercam SDK](docs/mastercam-2027-net10-sdk-notes.md) | Implementation notes, postprocessor behavior and evidence for each CAM workflow. |
+| [CamCraft fork](docs/camcraft-mcp-and-adaptations.md) · [Mastercam SDK](docs/mastercam-2027-net10-sdk-notes.md) | Fork changes and findings from the native Mastercam bridge. |
+
+### `docs/`
+
+- [freecad-26-3-and-linuxcnc-wear-notes.md](docs/freecad-26-3-and-linuxcnc-wear-notes.md) — FreeCAD run receipts, LinuxCNC wear-post setup, and the measured effect of D3 and D8 on the slot walls.
 
 ## License & Credits
 

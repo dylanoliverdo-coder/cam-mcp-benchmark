@@ -1,18 +1,43 @@
-# 3-Way Benchmark Analysis: `demo_bracket.step`
+# Demo bracket · cross-phase comparison
 
-This page records the original MillBill, CamCraft and Mastercam runs. The later work added FreeCAD, shop finishing, standard inch tools, matched approach geometry and a CamCraft process plan for the licensed Mastercam seat.
+The benchmark uses one [120 × 80 × 20 mm bracket](../../parts/demo_bracket/spec.json). The comparisons below identify the exact post behind each score. The December 3 shop repost has its own row because it was generated after the head-to-head.
 
-| Run series | What to look for |
-|---|---|
-| [Original-tooling air entry](entry_baseline/README.md) and [operator-assisted Mastercam](mastercam_2027_operator_assisted/README.md) | CamCraft and FreeCAD posted baselines, then the corrected Mastercam pocket and modeled chamfers. |
-| [CamCraft threading](threaded_baseline/README.md) and [shop finishing](shop_finish/README.md) | Both M6 bores on the smooth STEP, separate finishing passes, slot wear and root rest work. |
-| [First standard-inch runs](standard_inch/README.md) and [matched-lead comparisons](profile_leads_inch/README.md) | NC, score, tooling and cycle estimate for each available arm and variant. |
-| [Guided CamCraft gallery](profile_leads_inch/camcraft-shop-finish-threaded/README.md) and [18-step process plan](../../docs/camcraft-process-plan.md) | The native 16-operation project, cutter-center plots, tool crib and shop route. |
-| [December 3 shop handback](mastercam_shop_2026-12-03/README.md) | Native chain checks, held first post, corrected G20 repost and outstanding shop evidence. |
+## December 3 · Mastercam shop repost
 
-All three arms were scored under **one identical geometric evaluator**: MillBill's exact 600,000-point B-rep swept-volume scorer (`verify.surface_metric` + `exact.workpiece`), using the identical `demo_bracket.step` B-rep sample set, identical starting blank `[-2, -2, 0] .. [122, 82, 21] mm`, `tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, and `rapids = cut`.
+| Posted program | Shop-reported checks | Independent surface score / estimated cycle |
+|---|---|---|
+| Corrected native Mastercam 2027 G20 repost | D3 and D8 native chains passed. The first lab post was held and preserved. The corrected repost passed its posted cutter-comp check. | **Pending** · awaiting independent replay of the corrected NC and its actual tool map from `shop-handoff-digital-20261203.zip`. |
 
-## 1. Summary Table
+The T1 angle change, restore and reopen check passed on the licensed seat. The shop reported four non-manifold edges in the native stock STL. Physical tooling checks and thread gauging remain open. [Shop handback](mastercam_shop_2026-12-03/README.md) · [Machine-readable status](mastercam_shop_2026-12-03/shop-result.json)
+
+## Standard-inch head-to-head
+
+Each cell links to the score for that post and gives **surface area within ±0.1 mm / estimated cycle**. For threaded variants, the time includes threading and the standard geometry score excludes the thread-mill sweep.
+
+| Variant | CamCraft fork | FreeCAD 26.3 | Mastercam 2027 reference |
+|---|---:|---:|---:|
+| Air-entry | [99.57% / 4.38 min](profile_leads_inch/camcraft-air-entry/score.json) | [99.56% / 3.29 min](profile_leads_inch/freecad-air-entry/score.json) | [99.56% / 3.12 min](standard_inch/mastercam-air-entry/score.json) |
+| Air-entry with M6 threads | [99.57% / 10.60 min](profile_leads_inch/camcraft-air-entry-threaded/score.json) | [99.56% / 3.83 min](profile_leads_inch/freecad-air-entry-threaded/score.json) | [99.56% / 3.61 min](standard_inch/mastercam-air-entry-threaded/score.json) |
+| Finishing | [99.47% / 8.02 min](profile_leads_inch/camcraft-shop-finish/score.json) | [99.48% / 4.87 min](profile_leads_inch/freecad-finishing/score.json) | [99.48% / 4.04 min](standard_inch/mastercam-shop-finish/score.json) |
+| Finishing with M6 threads | [99.47% / 14.25 min](profile_leads_inch/camcraft-shop-finish-threaded/score.json) | [99.48% / 5.41 min](profile_leads_inch/freecad-finishing-threaded/score.json) | [99.40% / 4.54 min](standard_inch/mastercam-shop-finish-threaded/score.json) |
+
+Eight matched CamCraft and FreeCAD posts reproduced the earlier Mastercam outside-profile leads over 36 laps. All 16 ordered replays found zero endmill plunges and zero rapids into remaining stock. In the finishing jobs, FreeCAD and the Mastercam reference countersink six mouths before slotting. CamCraft interpolates the hole breaks later and uses straight D3 leads on a guide closed in air. The guided 16-operation CamCraft job supplied the **later 18-step route** for the licensed Mastercam seat. [Finishing operations by system](profile_leads_inch/README.md#how-the-finishing-operations-compare) · [Guided project and shop route](../../docs/camcraft-process-plan.md) · [LinuxCNC wear checks](../../docs/freecad-26-3-and-linuxcnc-wear-notes.md)
+
+## Original tooling · v0.1.0
+
+| Program | Operations | Surface area within ±0.1 mm | Excess / gouge (cm³) | Estimated cycle |
+|---|---:|---:|---:|---:|
+| [CamCraft air-entry](entry_baseline/camcraft_score.json) | 7 | 99.53% | 0.314 / 0.003 | 4.69 min |
+| [FreeCAD air-entry](entry_baseline/freecad_score.json) | 8 | 99.57% | 0.286 / 0.006 | 3.32 min |
+| [Mastercam operator-assisted baseline](mastercam_2027_operator_assisted/baseline/score.json) | 7 | 99.57% | 0.289 / 0.004 | 3.09 min |
+
+All three baseline posts passed the remaining-stock checks at 0.10 and 0.05 mm XY spacing. The CamCraft fork’s eight-operation threaded variant scored **99.53% / 10.87 min** and posted both M6 bores with zero native findings. The operator-assisted Mastercam threaded variant scored **99.57% / 3.60 min**. Its lab-exported stock STL had 48 non-manifold edges around the threads. [Baseline replay receipts](entry_baseline/README.md) · [CamCraft threading and controls](threaded_baseline/README.md) · [Mastercam threaded post and mesh](mastercam_2027_operator_assisted/README.md#threaded-variant)
+
+## Historical Round 1
+
+The historical arms used the same geometric evaluator, MillBill's exact 600,000-point B-rep swept-volume scorer (`verify.surface_metric` + `exact.workpiece`), using the identical `demo_bracket.step` B-rep sample set, identical starting blank `[-2, -2, 0] .. [122, 82, 21] mm`, `tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, and `rapids = cut`.
+
+### 1. Summary Table
 
 | Metric | Arm 1: MillBill (Deterministic Plan) | Arm 1b: MillBill (4B Parallel) | Arm 2: CamCraft 0.28 Rust MCP | Arm 3: Mastercam 2027 MCP (OP1–OP6) | Arm 3b: Mastercam 2027 MCP (OP1–OP7 incl. T6) |
 |---|---:|---:|---:|---:|---:|
@@ -31,7 +56,7 @@ All three arms were scored under **one identical geometric evaluator**: MillBill
 *\*Intentional `0.500 mm` radial M6×1.0 thread cut (`(6.0 - 5.0)/2`) inside the two unthreaded Ø5.0 mm CAD holes (`Face 18` and `Face 20`).*
 *\*\*The static checker flagged 12 CamCraft rapid plunges below the raw stock top. The final-stock geometry score measures total swept removal. Clearance during those individual rapids remains unverified.*
 
-## 2. Per-Feature Residual Breakdown (Arm 2 vs. Arm 3)
+### 2. Per-Feature Residual Breakdown (Arm 2 vs. Arm 3)
 
 | Feature Group | Area (`mm²`) | CamCraft 0.28 (`within%` / `excess cm³`) | Mastercam 2027 OP1–OP6 (`within%` / `excess cm³`) | Physical Cause of Remaining Residual |
 |---|---:|---:|---:|---|
@@ -44,7 +69,7 @@ All three arms were scored under **one identical geometric evaluator**: MillBill
 | **`hole_wall` (`Faces 10–13, 20`)** | `1847.26` | `98.83%` / `0.1009` | `98.83%` / `0.1019` | All 4× Ø6.6 mm through holes are `100%`; residual is strictly the `1.50 mm` 118° drill-point cone on blind hole `F03`. |
 | **`blind_hole_floor` (`Faces 29, 30`)** | `39.27` | `0.26%` / `0.0298` | `0.26%` / `0.0298` | Flat CAD bottom vs. 118° twist-drill tip (accounted for in `excl_expected`). |
 
-## 3. Real Engineering Catches Across All Three Arms
+### 3. Real Engineering Catches Across All Three Arms
 
 - **Arm 1 (MillBill):** The headline run used deterministic process sequencing, tool selection and CAM repair. Its two model calls handled drawing-note extraction and report writing. The saved FreeCAD job used Adaptive for the closed pocket and included neither the Ramp Entry nor Lead In/Out dressup. The saved program scored `90.63%` and left `27.624 cm³` of excess, primarily across the undrilled holes. [Saved runs and tool maps](millbill/summary.json)
 - **Arm 2 (CamCraft 0.28 Rust MCP):**
