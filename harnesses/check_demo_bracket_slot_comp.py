@@ -8,7 +8,8 @@ import re
 import sys
 
 
-def check_slot_comp(nc: str, parse) -> dict:
+def check_slot_comp(nc: str, parse, tool_diameter_mm: float = 6.0) -> dict:
+    radius = tool_diameter_mm / 2
     marker = "OPEN SLOT WALL FINISH WEAR D3"
     before, found, remainder = nc.partition(marker)
     if not found or "OPEN SLOT ROOT CORNER REST" not in remainder:
@@ -38,7 +39,7 @@ def check_slot_comp(nc: str, parse) -> dict:
     pairs = list(zip(codes[::2], codes[1::2]))
     if not active or len(codes) != 2 * len(active) or any(a not in (41, 42) or b != 40 for a, b in pairs):
         raise ValueError("The slot finish must engage and cancel wear compensation")
-    if any(not row["d3"] for row in active) or any(row["x_mm"] <= 125 for row in comp_rows):
+    if any(not row["d3"] for row in active) or any(row["x_mm"] <= 122 + radius for row in comp_rows):
         raise ValueError("D3 must engage and cancel outside the blank plus the nominal cutter radius")
     if len({row["code"] for row in active}) != 1:
         raise ValueError("All finish passes must use the same compensation side")
@@ -53,11 +54,11 @@ def check_slot_comp(nc: str, parse) -> dict:
             if not min(x0, x1) < 106 < max(x0, x1) or abs(y1-y0) > 0.005:
                 continue
             # At D3=0 the programmed centers sit one nominal radius from each wall.
-            expected_y = 39 if side * (x1 - x0) > 0 else 41
+            expected_y = 36 + radius if side * (x1 - x0) > 0 else 44 - radius
             if abs(y1 - expected_y) > 0.005:
                 raise ValueError(f"G{active[0]['code']} points into solid on the floor pass at Y{y1:.4f}")
             floor_walls[expected_y] = round(y1, 4)
-    if set(floor_walls) != {39, 41}:
+    if set(floor_walls) != {36 + radius, 44 - radius}:
         raise ValueError("The floor pass must finish both slot walls from the clear side")
     return {
         "compensation": f"G{active[0]['code']} D3",
@@ -113,12 +114,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nc", type=Path, required=True)
     parser.add_argument("--millbill-src", type=Path, required=True)
+    parser.add_argument("--setup", type=Path, help="Read the actual T3 diameter from the setup")
     args = parser.parse_args()
     sys.path.insert(0, str(args.millbill_src.resolve()))
     from cam_agent.services.gcode import parse
     try:
         nc = args.nc.read_text(encoding="utf-8")
-        result = check_slot_comp(nc, parse)
+        diameter = 6.0
+        if args.setup:
+            tools = json.loads(args.setup.read_text(encoding="utf-8"))["tools"]
+            diameter = next(t["diameter_mm"] for t in tools if t["tool_number"] == 3)
+        result = check_slot_comp(nc, parse, diameter)
         result["rest_finish"] = check_rest_leads(nc)
     except ValueError as error:
         parser.exit(1, f"{error}\n")

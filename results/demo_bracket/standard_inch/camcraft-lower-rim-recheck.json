@@ -1,0 +1,44 @@
+{
+  "binary_source_revision": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "operation": "SLOT FLOOR HOLE EDGE BREAK 0.010 IN",
+  "units": "mm",
+  "tool": "T9 4.6MM RELIEVED 90DEG CHAMFER MILL",
+  "lead_field_probe": {
+    "value": "none",
+    "result": "edit_operation: bad params patch: unknown field lead - a chamfer2_d operation has no field \"lead\"; see list_operation_types"
+  },
+  "trials": [
+    {
+      "case": "original",
+      "changes_from_preceding_trial": {
+        "climb": true,
+        "minimum_cone_radius": 2
+      },
+      "generation": {
+        "text": "generate: SLOT FLOOR HOLE EDGE BREAK 0.010 IN - could not generate the toolpath: SLOT FLOOR HOLE EDGE BREAK 0.010 IN: invalid machining parameters: the chamfer tool on the selected open edge cuts the model at Z 14.004 near (94.876, 42.616) - the edge ends at a wall, or the model stands within the tool's 2.300 mm radius above the chamfer; pick an edge that ends in air, or a smaller tool",
+        "_is_error": true
+      }
+    },
+    {
+      "case": "reversed",
+      "changes_from_preceding_trial": {
+        "climb": false
+      },
+      "generation": {
+        "text": "generate: SLOT FLOOR HOLE EDGE BREAK 0.010 IN - could not generate the toolpath: SLOT FLOOR HOLE EDGE BREAK 0.010 IN: invalid machining parameters: the chamfer tool on the selected open edge cuts the model at Z 14.004 near (94.876, 37.383) - the edge ends at a wall, or the model stands within the tool's 2.300 mm radius above the chamfer; pick an edge that ends in air, or a smaller tool",
+        "_is_error": true
+      }
+    },
+    {
+      "case": "zero minimum cone radius",
+      "changes_from_preceding_trial": {
+        "climb": true,
+        "minimum_cone_radius": 0
+      },
+      "generation": {
+        "text": "generate: SLOT FLOOR HOLE EDGE BREAK 0.010 IN - could not generate the toolpath: SLOT FLOOR HOLE EDGE BREAK 0.010 IN: invalid machining parameters: the chamfer tool on the selected open edge cuts the model at Z 14.004 near (94.876, 40.000) - the edge ends at a wall, or the model stands within the tool's 2.300 mm radius above the chamfer; pick an edge that ends in air, or a smaller tool",
+        "_is_error": true
+      }
+    }
+  ]
+}

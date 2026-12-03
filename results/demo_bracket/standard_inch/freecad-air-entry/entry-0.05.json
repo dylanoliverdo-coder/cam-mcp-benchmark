@@ -1,0 +1,77 @@
+{
+  "nc_file": "program.ngc",
+  "nc_sha256": "767bee9b915a6d51315206c8aae22d18b523faa7f5bb35ff20b2092c0441c405",
+  "cell_mm": 0.05,
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "stock_bite_threshold_mm": 0.01,
+  "excluded_machine_coordinate_blocks": 0,
+  "parse_warnings": [],
+  "unmapped_below_top_moves": [],
+  "operations": [
+    {
+      "operation": "01 FACE",
+      "tool": 1,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "02 THROUGH DRILL",
+      "tool": 4,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "03 BLIND DRILL",
+      "tool": 5,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "04 POCKET HELIX",
+      "tool": 3,
+      "below_top_rapids": 5,
+      "milling_axial_descents": 5,
+      "descending_xy_feed_segments": 320
+    },
+    {
+      "operation": "05 SLOT SOUTH",
+      "tool": 3,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "06 SLOT NORTH",
+      "tool": 3,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "07 OUTLINE RAMP",
+      "tool": 2,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 912
+    },
+    {
+      "operation": "08 CHAMFER",
+      "tool": 7,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    }
+  ],
+  "findings": [],
+  "ok": true
+}

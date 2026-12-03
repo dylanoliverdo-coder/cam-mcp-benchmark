@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import math
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -55,7 +57,7 @@ def build_inside_freecad() -> None:
                 lane = operation["lane"]
                 op.Base = []
                 op.CustomPoint1 = FreeCAD.Vector(126, lane, 14)
-                op.CustomPoint2 = FreeCAD.Vector(98, lane, 14)
+                op.CustomPoint2 = FreeCAD.Vector(operation.get("end_x", 98), lane, 14)
                 op.CutPattern = "Directional"
             else:
                 op.Base = [(base, operation["faces"])]
@@ -97,6 +99,34 @@ def build_inside_freecad() -> None:
             if not path or len(path.Commands) < 3:
                 raise RuntimeError(f"FreeCAD produced no air lead for {op.Label}")
             op.Path = path
+        if os.environ.get("BENCHMARK_STANDARD_INCH") == "1":
+            from Path.Post.scripts import linuxcnc_legacy_post
+            from cam_agent.services.cnc import executable_state, normalize_comments, sanitize_operation_headers, validate_linuxcnc_comments
+            sanitize_operation_headers(operations)
+            postables = []
+            previous = None
+            for op in operations:
+                if previous != op.ToolController:
+                    postables.append(op.ToolController)
+                    previous = op.ToolController
+                postables.append(op)
+            job.PostProcessorArgs = "--no-show-editor --inches"
+            text = normalize_comments(linuxcnc_legacy_post.export(postables, "-", job.PostProcessorArgs))
+            validate_linuxcnc_comments(text)
+            request = json.loads(Path(os.environ["CAM_FC_REQUEST"]).read_text(encoding="utf-8"))
+            for operation in request["operations"]:
+                operation.setdefault("tc", operation["tool_number"])
+            executable_state(text, request)
+            expected = {t["tool_number"]: t["diameter_mm"] for t in request["tools"]}
+            for op in operations:
+                tc = op.ToolController
+                if not math.isclose(tc.Tool.Diameter.Value, expected[int(tc.ToolNumber)], abs_tol=1e-7):
+                    raise RuntimeError(f"{op.Label} has an unexpected tool diameter")
+            units = re.findall(r"\bG(?:20|21)\b", re.sub(r"\([^)]*\)", "", text))
+            if not units or set(units) != {"G20"}:
+                raise RuntimeError("Expected one inch program from the LinuxCNC post")
+            Path(out_path).write_text(text, encoding="utf-8")
+            return "freecad:linuxcnc_legacy --inches"
         return upstream_post(job, operations, post_name, out_path)
 
     adapter.create_op = create_op
@@ -109,6 +139,7 @@ def main() -> int:
     parser.add_argument("--freecad-cmd", required=True, type=Path)
     parser.add_argument("--millbill-src", required=True, type=Path)
     parser.add_argument("--out-dir", required=True, type=Path)
+    parser.add_argument("--standard-inch", action="store_true", help="Regenerate with inch tooling and LinuxCNC G20 output")
     args = parser.parse_args()
     freecad = args.freecad_cmd.resolve()
     millbill = args.millbill_src.resolve()
@@ -123,13 +154,14 @@ def main() -> int:
     request_path = out / "request.json"
     response_path = out / "response.json"
     nc = out / "program.ngc"
-    request = json.loads((PART_DIR / "freecad_air_entry.json").read_text(encoding="utf-8"))
+    recipe = "freecad_standard_inch.json" if args.standard_inch else "freecad_air_entry.json"
+    request = json.loads((PART_DIR / recipe).read_text(encoding="utf-8"))
     request.update(path=str(PART_DIR / "demo_bracket.step"), out_dir=str(out))
     request["controllers"] = [dict(tc=tool["tool_number"], **tool) for tool in request["tools"]]
     request_path.write_text(json.dumps(request, indent=2), encoding="utf-8")
     env = {key: value for key, value in os.environ.items() if key not in {"PYTHONHOME", "PYTHONPATH"}}
     env.update({
-        BUILD_SOURCE_ENV: str(millbill), "CAM_FC_REQUEST": str(request_path),
+        "BENCHMARK_STANDARD_INCH": "1" if args.standard_inch else "0", BUILD_SOURCE_ENV: str(millbill), "CAM_FC_REQUEST": str(request_path),
         "CAM_FC_RESPONSE": str(response_path), "PYTHONDONTWRITEBYTECODE": "1",
     })
     start = time.perf_counter()

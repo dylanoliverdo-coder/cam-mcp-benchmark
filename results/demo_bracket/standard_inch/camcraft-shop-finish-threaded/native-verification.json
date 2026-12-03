@@ -1,0 +1,159 @@
+{
+  "findings": [],
+  "gate": {
+    "ok": true,
+    "problems": []
+  },
+  "held_by": [],
+  "ok": true,
+  "operations": [
+    {
+      "key": "OP1 FACE TOP",
+      "kind": "Face",
+      "name": "OP1 FACE TOP",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP5 DRILL 4X 6.6MM THRU",
+      "kind": "Drill",
+      "name": "OP5 DRILL 4X LETTER F THRU",
+      "notes": [
+        "through holes run 0.17564 in past the part bottom (Break-through 0.09843 in from the full diameter, plus the 0.07721 in drill point), the deepest to Z-0.17564",
+        "Break-through below stock: the through hole at (0.39370, 0.39370) runs to Z-0.17564, 0.17564 in under the stock bottom Z0.00000 - whatever the stock sits on is cut there; model the parallels, spoil board or fixture under it so the fixture laws judge it, or lower the Break-through"
+      ],
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP6 DRILL 2X 5.0MM BLIND",
+      "kind": "Drill",
+      "name": "OP6 DRILL 2X NUMBER 9 BLIND",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP2 CLOSED POCKET 50X30",
+      "kind": "2D Pocket",
+      "name": "OP2 CLOSED POCKET 50X30",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "CLOSED POCKET FLOOR AND WALL FINISH",
+      "kind": "2D Pocket",
+      "name": "CLOSED POCKET FLOOR AND WALL FINISH",
+      "notes": [
+        "Top below stock: the operation's top Z12.150 is below the stock top Z20.000 over its region - approach rapids may enter uncut stock; raise Top or face first"
+      ],
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP3 OPEN SLOT 25X8",
+      "kind": "Slot",
+      "name": "OP3 OPEN SLOT 25X8",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OPEN SLOT FLOOR FINISH",
+      "kind": "Slot",
+      "name": "OPEN SLOT FLOOR FINISH",
+      "notes": [
+        "Top below stock: the operation's top Z14.150 is below the stock top Z20.000 over its region - approach rapids may enter uncut stock; raise Top or face first"
+      ],
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OPEN SLOT WALL FINISH WEAR D3",
+      "kind": "2D Contour",
+      "name": "OPEN SLOT WALL FINISH WEAR D3",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "kind": "2D Contour",
+      "name": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "kind": "2D Contour",
+      "name": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "notes": [
+        "Top below stock: the operation's top Z14.001 is below the stock top Z20.000 over its region - approach rapids may enter uncut stock; raise Top or face first"
+      ],
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP4 OUTER CONTOUR 120X80",
+      "kind": "2D Contour",
+      "name": "OP4 OUTER CONTOUR 120X80",
+      "notes": [
+        "entry: oblique vertical arc posted as chords - no standard plane"
+      ],
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OUTER PROFILE WALL FINISH",
+      "kind": "2D Contour",
+      "name": "OUTER PROFILE WALL FINISH",
+      "notes": [
+        "entry: oblique vertical arc posted as chords - no standard plane",
+        "Top below stock: the operation's top Z0.001 is below the stock top Z20.000 over its region - approach rapids may enter uncut stock; raise Top or face first"
+      ],
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP7 THREAD MILL 2X M6X1.0",
+      "kind": "Thread",
+      "name": "OP7 THREAD MILL 2X M6X1.0",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "OP8 TOP OUTER CHAMFER 1MM",
+      "kind": "2D Chamfer",
+      "name": "OP8 TOP OUTER CHAMFER 1MM",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "TOP HOLE EDGE BREAK 0.010 IN",
+      "kind": "2D Chamfer",
+      "name": "TOP HOLE EDGE BREAK 0.010 IN",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "key": "FOURTH SIDE EDGE BREAK 0.010 IN",
+      "kind": "2D Chamfer",
+      "name": "FOURTH SIDE EDGE BREAK 0.010 IN",
+      "setup": null,
+      "status": "ok",
+      "warnings": []
+    }
+  ]
+}

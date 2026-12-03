@@ -1,0 +1,385 @@
+{
+  "document_units": "inch",
+  "operations_posted": 18,
+  "source_sha256": "8249c962f6d9fb035f3cb180bf7ee7053f3a306d015c59dfb5b581aea5e67bcd",
+  "reopened_operations": [
+    {
+      "name": "OP1 FACE TOP",
+      "dirty": false,
+      "tool_number": 1,
+      "tool_name": "2 IN FACE MILL",
+      "geometry_in": {
+        "diameter": 2,
+        "corner_radius": 0,
+        "flute_length": 0.4724409448818898,
+        "length": 3.346456692913386,
+        "shoulder_length": 1.968503937007874,
+        "shank_diameter": 1,
+        "shoulder_diameter": 1,
+        "secondary_diameter": 2,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP5 DRILL 4X LETTER F THRU",
+      "dirty": false,
+      "tool_number": 4,
+      "tool_name": "LETTER F THROUGH DRILL",
+      "geometry_in": {
+        "diameter": 0.257,
+        "corner_radius": 0,
+        "flute_length": 1.3779527559055118,
+        "length": 3.1496062992125986,
+        "shoulder_length": 1.7716535433070868,
+        "shank_diameter": 0.257,
+        "shoulder_diameter": 0.257,
+        "secondary_diameter": 0,
+        "tip_angle": 118,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP6 DRILL 2X NUMBER 9 BLIND",
+      "dirty": false,
+      "tool_number": 5,
+      "tool_name": "NUMBER 9 TAP DRILL",
+      "geometry_in": {
+        "diameter": 0.196,
+        "corner_radius": 0,
+        "flute_length": 1.1023622047244095,
+        "length": 2.952755905511811,
+        "shoulder_length": 1.4960629921259843,
+        "shank_diameter": 0.196,
+        "shoulder_diameter": 0.196,
+        "secondary_diameter": 0,
+        "tip_angle": 118,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "dirty": false,
+      "tool_number": 7,
+      "tool_name": "3/8 IN 90 DEG CHAMFER MILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 2.7559055118110236,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "dirty": false,
+      "tool_number": 7,
+      "tool_name": "3/8 IN 90 DEG CHAMFER MILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 2.7559055118110236,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP2 CLOSED POCKET OFFSET HELIX",
+      "dirty": false,
+      "tool_number": 2,
+      "tool_name": "3/8 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.984251968503937,
+        "length": 2.952755905511811,
+        "shoulder_length": 1.5748031496062993,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP2 CLOSED POCKET OFFSET HELIX FLOOR FINISH",
+      "dirty": false,
+      "tool_number": 2,
+      "tool_name": "3/8 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.984251968503937,
+        "length": 2.952755905511811,
+        "shoulder_length": 1.5748031496062993,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OPEN SLOT ROUGH IN FROM AIR INCH",
+      "dirty": false,
+      "tool_number": 3,
+      "tool_name": "1/4 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.25,
+        "corner_radius": 0,
+        "flute_length": 0.7086614173228347,
+        "length": 2.5590551181102366,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.25,
+        "shoulder_diameter": 0.25,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OPEN SLOT FLOOR FINISH INCH",
+      "dirty": false,
+      "tool_number": 3,
+      "tool_name": "1/4 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.25,
+        "corner_radius": 0,
+        "flute_length": 0.7086614173228347,
+        "length": 2.5590551181102366,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.25,
+        "shoulder_diameter": 0.25,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OPEN SLOT WALL FINISH WEAR D3",
+      "dirty": false,
+      "tool_number": 3,
+      "tool_name": "1/4 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.25,
+        "corner_radius": 0,
+        "flute_length": 0.7086614173228347,
+        "length": 2.5590551181102366,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.25,
+        "shoulder_diameter": 0.25,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "dirty": false,
+      "tool_number": 8,
+      "tool_name": "1/8 IN FLAT REST MILL",
+      "geometry_in": {
+        "diameter": 0.125,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 1.7322834645669292,
+        "shoulder_length": 0.5905511811023623,
+        "shank_diameter": 0.125,
+        "shoulder_diameter": 0.125,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "dirty": false,
+      "tool_number": 8,
+      "tool_name": "1/8 IN FLAT REST MILL",
+      "geometry_in": {
+        "diameter": 0.125,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 1.7322834645669292,
+        "shoulder_length": 0.5905511811023623,
+        "shank_diameter": 0.125,
+        "shoulder_diameter": 0.125,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP4 OUTER PROFILE",
+      "dirty": false,
+      "tool_number": 2,
+      "tool_name": "3/8 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.984251968503937,
+        "length": 2.952755905511811,
+        "shoulder_length": 1.5748031496062993,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP4 OUTER PROFILE WALL FINISH",
+      "dirty": false,
+      "tool_number": 2,
+      "tool_name": "3/8 IN FLAT ENDMILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.984251968503937,
+        "length": 2.952755905511811,
+        "shoulder_length": 1.5748031496062993,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "THREE MODELED CHAMFERS OPEN CHAIN",
+      "dirty": false,
+      "tool_number": 7,
+      "tool_name": "3/8 IN 90 DEG CHAMFER MILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 2.7559055118110236,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "FOURTH SIDE EDGE BREAK LOWER 0.010 IN",
+      "dirty": false,
+      "tool_number": 7,
+      "tool_name": "3/8 IN 90 DEG CHAMFER MILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 2.7559055118110236,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "FOURTH SIDE EDGE BREAK UPPER 0.010 IN",
+      "dirty": false,
+      "tool_number": 7,
+      "tool_name": "3/8 IN 90 DEG CHAMFER MILL",
+      "geometry_in": {
+        "diameter": 0.375,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 2.7559055118110236,
+        "shoulder_length": 1.3779527559055118,
+        "shank_diameter": 0.375,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "angle_units": "degrees"
+    },
+    {
+      "name": "OP8 THREAD MILL TWO M6X1.0 RH",
+      "dirty": false,
+      "tool_number": 6,
+      "tool_name": "MICRO 100 TM-180-12 THREAD MILL",
+      "geometry_in": {
+        "diameter": 0.18,
+        "corner_radius": 0,
+        "flute_length": 0.055,
+        "length": 2.5,
+        "shoulder_length": 0.75,
+        "shank_diameter": 0.25,
+        "shoulder_diameter": 0.09,
+        "secondary_diameter": 0.1,
+        "tip_angle": 60,
+        "thread_pitch": 0.03937007874015748,
+        "thread_root_diameter": 0.09,
+        "thread_included_angle": 60
+      },
+      "angle_units": "degrees"
+    }
+  ]
+}
