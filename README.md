@@ -4,6 +4,8 @@ This benchmark runs CamCraft, FreeCAD and Mastercam on one public 6061-T6 bracke
 
 [Matched inch results, NC and native projects](results/demo_bracket/profile_leads_inch/README.md) · [Original STEP](parts/demo_bracket/demo_bracket.step) · [Earlier inch runs](results/demo_bracket/standard_inch/README.md) · [Reproduce the scores](#reproduce-the-scores)
 
+For Mastercam contour programming, the [cutter compensation skill](.agents/skills/mastercam-cutter-comp/SKILL.md) checks the first chain selection against a section of the original STEP and compares the posted D3 slot and D8 rest finishes with verified Mastercam motion.
+
 ![Outside-profile entry and exit measured from each system’s posted G-code](results/demo_bracket/profile_leads_inch/profile-detail.png)
 
 ## Matched outside-profile leads · standard inch tools
