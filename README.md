@@ -4,13 +4,13 @@ CAM workflows compared on a single part on the open MIT **`demo_bracket.step`** 
 
 ## Air-entry baseline
 
-| Posted program | Within ±0.1 mm | Cycle estimate | Milling axial entries into stock | Rapids into stock |
+| Posted program | Surface area within ±0.1 mm | Cycle estimate | Milling axial entries into stock | Rapids into stock |
 |---|---:|---:|---:|---:|
 | [CamCraft 0.29 fork](results/demo_bracket/camcraft_fork/build.json) | 99.53% | 4.69 min | 0 | 0 |
 | FreeCAD 26.3 | 99.57% | 3.32 min | 0 | 0 |
 | [Mastercam 2027, operator-assisted](results/demo_bracket/mastercam_2027_operator_assisted/README.md) | 99.57% | 3.09 min | 0 | 0 |
 
-All three runs use the same original STEP, nominal blank and 600,000-point scorer. Each uses a helical pocket entry and starts the open slot from the air side. The ordered cutter-stock replay passed all three posts at 0.10 mm and 0.05 mm XY spacing. The Mastercam rerun cut all three modeled top chamfers and records the operator corrections that made the run possible.
+All three runs use the same original STEP, nominal blank and 600,000-point scorer. The score estimates the share of target surface area within tolerance using area-weighted B-rep samples. Excess and gouge volumes are estimates from the same samples. Each run uses a helical pocket entry and starts the open slot from the air side. The ordered cutter-stock replay passed all three posts at 0.10 mm and 0.05 mm XY spacing. The Mastercam rerun cut all three modeled top chamfers and records the operator corrections that made the run possible.
 
 [Programs, tool data and verification receipts](results/demo_bracket/entry_baseline/README.md)
 
@@ -18,7 +18,7 @@ All three runs use the same original STEP, nominal blank and 600,000-point score
 
 The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
 
-The operator-assisted [Mastercam threaded run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#threaded-variant) also posted both bores from the original STEP. Its posted motion and entry replay passed. Native cut-stock STL export is pending. The standard geometry comparison excludes the thread-mill sweep.
+The operator-assisted [Mastercam threaded run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#threaded-variant) also posted both bores from the original STEP. Its posted motion and entry replay passed. The standard geometry comparison excludes the thread-mill sweep. In the lab follow-up, Mastercam exported both native Stock Models from saved operations. The baseline STL is watertight. The threaded STL has 48 non-manifold edges near the two bores. [Native stock exports and checks](results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)
 
 ## Historical three-way comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
 
@@ -40,7 +40,7 @@ Recorded wall times cover different workflow boundaries. MillBill includes the s
 
 ## Transparency Notes (Operation Scope & Real Catches)
 
-1. **Same part, same blank, same scorer:** Every arm cuts `parts/demo_bracket/demo_bracket.step` from `[-2, -2, 0] .. [122, 82, 21] mm` and is scored on the identical `600,000` B-rep surface points at `±0.1 mm`.
+1. **Same part, same blank, same scorer:** Every arm cuts `parts/demo_bracket/demo_bracket.step` from `[-2, -2, 0] .. [122, 82, 21] mm` and is scored using the same `600,000` area-weighted B-rep surface samples at `±0.1 mm`.
 2. **Operation scope:**
    - **Arm 3 (Mastercam 2027)** posted `OP1–OP7` (Face, Closed Pocket, Open Slot, Outer Contour, 4× Ø6.6 mm Thru Drill, 2× Ø5.0 mm Blind Drill, 2× M6×1.0 Thread Mill with `G41 D6` wear comp) **without** the 1 mm top outer chamfer (`Faces 3, 7, 9`, `1.49%` of part area). The residuals on those chamfers and in the pocket explain most of the `2.36 pp` score gap. The table uses the full posted program for the cycle estimate and omits the T6 sweep for the standard geometry score.
    - **Arm 2 (CamCraft 0.28)** automatically found the closed pocket, open slot, and both flat-bottom blind holes via `detect_pockets`, and found all 3× 1 mm top outer chamfers via `list_features` (cutting them to **`100.00%`** within ±0.1 mm), while `detect_holes` returned `0` on this tessellated STEP (so the harness falls back to `parts/demo_bracket/spec.json` hole positions). Its strict built-in `verify` gate caught a shank collision on a `4.0 mm` thread-mill shank (fixed to `2.8 mm`) and then held `OP7` M6×1.0 thread milling because `demo_bracket.step` models unthreaded Ø5.0 mm tap-drill cylinders rather than helical thread crests; the remaining seven operations passed CamCraft’s native verification and posted.

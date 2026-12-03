@@ -1,0 +1,149 @@
+{
+  "mastercam_product": "Mastercam 2027 (29.1.193.0) Update 1",
+  "mastercam_version": "(29.1.193.0) Update 1",
+  "method": "Reopen saved inch-mode project, then call OperationsManager.ExportStockModelToSTL for clean Stock Model in a separate command",
+  "native_stl_length_units": "in",
+  "mm_per_native_length_unit": 25.4,
+  "exports": {
+    "baseline": {
+      "project_sha256": "ea645e0b164d5d59912d426e882d19ea8c636b43cfe90d9f0c4228abe38a63c6",
+      "stock_op_id": 15,
+      "export_ok": true,
+      "file": "baseline-saved-stock-op15.stl",
+      "sha256": "6ff4b986d7b6186014d08a4b4d5004e4608f151c9c4a21a292f4fca9346391c5",
+      "stl_bytes": 66184,
+      "triangles": 1322,
+      "bounds_mm": [
+        [
+          -1.999996018409729,
+          -1.999996018409729,
+          0.0
+        ],
+        [
+          122.0000144958496,
+          82.00008807182311,
+          20.00001468658447
+        ]
+      ],
+      "topology": {
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "watertight": true
+      },
+      "point_checks": {
+        "pocket_above_floor": {
+          "mm": [
+            60.0,
+            40.0,
+            14.0
+          ],
+          "contains": false
+        },
+        "pocket_below_floor": {
+          "mm": [
+            60.0,
+            40.0,
+            10.0
+          ],
+          "contains": true
+        },
+        "slot_above_floor": {
+          "mm": [
+            107.5,
+            40.0,
+            16.0
+          ],
+          "contains": false
+        },
+        "slot_below_floor": {
+          "mm": [
+            107.5,
+            40.0,
+            12.0
+          ],
+          "contains": true
+        },
+        "through_hole_middle": {
+          "mm": [
+            10.0,
+            10.0,
+            10.0
+          ],
+          "contains": false
+        }
+      }
+    },
+    "threaded": {
+      "project_sha256": "0cdaa18ee206b031fa4f3c954362163df731b235b2399f0a237d78d224bf3931",
+      "stock_op_id": 11,
+      "export_ok": true,
+      "file": "threaded-saved-stock-op11.stl",
+      "sha256": "6fc61e4559fb675c17ffd9a12207655110d8a41183d004572fa3b65f07b200ee",
+      "stl_bytes": 482584,
+      "triangles": 9650,
+      "bounds_mm": [
+        [
+          -1.999996018409729,
+          -1.999996018409729,
+          0.0
+        ],
+        [
+          122.0000144958496,
+          82.00008807182311,
+          20.00001468658447
+        ]
+      ],
+      "topology": {
+        "boundary_edges": 0,
+        "nonmanifold_edges": 48,
+        "watertight": false,
+        "nonmanifold_edges_with_midpoint_near_each_thread_bore": [
+          38,
+          10
+        ]
+      },
+      "point_checks": {
+        "pocket_above_floor": {
+          "mm": [
+            60.0,
+            40.0,
+            14.0
+          ],
+          "contains": false
+        },
+        "pocket_below_floor": {
+          "mm": [
+            60.0,
+            40.0,
+            10.0
+          ],
+          "contains": true
+        },
+        "slot_above_floor": {
+          "mm": [
+            107.5,
+            40.0,
+            16.0
+          ],
+          "contains": false
+        },
+        "slot_below_floor": {
+          "mm": [
+            107.5,
+            40.0,
+            12.0
+          ],
+          "contains": true
+        },
+        "through_hole_middle": {
+          "mm": [
+            10.0,
+            10.0,
+            10.0
+          ],
+          "contains": false
+        }
+      }
+    }
+  }
+}

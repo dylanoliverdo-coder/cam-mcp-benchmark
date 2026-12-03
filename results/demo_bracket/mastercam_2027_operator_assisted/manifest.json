@@ -10,7 +10,8 @@
     "link_ok": true,
     "regen_ok": true,
     "export_ok": false,
-    "stl_bytes": 0
+    "stl_bytes": 0,
+    "scope": "shop inline Stock Model generation and export"
   },
   "runs": {
     "baseline": {
@@ -37,5 +38,10 @@
       ],
       "standard_score_scope": "original STEP; T6 sweep excluded"
     }
+  },
+  "lab_saved_stock_export": {
+    "verification_receipt": "native-stock/verification.json",
+    "exports": 2,
+    "watertight_exports": 1
   }
 }

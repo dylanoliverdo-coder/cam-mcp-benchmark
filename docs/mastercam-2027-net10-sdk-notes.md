@@ -2,13 +2,13 @@
 
 Practical, public-safe implementation notes learned while building an MCP bridge and verification pipeline targeting **Mastercam 2027** (`.NET 10` managed add-in + C++20 native SDK helper). Zero proprietary SDK headers, binaries, or customer files are included.
 
-## 1. Drill R-Plane Linking Requires `SaveLinkingParams()`
+## 1. Drill linking and the posted R plane
 
-On `DrillOperation`, mutating linking height fields (such as `FeedPlane` / `Retract` / `TopOfStock` and their `*Incremental` flags) without calling the linking commit/save helper leaves the post processor emitting a stale `R` value even though the in-memory property appears updated. Always persist linking changes through the operation's linking-save path and verify via post-commit parameter read-back before marking an operation clean.
+On the Mastercam 2027 build we tested, the drill save path uses the retract incremental setting for the same stored mode used by the feed plane. The bridge keeps `FeedPlaneIncremental` and `RetractIncremental` aligned for `DrillOperation`, commits through the managed operation API, and reads the linking modes back from the saved operation. Check the posted canned-cycle R plane independently. `Operation.SaveLinkingParams()` is a private implementation method in the installed 2026 and 2027 assemblies.
 
-## 2. `Operation.Linking` Is a Field / Struct Copy, Not Only a Property
+## 2. `Operation.Linking` is a public field
 
-When snapshotting height modes (`DepthIncremental`, `TopStockIncremental`, `ClearanceIncremental`, `RetractIncremental`, `FeedPlaneIncremental`) via reflection, inspecting `Type.GetProperties()` alone misses value-type fields on some operation classes. Check both fields and properties (and write modified value-type structs back onto the owning operation before calling `Commit()`) so height-mode flips cannot silently drop or bypass read-back verification.
+In the installed 2026 and 2027 assemblies, the public `Operation.Linking` field holds a reference type. Inspect public fields and properties when discovering members. The bridge checks all five incremental modes on a fresh operation read after commit: depth, top stock, clearance, retract, and feed plane.
 
 ## 3. Parasolid Solid Queries Return Metres Regardless of Part Units
 
@@ -22,5 +22,15 @@ Avoid interactive view-dependent selection or modal dialog helpers when computin
 
 - **Stock setup access:** Read active machine-group stock definitions through the 2027 job-setup core APIs rather than legacy `ogi.pg3` offsets, which can be unset or out of sync on freshly created machine groups.
 - **Operation handles:** Use typed `DbId*` / operation-ID lookups cleanly across the managed/native boundary, and lazily load the native helper DLL (`NativeLibrary.TryLoad`) so the managed add-in degrades gracefully on seats without the native binary.
-- **`IFSweep` Stock Model tool validation:** Mastercam's native Stock Model sweep engine (`IFSweep`) rejects tools with zero/null `flute_length`, `shoulder_length`, or overall `length` (`"unsupported tool or bad tool definition"`). Always populate physically valid `flute_length < shoulder_length < length` (plus `tip_angle` for drills and chamfer mills) when creating tools programmatically.
+- **`IFSweep` Stock Model tool validation:** The native sweep reported a bad tool definition with incomplete tool geometry. The bridge validates `0 < flute_length < shoulder_length < length` before applying a typed edit.
 - **Single-TU header hygiene:** Certain C++ SDK utility headers (such as `RangeCheck_CH.h`) define non-inline symbols or global state that cause duplicate-symbol linker errors if included across multiple translation units; isolate SDK header includes into a single dedicated bridge `.cpp` translation unit behind a narrow `extern "C"` JSON ABI.
+
+## 6. Tool geometry, operation pitch, and dirty operations
+
+Tool pitch is a length per turn in the tool's units at the bridge boundary. For the inch-mode M6×1 thread mill, the bridge accepts `1/25.4` inches per turn and Mastercam stores 25.4 TPI. The thread operation has its own pitch and must be set separately. The bridge takes a full included angle for the thread profile and writes the SDK half-angle. For chamfer mills, the native tip-angle field represents the flank angle.
+
+Typed tool edits bind approval to the document revision and the original tool geometry. The managed add-in commits the edit, checks persisted geometry, and marks each referencing operation dirty. Regenerate those operations before posting. The default post gate refuses dirty operations. [Shop verification](../results/demo_bracket/mastercam_2027_operator_assisted/README.md#operator-assistance)
+
+## 7. Export a saved Stock Model
+
+The combined 2027 regeneration and export command produced zero bytes on the public bracket despite reporting regeneration success. A separate `OperationsManager.ExportStockModelToSTL(opId, path)` call on a clean Stock Model after reopening the saved project exported both meshes on the lab seat. The successful sequence follows the 2026 harness, which exports an existing Stock Model. Whether reopening is needed in 2027 remains open. [Native exports and mesh checks](../results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)

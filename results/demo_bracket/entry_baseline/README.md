@@ -2,7 +2,7 @@
 
 All three programs cover facing, closed pocket, open slot, outside profile, through drills, blind drills and the top chamfers. This baseline uses the modeled minor bores for the thread locations. FreeCAD uses two native Slot operations for the open slot.
 
-| Arm | Posted NC | In tolerance | Excess / gouge | Estimated cycle | Native operations |
+| Arm | Posted NC | Surface area within tolerance | Estimated excess / gouge | Estimated cycle | Native operations |
 |---|---|---:|---:|---:|---:|
 | CamCraft 0.29 fork | [Haas](camcraft.nc) | 99.53% | 0.314 / 0.003 cm³ | 4.69 min | 7 |
 | FreeCAD 26.3 | [LinuxCNC](freecad.ngc) | 99.57% | 0.286 / 0.006 cm³ | 3.32 min | 8 |
@@ -16,7 +16,7 @@ The [threaded CamCraft variant](../threaded_baseline/README.md) adds OP7 for bot
 - FreeCAD used Pocket Shape's helical ramp along its innermost offset and two native Slot passes that begin outside the blank. The outside contour ramps along its path. FreeCAD's lead generator moved the facing and chamfer descents into air.
 - The replay updates stock after each feed move. Each rapid is inspected against the stock present at that point. At both 0.10 mm and 0.05 mm XY spacing, CamCraft had **0 of 8** milling axial descents and **0 of 44** below-top rapid segments engage stock. FreeCAD had **0 of 13** milling axial descents and **0 of 19** below-top rapid segments engage stock. A cut deeper than 0.01 mm at a sampled column counts as contact. The same replay detects four axial entries in the original CamCraft program and three in FreeCAD before the air leads.
 - The raw-stock-height checker still reports 13 rapid flags for the new CamCraft post and zero for FreeCAD. The ordered replay computes contact with material left at each move. Its scope is 3-axis work-coordinate cutter motion against the benchmark blank. Machine-coordinate homes, holders, fixtures and machine limits are outside that replay.
-- The geometric scores use a separate final-stock evaluation at ±0.1 mm over the original 600,000 B-rep samples. Cycle times are estimates from the posted NC.
+- The geometric scores estimate target surface area within ±0.1 mm from the original 600,000 area-weighted B-rep samples. Cycle times are estimates from the posted NC.
 
 [Summary and hashes](summary.json) · [CamCraft verification](camcraft_verification.json) · [CamCraft entry replay](camcraft_entry_replay.json) · [FreeCAD entry replay](freecad_entry_replay.json) · [CamCraft geometry](camcraft_score.json) · [FreeCAD geometry](freecad_score.json)
 

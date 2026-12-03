@@ -2,12 +2,12 @@
 
 Both programs use the original [demo bracket STEP](../../../parts/demo_bracket/demo_bracket.step), the benchmark blank and the shop's inch configuration. The posts are G20. The [manifest](manifest.json) records both the original and public NC hashes. Only the two path comments at lines 4 and 5 were changed in each post. All NC blocks match the original output.
 
-| Run | Posted NC | Setup and tool map | Within ±0.1 mm | Excess / gouge | Estimated cycle |
+| Run | Posted NC | Setup and tool map | Surface area within ±0.1 mm | Estimated excess / gouge | Estimated cycle |
 |---|---|---|---:|---:|---:|
 | Seven-operation baseline | [G20 NC](baseline/demo_bracket_baseline_final.NC) | [JSON](baseline/setup.json) | 99.57% | 0.289 / 0.004 cm³ | 3.09 min |
 | Eight-operation threaded variant | [G20 NC](threaded/demo_bracket_threaded_final.NC) | [JSON](threaded/setup-corrected-thread.json) | 99.57% | 0.289 / 0.004 cm³ | 3.60 min |
 
-Both geometry scores use 600,000 B-rep samples. The standard threaded score excludes the T6 sweep. The raw program includes it, so the threaded cycle estimate includes its motion. Both programs have zero ordered stock contacts at 0.10 mm and 0.05 mm spacing.
+Both geometry scores estimate target surface area within tolerance from 600,000 area-weighted B-rep samples. The standard threaded score excludes the T6 sweep. The raw program includes it, so the threaded cycle estimate includes its motion. Both programs passed the ordered cutter-stock replay with zero findings at 0.10 mm and 0.05 mm XY spacing. The replay flags a stock bite deeper than 0.01 mm at a sampled column.
 
 ## Baseline
 
@@ -25,7 +25,18 @@ The separate variant adds both right-hand M6×1 bores with ascending G3 motion. 
 
 [Geometry score](threaded/score.json) · [0.10 mm entry replay](threaded/entry-0.1.json) · [0.05 mm entry replay](threaded/entry-0.05.json)
 
-The screenshots are native project views. The shop regenerated a Stock Model from all eight operations. Native cut-stock STL export remains pending.
+The screenshots are native project views.
+
+## Lab follow-up: native stock export
+
+The shop's combined Stock Model regeneration and export returned a successful regeneration and wrote zero STL bytes. Later, on licensed Mastercam 2027 Update 1, we reopened each saved project and called `OperationsManager.ExportStockModelToSTL` for the clean Stock Model operation in a separate request. Both exports succeeded. Whether the same operation can export in a later request before reopening remains open.
+
+| Saved Stock Model | Native binary STL | Triangles | Mesh check |
+|---|---|---:|---|
+| Baseline, op 15 | [Baseline STL](native-stock/baseline-saved-stock-op15.stl) | 1,322 | Watertight |
+| Threaded, op 11 | [Threaded STL](native-stock/threaded-saved-stock-op11.stl) | 9,650 | 48 non-manifold edges near the two thread bores |
+
+The native STL coordinates are in inches. Multiply them by 25.4 when comparing with the millimetre STEP. Both meshes passed five point checks covering the pocket, slot and through-hole. The raw threaded STL requires topology repair and revalidation for closed-solid use. [File hashes, bounds and point checks](native-stock/verification.json)
 
 ## Operator assistance
 
