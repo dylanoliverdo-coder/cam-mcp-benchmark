@@ -9,6 +9,12 @@ Both programs use the original [demo bracket STEP](../../../parts/demo_bracket/d
 
 Both geometry scores estimate target surface area within tolerance from 600,000 area-weighted B-rep samples. The standard threaded score excludes the T6 sweep. The raw program includes it, so the threaded cycle estimate includes its motion. Both programs passed the ordered cutter-stock replay with zero findings at 0.10 mm and 0.05 mm XY spacing. The replay flags a stock bite deeper than 0.01 mm at a sampled column.
 
+## What changed from the first MCP post
+
+![Pocket floor cutter sweep on the southwest R5 corner before and after the Mastercam rerun, with the three-bevel surface scores](pocket-and-chamfer-comparison.png)
+
+Both posts specify a 10 mm T2 end mill. The picture overlays its swept area on the modeled pocket corner for feed moves at the Z12 floor. Amber marks stock the first path left inside the pocket. MillBill measured **13.90%** of the three modeled top bevels within ±0.1 mm on the first post and **99.82%** on this seven-operation rerun. These results precede the December 3 shop handback. [First score](../mastercam_2027_mcp/millbill_exact_eval.json) · [Rerun score](baseline/score.json) · [Figure source](../../../harnesses/render_mastercam_bracket_comparison.py)
+
 ## Baseline
 
 The baseline covers facing, the closed pocket, the open slot, the outer profile, through drills, blind tap drills and all three modeled top chamfers. It uses a helical entry in the offset pocket and enters the open slot from air. The chamfer follows the modeled edges with zero additional width. Its fourth connecting segment stays clear of the blank.

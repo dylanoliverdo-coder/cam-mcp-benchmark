@@ -1,6 +1,6 @@
 # Mastercam 2027 shop handback · December 3, 2026
 
-The shop ran the CamCraft process plan on the licensed Mastercam seat for the [public demo bracket](../../../parts/demo_bracket/demo_bracket.step). The shop reports that both native finish chains passed. It preserved the first lab post that returned **HOLD** and produced a corrected native G20 repost that returned **PASS**.
+The shop ran the [18-step CamCraft process plan](../../../docs/camcraft-process-plan.md) on the licensed Mastercam seat for the [public demo bracket](../../../parts/demo_bracket/demo_bracket.step). The shop reports that both native finish chains passed. It preserved the first lab post that returned **HOLD** and produced a corrected native G20 repost that returned **PASS**.
 
 | Shop check | Reported result |
 |---|---|

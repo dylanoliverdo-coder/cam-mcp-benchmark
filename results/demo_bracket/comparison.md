@@ -1,6 +1,14 @@
 # 3-Way Benchmark Analysis: `demo_bracket.step`
 
-This page records the original runs. See the [current air-entry baselines](entry_baseline/README.md) and the [corrected operator-assisted Mastercam run](mastercam_2027_operator_assisted/README.md).
+This page records the original MillBill, CamCraft and Mastercam runs. The later work added FreeCAD, shop finishing, standard inch tools, matched approach geometry and a CamCraft process plan for the licensed Mastercam seat.
+
+| Run series | What to look for |
+|---|---|
+| [Original-tooling air entry](entry_baseline/README.md) and [operator-assisted Mastercam](mastercam_2027_operator_assisted/README.md) | CamCraft and FreeCAD posted baselines, then the corrected Mastercam pocket and modeled chamfers. |
+| [CamCraft threading](threaded_baseline/README.md) and [shop finishing](shop_finish/README.md) | Both M6 bores on the smooth STEP, separate finishing passes, slot wear and root rest work. |
+| [First standard-inch runs](standard_inch/README.md) and [matched-lead comparisons](profile_leads_inch/README.md) | NC, score, tooling and cycle estimate for each available arm and variant. |
+| [Guided CamCraft gallery](profile_leads_inch/camcraft-shop-finish-threaded/README.md) and [18-step process plan](../../docs/camcraft-process-plan.md) | The native 16-operation project, cutter-center plots, tool crib and shop route. |
+| [December 3 shop handback](mastercam_shop_2026-12-03/README.md) | Native chain checks, held first post, corrected G20 repost and outstanding shop evidence. |
 
 All three arms were scored under **one identical geometric evaluator**: MillBill's exact 600,000-point B-rep swept-volume scorer (`verify.surface_metric` + `exact.workpiece`), using the identical `demo_bracket.step` B-rep sample set, identical starting blank `[-2, -2, 0] .. [122, 82, 21] mm`, `tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, and `rapids = cut`.
 

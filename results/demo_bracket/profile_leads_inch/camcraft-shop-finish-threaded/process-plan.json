@@ -1,0 +1,1795 @@
+{
+  "part": "MillBill demo bracket",
+  "source": {
+    "benchmark_revision": "8923cd25d5400286e0de8c16b5aa0a6ae1be6d5f",
+    "camcraft_fork": "34c077d19e1d83165aec33e2d901a9b2be208104",
+    "post": "Haas",
+    "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+    "camcraft_nc_sha256": "c9a53881e82f2887ebf5583e529c4ecdbad033906f9ad6a7c35cb8b3682bbc88",
+    "camcraft_project": "results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/program.camproj"
+  },
+  "destination": "Mastercam 2027, shop, digital execution",
+  "units": {
+    "post": "G20 inch",
+    "native_camcraft_params": "linear mm, feed mm/min, spindle rpm, angle degrees; height offsets retain their native references",
+    "route": "coordinates and geometric lengths are mm unless marked in"
+  },
+  "material": "AL6061-T6",
+  "stock_and_wcs": {
+    "stock_bounds": {
+      "max": [
+        122.0,
+        82.0,
+        21.0
+      ],
+      "min": [
+        -2.0,
+        -2.0,
+        0.0
+      ]
+    },
+    "wcs": {
+      "entity": "G54",
+      "flip": {
+        "x": false,
+        "y": false,
+        "z": false
+      },
+      "index": 1,
+      "label": "WCS (G54)",
+      "name": "G54",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "placed": true,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "word": "G54"
+    }
+  },
+  "tools": [
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 50.8,
+        "feed": 2100.0,
+        "flute_len": 12.0,
+        "flutes": 5,
+        "holder_d": 50.0,
+        "holder_len": 35.0,
+        "kind": "end_mill",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 2800.0,
+        "shank_d": 25.4,
+        "shank_len": 40.0,
+        "tip_angle": 0.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "2 IN FACE MILL",
+      "number": 1,
+      "posts_as": 1
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 9.524999999999999,
+        "feed": 2400.0,
+        "flute_len": 25.0,
+        "flutes": 3,
+        "holder_d": 44.0,
+        "holder_len": 35.0,
+        "kind": "end_mill",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 10000.0,
+        "shank_d": 9.524999999999999,
+        "shank_len": 40.0,
+        "tip_angle": 0.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "3/8 IN FLAT ENDMILL",
+      "number": 2,
+      "posts_as": 2
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 6.35,
+        "feed": 1800.0,
+        "flute_len": 18.0,
+        "flutes": 3,
+        "holder_d": 44.0,
+        "holder_len": 35.0,
+        "kind": "end_mill",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 12000.0,
+        "shank_d": 6.35,
+        "shank_len": 35.0,
+        "tip_angle": 0.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "1/4 IN FLAT ENDMILL",
+      "number": 3,
+      "posts_as": 3
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 6.5278,
+        "feed": 1910.0,
+        "flute_len": 35.0,
+        "flutes": 2,
+        "holder_d": 44.0,
+        "holder_len": 35.0,
+        "kind": "drill",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 9650.0,
+        "shank_d": 6.5278,
+        "shank_len": 45.0,
+        "tip_angle": 118.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "LETTER F THROUGH DRILL",
+      "number": 4,
+      "posts_as": 4
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 4.9784,
+        "feed": 1800.0,
+        "flute_len": 28.0,
+        "flutes": 2,
+        "holder_d": 44.0,
+        "holder_len": 35.0,
+        "kind": "drill",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 12000.0,
+        "shank_d": 4.9784,
+        "shank_len": 38.0,
+        "tip_angle": 118.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "NUMBER 9 TAP DRILL",
+      "number": 5,
+      "posts_as": 5
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 4.571999999999999,
+        "feed": 350.0,
+        "flute_len": 1.397,
+        "flutes": 4,
+        "holder_d": 6.35,
+        "holder_len": 44.449999999999996,
+        "kind": "thread_mill_single",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 1.0,
+        "pitch_min": 0.5,
+        "rpm": 8000.0,
+        "shank_d": 2.2859999999999996,
+        "shank_len": 17.653,
+        "tip_angle": 60.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "MICRO 100 TM-180-12 THREAD MILL",
+      "number": 6,
+      "posts_as": 6
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 9.524999999999999,
+        "feed": 1200.0,
+        "flute_len": 8.0,
+        "flutes": 4,
+        "holder_d": 44.0,
+        "holder_len": 35.0,
+        "kind": "taper",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 10000.0,
+        "shank_d": 9.524999999999999,
+        "shank_len": 35.0,
+        "tip_angle": 90.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "3/8 IN 90 DEG CHAMFER MILL",
+      "number": 7,
+      "posts_as": 7
+    },
+    {
+      "definition": {
+        "corner_r": 0.0,
+        "diameter": 3.175,
+        "feed": 1828.8,
+        "flute_len": 8.0,
+        "flutes": 3,
+        "holder_d": 44.0,
+        "holder_len": 35.0,
+        "kind": "end_mill",
+        "material_group": "aluminum",
+        "nose_radius": 0.0,
+        "pitch": 0.0,
+        "rpm": 12000.0,
+        "shank_d": 3.175,
+        "shank_len": 35.0,
+        "tip_angle": 0.0,
+        "tool_material": "carbide",
+        "width": 0.0
+      },
+      "holder": null,
+      "name": "1/8 IN FLAT REST MILL",
+      "number": 8,
+      "posts_as": 8
+    }
+  ],
+  "camcraft_operations": [
+    {
+      "sequence": 1,
+      "tool_number": 1,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP1 FACE TOP",
+        "kind": "Face",
+        "name": "OP1 FACE TOP",
+        "needs_review": [],
+        "params": {
+          "face": {
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "climb": true,
+            "cut_z": {
+              "offset": 0.0,
+              "reference": "top_of_model"
+            },
+            "feed": 2100.0,
+            "plunge_feed": 400.0,
+            "stepdown": 1.0,
+            "stepover": 35.0,
+            "top_z": {
+              "offset": 0.0,
+              "reference": "top_of_stock"
+            }
+          }
+        },
+        "setup": null,
+        "source": "stock",
+        "status": "ok",
+        "tool": "2 IN FACE MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "Face",
+        "notes": [],
+        "operation": "OP1 FACE TOP",
+        "source": "stock"
+      }
+    },
+    {
+      "sequence": 2,
+      "tool_number": 4,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP5 DRILL 4X 6.6MM THRU",
+        "kind": "Drill",
+        "name": "OP5 DRILL 4X LETTER F THRU",
+        "needs_review": [],
+        "params": {
+          "drill": {
+            "break_through": 2.5,
+            "break_through_from": "full_diameter",
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "cycle": "peck",
+            "dwell": 0.0,
+            "feed": 1910.0,
+            "holes": [
+              {
+                "entry_z": 20.0,
+                "floor_z": 0.0,
+                "radius": 3.3,
+                "stepped": false,
+                "through": true,
+                "xy": [
+                  10.0,
+                  10.0
+                ]
+              },
+              {
+                "entry_z": 20.0,
+                "floor_z": 0.0,
+                "radius": 3.3,
+                "stepped": false,
+                "through": true,
+                "xy": [
+                  110.0,
+                  10.0
+                ]
+              },
+              {
+                "entry_z": 20.0,
+                "floor_z": 0.0,
+                "radius": 3.3,
+                "stepped": false,
+                "through": true,
+                "xy": [
+                  10.0,
+                  70.0
+                ]
+              },
+              {
+                "entry_z": 20.0,
+                "floor_z": 0.0,
+                "radius": 3.3,
+                "stepped": false,
+                "through": true,
+                "xy": [
+                  110.0,
+                  70.0
+                ]
+              }
+            ],
+            "peck": 5.0,
+            "plunge_feed": 1910.0,
+            "retract_z": {
+              "offset": 1.0,
+              "reference": "top_of_stock"
+            },
+            "top_z": {
+              "offset": 0.0,
+              "reference": "top_of_model"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "demo_bracket"
+        },
+        "status": "ok",
+        "tool": "LETTER F THROUGH DRILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "Drill",
+        "notes": [],
+        "operation": "OP5 DRILL 4X 6.6MM THRU",
+        "source": {
+          "model": "demo_bracket"
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "tool_number": 5,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP6 DRILL 2X 5.0MM BLIND",
+        "kind": "Drill",
+        "name": "OP6 DRILL 2X NUMBER 9 BLIND",
+        "needs_review": [],
+        "params": {
+          "drill": {
+            "break_through_from": "full_diameter",
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "cycle": "peck",
+            "dwell": 0.0,
+            "feed": 1800.0,
+            "holes": [
+              {
+                "entry_z": 20.0,
+                "floor_z": 8.0,
+                "radius": 2.5,
+                "stepped": false,
+                "through": false,
+                "xy": [
+                  25.0,
+                  40.0
+                ]
+              },
+              {
+                "entry_z": 20.0,
+                "floor_z": 8.0,
+                "radius": 2.5,
+                "stepped": false,
+                "through": false,
+                "xy": [
+                  95.0,
+                  40.0
+                ]
+              }
+            ],
+            "peck": 4.0,
+            "plunge_feed": 1800.0,
+            "retract_z": {
+              "offset": 1.0,
+              "reference": "top_of_stock"
+            },
+            "top_z": {
+              "offset": 0.0,
+              "reference": "top_of_model"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "demo_bracket"
+        },
+        "status": "ok",
+        "tool": "NUMBER 9 TAP DRILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "Drill",
+        "notes": [],
+        "operation": "OP6 DRILL 2X 5.0MM BLIND",
+        "source": {
+          "model": "demo_bracket"
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "tool_number": 3,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP2 CLOSED POCKET 50X30",
+        "kind": "2D Pocket",
+        "name": "OP2 CLOSED POCKET 50X30",
+        "needs_review": [],
+        "params": {
+          "pocket": {
+            "bottom_z": {
+              "offset": 12.15,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "climb": true,
+            "entry": "helix",
+            "feed": 1800.0,
+            "helix_radius": 1.2,
+            "optimal_load": 0.1464466094067262,
+            "plunge_feed": 450.0,
+            "retract_z": {
+              "offset": 1.0,
+              "reference": "top_of_stock"
+            },
+            "stepdown": 4.0,
+            "stepover": 2.5,
+            "stock_to_leave": 0.2,
+            "strategy": "offset_rings",
+            "top_z": {
+              "offset": 0.0,
+              "reference": "top_of_model"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 1
+        },
+        "status": "ok",
+        "tool": "1/4 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Pocket",
+        "notes": [],
+        "operation": "OP2 CLOSED POCKET 50X30",
+        "source": {
+          "picks": [
+            {
+              "id": "face:0xf314c4f9df242b2f",
+              "model": "demo_bracket",
+              "name": "Face 7 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "tool_number": 3,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "CLOSED POCKET FLOOR AND WALL FINISH",
+        "kind": "2D Pocket",
+        "name": "CLOSED POCKET FLOOR AND WALL FINISH",
+        "needs_review": [],
+        "params": {
+          "pocket": {
+            "bottom_z": {
+              "offset": 12.0,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "entry": "helix",
+            "feed": 1800.0,
+            "helix_radius": 1.2,
+            "optimal_load": 0.1464466094067262,
+            "plunge_feed": 450.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "stepdown": 0.15,
+            "stepover": 2.5,
+            "stock_to_leave": 0.0,
+            "strategy": "offset_rings",
+            "top_z": {
+              "offset": 12.15,
+              "reference": "fixed"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 1
+        },
+        "status": "ok",
+        "tool": "1/4 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Pocket",
+        "notes": [],
+        "operation": "CLOSED POCKET FLOOR AND WALL FINISH",
+        "source": {
+          "picks": [
+            {
+              "id": "face:0xf314c4f9df242b2f",
+              "model": "demo_bracket",
+              "name": "Face 7 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "tool_number": 3,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP3 OPEN SLOT 25X8",
+        "kind": "Slot",
+        "name": "OP3 OPEN SLOT 25X8",
+        "needs_review": [],
+        "params": {
+          "slot": {
+            "a": [
+              126.0,
+              40.0
+            ],
+            "b": [
+              98.5,
+              40.0
+            ],
+            "bottom_z": {
+              "offset": 14.15,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 1800.0,
+            "helix_radius": 1.0,
+            "plunge_feed": 450.0,
+            "retract_z": {
+              "offset": 1.0,
+              "reference": "top_of_stock"
+            },
+            "stepdown": 3.0,
+            "stepover": 2.5,
+            "stock_to_leave": 0.2,
+            "top_z": {
+              "offset": 0.0,
+              "reference": "top_of_model"
+            },
+            "width": 8.0
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "demo_bracket"
+        },
+        "status": "ok",
+        "tool": "1/4 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "Slot",
+        "notes": [],
+        "operation": "OP3 OPEN SLOT 25X8",
+        "source": {
+          "model": "demo_bracket"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "tool_number": 3,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OPEN SLOT FLOOR FINISH",
+        "kind": "Slot",
+        "name": "OPEN SLOT FLOOR FINISH",
+        "needs_review": [],
+        "params": {
+          "slot": {
+            "a": [
+              126.0,
+              40.0
+            ],
+            "b": [
+              98.5,
+              40.0
+            ],
+            "bottom_z": {
+              "offset": 14.0,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 1800.0,
+            "helix_radius": 1.0,
+            "plunge_feed": 450.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "stepdown": 0.15,
+            "stepover": 2.5,
+            "stock_to_leave": 0.2,
+            "top_z": {
+              "offset": 14.15,
+              "reference": "fixed"
+            },
+            "width": 8.0
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "demo_bracket"
+        },
+        "status": "ok",
+        "tool": "1/4 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "Slot",
+        "notes": [],
+        "operation": "OPEN SLOT FLOOR FINISH",
+        "source": {
+          "model": "demo_bracket"
+        }
+      }
+    },
+    {
+      "sequence": 8,
+      "tool_number": 3,
+      "operation": {
+        "checks_against": "checked against the stock 'Stock' and the chains of the DXF profile 'slot-wall-gage' (1 closed, 0 open) - there is no solid model",
+        "coolant": "flood",
+        "key": "OPEN SLOT WALL FINISH WEAR D3",
+        "kind": "2D Contour",
+        "name": "OPEN SLOT WALL FINISH WEAR D3",
+        "needs_review": [],
+        "params": {
+          "contour": {
+            "bottom_z": {
+              "offset": 14.0,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 1800.0,
+            "helix_radius": 1.0,
+            "lead": {
+              "perpendicular": {
+                "length": 3.5
+              }
+            },
+            "links": {
+              "approach": {
+                "wear_comp": true
+              }
+            },
+            "picks": {
+              "start": [
+                [
+                  135.0,
+                  40.0
+                ]
+              ]
+            },
+            "plunge_feed": 450.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "side": "inside",
+            "stepdown": 6.0,
+            "stock_to_leave": 0.0,
+            "tab_count": 0,
+            "tab_height": 1.0,
+            "tab_width": 5.0,
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 20.0,
+              "reference": "fixed"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "slot-wall-gage"
+        },
+        "status": "ok",
+        "tool": "1/4 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Contour",
+        "notes": [],
+        "operation": "OPEN SLOT WALL FINISH WEAR D3",
+        "source": {
+          "model": "slot-wall-gage"
+        }
+      }
+    },
+    {
+      "sequence": 9,
+      "tool_number": 8,
+      "operation": {
+        "checks_against": "checked against the stock 'Stock' and the chains of the DXF profile 'slot-rest-rough' (0 closed, 1 open) - there is no solid model",
+        "coolant": "flood",
+        "key": "OPEN SLOT ROOT CORNER REST ROUGH",
+        "kind": "2D Contour",
+        "name": "OPEN SLOT ROOT CORNER REST ROUGH",
+        "needs_review": [],
+        "params": {
+          "contour": {
+            "bottom_z": {
+              "offset": 14.0,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 1828.8,
+            "helix_radius": 1.0,
+            "lead": "none",
+            "plunge_feed": 200.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "side": "auto",
+            "stepdown": 2.0,
+            "stock_to_leave": 0.0,
+            "tab_count": 0,
+            "tab_height": 1.0,
+            "tab_width": 5.0,
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 20.0,
+              "reference": "fixed"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "slot-rest-rough"
+        },
+        "status": "ok",
+        "tool": "1/8 IN FLAT REST MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Contour",
+        "notes": [],
+        "operation": "OPEN SLOT ROOT CORNER REST ROUGH",
+        "source": {
+          "model": "slot-rest-rough"
+        }
+      }
+    },
+    {
+      "sequence": 10,
+      "tool_number": 8,
+      "operation": {
+        "checks_against": "checked against the stock 'Stock' and the chains of the DXF profile 'slot-rest-finish' (1 closed, 0 open) - there is no solid model",
+        "coolant": "flood",
+        "key": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+        "kind": "2D Contour",
+        "name": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+        "needs_review": [],
+        "params": {
+          "contour": {
+            "bottom_z": {
+              "offset": 14.0,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 1828.8,
+            "helix_radius": 1.0,
+            "lead": {
+              "perpendicular": {
+                "length": 2.0
+              }
+            },
+            "links": {
+              "approach": {
+                "wear_comp": true
+              }
+            },
+            "picks": {
+              "start": [
+                [
+                  104.0,
+                  40.0
+                ]
+              ]
+            },
+            "plunge_feed": 200.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "side": "inside",
+            "stepdown": 1.0,
+            "stock_to_leave": 0.0,
+            "tab_count": 0,
+            "tab_height": 1.0,
+            "tab_width": 5.0,
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 14.001,
+              "reference": "fixed"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "slot-rest-finish"
+        },
+        "status": "ok",
+        "tool": "1/8 IN FLAT REST MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Contour",
+        "notes": [],
+        "operation": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+        "source": {
+          "model": "slot-rest-finish"
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "tool_number": 2,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP4 OUTER CONTOUR 120X80",
+        "kind": "2D Contour",
+        "name": "OP4 OUTER CONTOUR 120X80",
+        "needs_review": [],
+        "params": {
+          "contour": {
+            "bottom_z": {
+              "offset": 0.0,
+              "reference": "bottom_of_model"
+            },
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 2400.0,
+            "helix_radius": 1.0,
+            "lead": {
+              "arc": {
+                "radius": 5.0
+              }
+            },
+            "links": {
+              "approach": {
+                "ext_in": 10.0,
+                "ext_out": 10.0
+              }
+            },
+            "picks": {
+              "start": [
+                [
+                  60.0,
+                  84.7625
+                ]
+              ]
+            },
+            "plunge_feed": 600.0,
+            "retract_z": {
+              "offset": 1.0,
+              "reference": "top_of_stock"
+            },
+            "side": "outside",
+            "stepdown": 5.0,
+            "stock_to_leave": 0.2,
+            "tab_count": 0,
+            "tab_height": 1.0,
+            "tab_width": 5.0,
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 15.0,
+              "reference": "fixed"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 4
+        },
+        "status": "ok",
+        "tool": "3/8 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Contour",
+        "notes": [
+          "4 open runs stitched into 1 ring"
+        ],
+        "operation": "OP4 OUTER CONTOUR 120X80",
+        "source": {
+          "picks": [
+            {
+              "id": "chain:0x76234efeaab62158",
+              "model": "demo_bracket",
+              "name": "Edge 5 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x7a47a2479aae9463",
+              "model": "demo_bracket",
+              "name": "Edge 4 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x8dccc36d35b33204",
+              "model": "demo_bracket",
+              "name": "Edge 1 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0xbf12db78abfb7c5a",
+              "model": "demo_bracket",
+              "name": "Edge 8 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 12,
+      "tool_number": 2,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OUTER PROFILE WALL FINISH",
+        "kind": "2D Contour",
+        "name": "OUTER PROFILE WALL FINISH",
+        "needs_review": [],
+        "params": {
+          "contour": {
+            "bottom_z": {
+              "offset": 0.0,
+              "reference": "fixed"
+            },
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "entry": "plunge",
+            "feed": 2400.0,
+            "helix_radius": 1.0,
+            "lead": {
+              "arc": {
+                "radius": 5.0
+              }
+            },
+            "links": {
+              "approach": {
+                "ext_in": 10.0,
+                "ext_out": 10.0
+              }
+            },
+            "picks": {
+              "start": [
+                [
+                  60.0,
+                  84.7625
+                ]
+              ]
+            },
+            "plunge_feed": 600.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "side": "outside",
+            "stepdown": 21.0,
+            "stock_to_leave": 0.0,
+            "tab_count": 0,
+            "tab_height": 1.0,
+            "tab_width": 5.0,
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 21.0,
+              "reference": "fixed"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 4
+        },
+        "status": "ok",
+        "tool": "3/8 IN FLAT ENDMILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": true,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Contour",
+        "notes": [
+          "4 open runs stitched into 1 ring"
+        ],
+        "operation": "OUTER PROFILE WALL FINISH",
+        "source": {
+          "picks": [
+            {
+              "id": "chain:0x76234efeaab62158",
+              "model": "demo_bracket",
+              "name": "Edge 5 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x7a47a2479aae9463",
+              "model": "demo_bracket",
+              "name": "Edge 4 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x8dccc36d35b33204",
+              "model": "demo_bracket",
+              "name": "Edge 1 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0xbf12db78abfb7c5a",
+              "model": "demo_bracket",
+              "name": "Edge 8 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 13,
+      "tool_number": 6,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP7 THREAD MILL 2X M6X1.0",
+        "kind": "Thread",
+        "name": "OP7 THREAD MILL 2X M6X1.0",
+        "needs_review": [],
+        "params": {
+          "thread": {
+            "bottom_z": {
+              "offset": 10.0,
+              "reference": "bottom_of_model"
+            },
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "climb": true,
+            "depth_allowance": 0.0413,
+            "feed": 350.0,
+            "hand": "right",
+            "holes": [
+              {
+                "entry_z": 20.0,
+                "floor_z": 10.0,
+                "radius": 2.5,
+                "stepped": false,
+                "through": false,
+                "xy": [
+                  25.0,
+                  40.0
+                ]
+              },
+              {
+                "entry_z": 20.0,
+                "floor_z": 10.0,
+                "radius": 2.5,
+                "stepped": false,
+                "through": false,
+                "xy": [
+                  95.0,
+                  40.0
+                ]
+              }
+            ],
+            "infeed": 0.1,
+            "pitch": 1.0,
+            "plunge_feed": 200.0,
+            "top_z": {
+              "offset": 1.0,
+              "reference": "top_of_stock"
+            }
+          }
+        },
+        "setup": null,
+        "source": {
+          "model": "demo_bracket"
+        },
+        "status": "ok",
+        "tool": "MICRO 100 TM-180-12 THREAD MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "Thread",
+        "notes": [],
+        "operation": "OP7 THREAD MILL 2X M6X1.0",
+        "source": {
+          "model": "demo_bracket"
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "tool_number": 7,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "OP8 TOP OUTER CHAMFER 1MM",
+        "kind": "2D Chamfer",
+        "name": "OP8 TOP OUTER CHAMFER 1MM",
+        "needs_review": [],
+        "params": {
+          "chamfer2_d": {
+            "angle_deg": 45.0,
+            "clearance_z": {
+              "offset": 29.0,
+              "reference": "top_of_stock"
+            },
+            "climb": true,
+            "feed": 1200.0,
+            "plunge_feed": 400.0,
+            "side": "outside",
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 0.0,
+              "reference": "top_of_model"
+            },
+            "width": 1.0
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 3
+        },
+        "status": "ok",
+        "tool": "3/8 IN 90 DEG CHAMFER MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Chamfer",
+        "notes": [],
+        "operation": "OP8 TOP OUTER CHAMFER 1MM",
+        "source": {
+          "picks": [
+            {
+              "id": "chain:0x622afac59eeac29a",
+              "model": "demo_bracket",
+              "name": "Edge 29 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x9fa79e5ba78bdb81",
+              "model": "demo_bracket",
+              "name": "Edge 28 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0xd31e15f992b2cee3",
+              "model": "demo_bracket",
+              "name": "Edge 30 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 15,
+      "tool_number": 7,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "TOP HOLE EDGE BREAK 0.010 IN",
+        "kind": "2D Chamfer",
+        "name": "TOP HOLE EDGE BREAK 0.010 IN",
+        "needs_review": [],
+        "params": {
+          "chamfer2_d": {
+            "angle_deg": 45.0,
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "feed": 1200.0,
+            "plunge_feed": 400.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "side": "inside",
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 20.0,
+              "reference": "fixed"
+            },
+            "width": 0.254
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 6
+        },
+        "status": "ok",
+        "tool": "3/8 IN 90 DEG CHAMFER MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Chamfer",
+        "notes": [],
+        "operation": "TOP HOLE EDGE BREAK 0.010 IN",
+        "source": {
+          "picks": [
+            {
+              "id": "chain:0x090008bb4395131a",
+              "model": "demo_bracket",
+              "name": "Edge 48 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x2687f0a72e0c4445",
+              "model": "demo_bracket",
+              "name": "Edge 37 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x2f89a662e2043cfe",
+              "model": "demo_bracket",
+              "name": "Edge 36 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0x99b351bd71519222",
+              "model": "demo_bracket",
+              "name": "Edge 44 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0xc66d5217177f0faa",
+              "model": "demo_bracket",
+              "name": "Edge 42 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0xf3ed63efe1f5111e",
+              "model": "demo_bracket",
+              "name": "Edge 49 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 16,
+      "tool_number": 7,
+      "operation": {
+        "checks_against": null,
+        "coolant": "flood",
+        "key": "FOURTH SIDE EDGE BREAK 0.010 IN",
+        "kind": "2D Chamfer",
+        "name": "FOURTH SIDE EDGE BREAK 0.010 IN",
+        "needs_review": [],
+        "params": {
+          "chamfer2_d": {
+            "angle_deg": 45.0,
+            "clearance_z": {
+              "offset": 50.0,
+              "reference": "fixed"
+            },
+            "climb": true,
+            "feed": 1200.0,
+            "plunge_feed": 400.0,
+            "retract_z": {
+              "offset": 22.0,
+              "reference": "fixed"
+            },
+            "side": "outside",
+            "tolerance": 0.01,
+            "top_z": {
+              "offset": 20.0,
+              "reference": "fixed"
+            },
+            "width": 0.254
+          }
+        },
+        "setup": null,
+        "source": {
+          "selection": 2
+        },
+        "status": "ok",
+        "tool": "3/8 IN 90 DEG CHAMFER MILL",
+        "warnings": 0
+      },
+      "geometry": {
+        "area": {
+          "containment": null,
+          "corner": "round",
+          "extension": 0.0,
+          "extra": [],
+          "offset": 0.0,
+          "open": null,
+          "outer_offset": 0.0
+        },
+        "area_applies": false,
+        "chain_overrides": [],
+        "do_not_touch": {
+          "clearance": 0.0,
+          "picks": []
+        },
+        "kind": "2D Chamfer",
+        "notes": [],
+        "operation": "FOURTH SIDE EDGE BREAK 0.010 IN",
+        "source": {
+          "picks": [
+            {
+              "id": "chain:0x5b7b938dcf233fd7",
+              "model": "demo_bracket",
+              "name": "Edge 38 of 'demo_bracket'"
+            },
+            {
+              "id": "chain:0xc8d938fb98d4b922",
+              "model": "demo_bracket",
+              "name": "Edge 47 of 'demo_bracket'"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mastercam_route": [
+    {
+      "sequence": 1,
+      "posted_operation_label": "OP1 FACE TOP",
+      "camcraft_source_sequence": 1,
+      "tool_number": 1,
+      "instruction": "Face the blank to Z20. Establish the finished top before either drill cycle."
+    },
+    {
+      "sequence": 2,
+      "posted_operation_label": "OP5 DRILL 4X LETTER F THRU",
+      "camcraft_source_sequence": 2,
+      "tool_number": 4,
+      "instruction": "Peck four through holes at X10/110, Y10/70. Specify clearance under each exit. CamCraft uses 5 mm pecks and 2.5 mm full-diameter breakthrough plus the drill point."
+    },
+    {
+      "sequence": 3,
+      "posted_operation_label": "OP6 DRILL 2X NUMBER 9 BLIND",
+      "camcraft_source_sequence": 3,
+      "tool_number": 5,
+      "instruction": "Peck at (25,40) and (95,40) before the slot exists. The modeled bore floor is Z8. Check the posted drill-point depth and the resulting full-diameter depth separately."
+    },
+    {
+      "sequence": 4,
+      "posted_operation_label": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "camcraft_source_sequence": 15,
+      "tool_number": 7,
+      "instruction": "Countersink all four top mouths with the actual 90-degree T7. Apply .010 in radial edge break to the drilled through diameter."
+    },
+    {
+      "sequence": 5,
+      "posted_operation_label": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "camcraft_source_sequence": 15,
+      "tool_number": 7,
+      "instruction": "Countersink both M6 entrances while both mouths are intact. Size the .010 in radial break from the finished M6 major. Use a separate depth from the through holes."
+    },
+    {
+      "sequence": 6,
+      "posted_operation_label": "OP2 CLOSED POCKET OFFSET HELIX",
+      "camcraft_source_sequence": 4,
+      "tool_number": 3,
+      "instruction": "Offset rough the vertical-wall pocket, X35..85, Y25..55, R5 corners. Helical entry. CamCraft uses T3, 1.2 mm helix radius, 4 mm stepdowns and 2.5 mm stepovers. Leave .2 mm radially and .15 mm on the floor."
+    },
+    {
+      "sequence": 7,
+      "posted_operation_label": "OP2 CLOSED POCKET FLOOR AND WALL FINISH",
+      "camcraft_source_sequence": 5,
+      "tool_number": 3,
+      "instruction": "Skim Z12 and size the pocket walls to the model with a tangent or helical entry in cleared stock. Retain an identifiable finishing pass."
+    },
+    {
+      "sequence": 8,
+      "posted_operation_label": "OPEN SLOT ROUGH IN FROM AIR",
+      "camcraft_source_sequence": 6,
+      "tool_number": 3,
+      "instruction": "Rough from the +X side outside the raw blank. Slot X95..120, Y36..44. Start with the entire cutter clear. Stage at 3 mm axial depth, leave .2 mm radially and floor Z14.15."
+    },
+    {
+      "sequence": 9,
+      "posted_operation_label": "OPEN SLOT FLOOR FINISH",
+      "camcraft_source_sequence": 7,
+      "tool_number": 3,
+      "instruction": "Enter from air and skim to Z14. Leave the walls for D3."
+    },
+    {
+      "sequence": 10,
+      "posted_operation_label": "OPEN SLOT WALL FINISH WEAR D3",
+      "camcraft_source_sequence": 8,
+      "tool_number": 3,
+      "instruction": "Finish both walls at Z14 with T3 and zero-initialized D3 wear. North wall westbound, south wall eastbound. Use an open chain and a straight 4 mm extension tangent to a 60-degree R4 mm G3 arc in and out. Engage and cancel outside X122 plus cutter radius."
+    },
+    {
+      "sequence": 11,
+      "posted_operation_label": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "camcraft_source_sequence": 9,
+      "tool_number": 8,
+      "instruction": "Rest rough both square slot roots with T8 from the cleared slot at Z18, 16 and 14. Limit radial engagement to the residual from T3. Preserve a sizing pass at the roots."
+    },
+    {
+      "sequence": 12,
+      "posted_operation_label": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "camcraft_source_sequence": 10,
+      "tool_number": 8,
+      "instruction": "Finish the two reachable roots at Z14 with D8 wear. Engage and cancel on linear moves entirely within the cleared slot. Verify backside clearance including the tool radius and record the residual corner radius."
+    },
+    {
+      "sequence": 13,
+      "posted_operation_label": "OP4 OUTER PROFILE",
+      "camcraft_source_sequence": 11,
+      "tool_number": 2,
+      "instruction": "Rough clockwise at Z15, 10, 5 and 0, leaving .2 mm radially. Use T2 computer compensation. At north-wall midpoint X60 use a 10 mm straight extension tangent to a 90-degree G3 R5 mm arc in and out. The cutter must reach cutting Z in air."
+    },
+    {
+      "sequence": 14,
+      "posted_operation_label": "OP4 OUTER PROFILE WALL FINISH",
+      "camcraft_source_sequence": 12,
+      "tool_number": 2,
+      "instruction": "Separate full-depth clockwise wall finish at Z0, radial stock zero. Use the same north-wall tangent and leads. Record the workholding/retention assumption at final depth."
+    },
+    {
+      "sequence": 15,
+      "posted_operation_label": "THREE MODELED CHAMFERS OPEN CHAIN",
+      "camcraft_source_sequence": 14,
+      "tool_number": 7,
+      "instruction": "Cut the modeled 1 mm x 45-degree top chamfers at X0, Y0 and Y80 on one open three-sided chain. Set supplemental width to zero when driving the modeled bevel. Keep the fourth side clear of any connecting cut."
+    },
+    {
+      "sequence": 16,
+      "posted_operation_label": "FOURTH SIDE EDGE BREAK LOWER 0.010 IN",
+      "camcraft_source_sequence": 16,
+      "tool_number": 7,
+      "instruction": "On X120, break the upper part edge from Y0 to the slot mouth at Y36 by .010 in. Use tangent leads that clear the mouth and backside."
+    },
+    {
+      "sequence": 17,
+      "posted_operation_label": "FOURTH SIDE EDGE BREAK UPPER 0.010 IN",
+      "camcraft_source_sequence": 16,
+      "tool_number": 7,
+      "instruction": "On X120, break the upper part edge from the slot mouth at Y44 to Y80 by .010 in. Keep the traverse across the open slot retracted."
+    },
+    {
+      "sequence": 18,
+      "posted_operation_label": "OP8 THREAD MILL TWO M6X1.0 RH",
+      "camcraft_source_sequence": 13,
+      "tool_number": 6,
+      "instruction": "Thread mill both pilots on the smooth-bore STEP. Use ascending G3 at 1 mm pitch, ten full-radius turns per bore. Retain D6 thread wear if supported by the shop post. Verify the interrupted bore and record gauge inspection as pending until a part is cut."
+    }
+  ],
+  "hold": [
+    "lower semicircular bore rim at X95 Y40 at slot floor Z14",
+    "bottom exits of four through holes are outside this setup"
+  ],
+  "acceptance_document": "SHOP-CHECKS.md"
+}

@@ -1,10 +1,8 @@
 # Inch tooling with matched outside-profile leads
 
-The 3/8″ end mill starts in air, takes a .3937″ straight lead, then rolls onto the north wall with a 90° G3 arc of nominal radius .19685″. It cuts clockwise and leaves on a second G3 arc and straight extension. All eight regenerated CamCraft and FreeCAD programs match the corresponding Mastercam post on every outside-profile cutting lap. The maximum difference in a posted coordinate or I/J offset was .0001″. The earlier ramps remain available in the [first inch runs](../standard_inch/README.md).
+The threaded CamCraft finishing project below supplied the December 3 shop plan. It contains the pocket and slot finishes, D3 wall wear, D8 corner rest, fourth-side edge breaks and both M6 threads. [Guided run gallery and NC](camcraft-shop-finish-threaded/README.md) · [18-step Mastercam route and tool crib](../../../docs/camcraft-process-plan.md)
 
-![North-wall entry and exit in the three air-entry posts](profile-detail.png)
-
-The plots show the cutter center. The entry and exit share one tangent point on the wall pass and occur a full lap apart. Air-entry programs cut at Z .5906″, .3937″, .1969″ and 0. The finishing programs leave .2 mm radially on those four roughing passes and take a fifth lap to size at Z0. The outside profile uses computer compensation in all three systems.
+![Native CamCraft stock and toolpaths from the 16-operation guided project](camcraft-shop-finish-threaded/guided-toolpaths.png)
 
 ## Posted results
 
@@ -27,7 +25,7 @@ The later [December 3 Mastercam shop result](../mastercam_shop_2026-12-03/README
 
 All scores use the original STEP, the same blank and 600,000 area-weighted samples at ±0.1 mm. Raw gouge includes the added edge breaks. The standard geometry score excludes the thread-mill sweep. MillBill estimates elapsed time from each complete post, including tool changes. The eight new programs passed 16 ordered stock-entry replays at 0.10 and 0.05 mm XY spacing with zero endmill plunges and zero rapids into remaining stock. The finish replays also record five intended T7 contacts per CamCraft program and six per FreeCAD program. Each run folder includes both replay receipts, setup and native project. [Run manifest and checksums](summary.json)
 
-![Plan views of the air-entry programs on the original STEP](posted-toolpaths.png)
+[Earlier comparison image · plan views of the three unthreaded air-entry programs](posted-toolpaths.png)
 
 ## How the finishing operations compare
 
@@ -50,6 +48,14 @@ The FreeCAD and Mastercam D3 paths enter the open slot on 60° tangent arcs. Cam
 **Slot wear at the control.** The FreeCAD finishing jobs use native cutter-center operations and the supplied LinuxCNC wear post. It engages G41 D3 outside the blank and G41 D8 inside the cleared slot. **D3 and D8 must contain signed diameter wear starting at zero.** The programmed paths already include the nominal tool radii. Entering the .250″ and .125″ cutter diameters in those compensation entries would offset the path a second time. The unmodified LinuxCNC post emits the native centerlines. We ran the two published finishing posts through LinuxCNC’s standalone interpreter with each register separately at zero and ±.002″ diameter wear. Each .002″ change moved its own two wall cuts by .001″ radially in opposite directions and left the other register’s cuts in place. [FreeCAD post](../../../harnesses/bracket_linuxcnc_wear_post.py) · [Interpreter output measurements](freecad-finishing/linuxcnc-wear.json) · [LinuxCNC cutter compensation](https://linuxcnc.org/docs/stable/html/gcode/g-code.html#gcode:g41-g42)
 
 **Threads.** All four regenerated threaded programs posted ten final-radius turns per bore with a measured mean pitch of 0.999998 mm and nominal swept diameter of 5.99948 mm. For FreeCAD we measured the .0381 mm crest flat from the two OD-cylinder faces of the manufacturer’s cutter STEP (SHA-256 0a39d62859f15f0b42669f81a5dae88aa6380d5b83f9e07aafdf0512091bdc78). Entering a 6 mm major diameter directly in the native thread operation produced an oversize sweep. The saved job exposes a 6 mm nominal sweep and calculates the custom operation diameter using FreeCAD’s crest correction. The air-entry and finishing posts both pass the independent pitch, diameter and entry checks. Mastercam additionally posts thread wear on D6. Physical thread fit still requires a gauge. [FreeCAD thread motion](freecad-finishing-threaded/thread-motion.json) · [CamCraft thread motion](camcraft-shop-finish-threaded/thread-motion.json) · [Micro 100 TM-180-12 and simulation STEP](https://www.micro100.com/products/tool-details-tm-180-12)
+
+## Outside-profile leads
+
+The 3/8″ end mill starts in air, takes a .3937″ straight lead, then rolls onto the north wall with a 90° G3 arc of nominal radius .19685″. It cuts clockwise and leaves on a second G3 arc and straight extension. All eight regenerated CamCraft and FreeCAD programs match the corresponding Mastercam post on every outside-profile cutting lap. The maximum difference in a posted coordinate or I/J offset was .0001″. The earlier ramps remain available in the [first inch runs](../standard_inch/README.md).
+
+![North-wall entry and exit in the three air-entry posts](profile-detail.png)
+
+The plots show the cutter center. The entry and exit share one tangent point on the wall pass and occur a full lap apart. Air-entry programs cut at Z .5906″, .3937″, .1969″ and 0. The finishing programs leave .2 mm radially on those four roughing passes and take a fifth lap to size at Z0. The outside profile uses computer compensation in all three systems.
 
 ## Reproduce
 

@@ -1,0 +1,225 @@
+{
+  "camcraft_commit": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "uncompressed_camproj_sha256": "3a2d344269a6e039eb2a32f03ea979ac65ce0dad2273f15a8b784dcbc190d142",
+  "nc_sha256": "c9a53881e82f2887ebf5583e529c4ecdbad033906f9ad6a7c35cb8b3682bbc88",
+  "native_gate_passed": true,
+  "operations": [
+    "OP1 FACE TOP",
+    "OP5 DRILL 4X LETTER F THRU",
+    "OP6 DRILL 2X NUMBER 9 BLIND",
+    "OP2 CLOSED POCKET 50X30",
+    "CLOSED POCKET FLOOR AND WALL FINISH",
+    "OP3 OPEN SLOT 25X8",
+    "OPEN SLOT FLOOR FINISH",
+    "OPEN SLOT WALL FINISH WEAR D3",
+    "OPEN SLOT ROOT CORNER REST ROUGH",
+    "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+    "OP4 OUTER CONTOUR 120X80",
+    "OUTER PROFILE WALL FINISH",
+    "OP7 THREAD MILL 2X M6X1.0",
+    "OP8 TOP OUTER CHAMFER 1MM",
+    "TOP HOLE EDGE BREAK 0.010 IN",
+    "FOURTH SIDE EDGE BREAK 0.010 IN"
+  ],
+  "renders": [
+    {
+      "file": "guided-stock.png",
+      "view": "iso",
+      "toolpath": false,
+      "sha256": "998f8e95206c4dc3c27fff0069bb35cb46de45ac6143cc2be41e0b66a54b1609",
+      "native": {
+        "cell": 0.1984375,
+        "clean": false,
+        "gouge": {
+          "cells": 0,
+          "max": 0.0,
+          "max_at": null,
+          "volume": 0.0
+        },
+        "image": {
+          "height": 920,
+          "png_bytes": 19317,
+          "stock_pixels": 537336,
+          "toolpath": false,
+          "view": "iso",
+          "width": 1440
+        },
+        "judged_cells": 240341,
+        "legend": {
+          "clean": "blue-grey",
+          "gouge": "red",
+          "rest": "amber",
+          "unjudged": "lilac"
+        },
+        "rest": {
+          "cells": 1026,
+          "max": 11.756703308125246,
+          "max_at": [
+            27.26953125,
+            38.977343749999996,
+            19.756703308125246
+          ],
+          "top_bounds": {
+            "max": [
+              97.4171875,
+              44.037499999999994,
+              20.0
+            ],
+            "min": [
+              22.4078125,
+              35.9015625,
+              8.04220104393148
+            ]
+          },
+          "volume": 49.34375409681366
+        },
+        "stock_bounds": {
+          "max": [
+            120.03906249999999,
+            79.95468749999999,
+            20.0
+          ],
+          "min": [
+            -0.015625,
+            -0.015625,
+            0.0
+          ]
+        },
+        "tolerance": 0.01
+      }
+    },
+    {
+      "file": "guided-toolpaths.png",
+      "view": "iso",
+      "toolpath": true,
+      "sha256": "d399599c764fc7da9abaa77301e1fadaa8c6b7ea300cf05c6b511ecf2633ae39",
+      "native": {
+        "cell": 0.1984375,
+        "clean": false,
+        "gouge": {
+          "cells": 0,
+          "max": 0.0,
+          "max_at": null,
+          "volume": 0.0
+        },
+        "image": {
+          "height": 920,
+          "png_bytes": 52241,
+          "stock_pixels": 315142,
+          "toolpath": true,
+          "view": "iso",
+          "width": 1440
+        },
+        "judged_cells": 240341,
+        "legend": {
+          "clean": "blue-grey",
+          "gouge": "red",
+          "rest": "amber",
+          "unjudged": "lilac"
+        },
+        "rest": {
+          "cells": 1026,
+          "max": 11.756703308125246,
+          "max_at": [
+            27.26953125,
+            38.977343749999996,
+            19.756703308125246
+          ],
+          "top_bounds": {
+            "max": [
+              97.4171875,
+              44.037499999999994,
+              20.0
+            ],
+            "min": [
+              22.4078125,
+              35.9015625,
+              8.04220104393148
+            ]
+          },
+          "volume": 49.34375409681366
+        },
+        "stock_bounds": {
+          "max": [
+            120.03906249999999,
+            79.95468749999999,
+            20.0
+          ],
+          "min": [
+            -0.015625,
+            -0.015625,
+            0.0
+          ]
+        },
+        "tolerance": 0.01
+      }
+    },
+    {
+      "file": "guided-stock-top.png",
+      "view": "top",
+      "toolpath": false,
+      "sha256": "d16759a70d7a3926f1f0a3602bac1ecfcfa3ea8170f5f60d817fae934aa17991",
+      "native": {
+        "cell": 0.1984375,
+        "clean": false,
+        "gouge": {
+          "cells": 0,
+          "max": 0.0,
+          "max_at": null,
+          "volume": 0.0
+        },
+        "image": {
+          "height": 920,
+          "png_bytes": 7235,
+          "stock_pixels": 971328,
+          "toolpath": false,
+          "view": "top",
+          "width": 1440
+        },
+        "judged_cells": 240341,
+        "legend": {
+          "clean": "blue-grey",
+          "gouge": "red",
+          "rest": "amber",
+          "unjudged": "lilac"
+        },
+        "rest": {
+          "cells": 1026,
+          "max": 11.756703308125246,
+          "max_at": [
+            27.26953125,
+            38.977343749999996,
+            19.756703308125246
+          ],
+          "top_bounds": {
+            "max": [
+              97.4171875,
+              44.037499999999994,
+              20.0
+            ],
+            "min": [
+              22.4078125,
+              35.9015625,
+              8.04220104393148
+            ]
+          },
+          "volume": 49.34375409681366
+        },
+        "stock_bounds": {
+          "max": [
+            120.03906249999999,
+            79.95468749999999,
+            20.0
+          ],
+          "min": [
+            -0.015625,
+            -0.015625,
+            0.0
+          ]
+        },
+        "tolerance": 0.01
+      }
+    }
+  ]
+}
