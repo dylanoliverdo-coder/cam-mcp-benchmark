@@ -1,0 +1,631 @@
+{
+  "nc_file": "program.ngc",
+  "step_file": "demo_bracket.step",
+  "setup_file": "setup.json",
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "tol_mm": 0.1,
+  "samples": 600000,
+  "arc_tol_mm": 0.0005,
+  "gcode_parse_warnings": [],
+  "gcode_cycle_time_millbill_est": {
+    "cutting_min": 4.07,
+    "rapid_min": 0.14,
+    "tool_change_min": 0.67,
+    "total_min": 4.87,
+    "feed_length_mm": 6878.3,
+    "rapid_length_mm": 3367.0
+  },
+  "millbill_standard": {
+    "sweep_thread_mill": false,
+    "stats": {
+      "surface_within_tol_pct": 99.48,
+      "surface_within_tol_pct_excl_expected": 99.62,
+      "surface_within_band_pct": 99.49,
+      "band_pct": 0.01,
+      "band_factor": 1.05,
+      "tol_mm": 0.1,
+      "samples": 600000,
+      "samples_on": "brep",
+      "surface_mm2": 30207.0,
+      "excess_cm3": 0.299,
+      "gouge_cm3": 0.015,
+      "max_excess_mm": 20.0,
+      "max_gouge_mm": 20.0,
+      "excess_area_pct": 0.35,
+      "gouge_area_pct": 0.16,
+      "raw_gouge_cm3": 0.015,
+      "raw_gouge_area_pct": 0.16,
+      "expected_deviation_cm3": 0.0,
+      "expected_deviation_area_pct": 0.0,
+      "expected_deviation_kind": "authorized edge break; causal ablation bounded by specified width",
+      "probe_cap_mm": 20.0,
+      "metric": "exact"
+    },
+    "skipped_ops": [],
+    "feature_residuals": [
+      {
+        "group": "hole_wall",
+        "face_count": 5,
+        "face_ids": [
+          10,
+          11,
+          12,
+          13,
+          20
+        ],
+        "area_mm2": 1847.26,
+        "within_tol_pct": 98.23,
+        "excess_area_pct": 1.17,
+        "gouge_area_pct": 0.61,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.1429,
+        "gouge_cm3": 0.0019
+      },
+      {
+        "group": "pocket_or_slot_wall",
+        "face_count": 11,
+        "face_ids": [
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "area_mm2": 1370.7,
+        "within_tol_pct": 97.54,
+        "excess_area_pct": 2.34,
+        "gouge_area_pct": 0.12,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.1129,
+        "gouge_cm3": 0.0003
+      },
+      {
+        "group": "blind_hole_floor",
+        "face_count": 2,
+        "face_ids": [
+          29,
+          30
+        ],
+        "area_mm2": 39.27,
+        "within_tol_pct": 0.26,
+        "excess_area_pct": 99.74,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 10.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0316,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "outer_wall",
+        "face_count": 6,
+        "face_ids": [
+          1,
+          2,
+          5,
+          6,
+          14,
+          16
+        ],
+        "area_mm2": 7931.0,
+        "within_tol_pct": 99.7,
+        "excess_area_pct": 0.16,
+        "gouge_area_pct": 0.13,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 20.0,
+        "excess_cm3": 0.0064,
+        "gouge_cm3": 0.0049
+      },
+      {
+        "group": "top_face",
+        "face_count": 1,
+        "face_ids": [
+          8
+        ],
+        "area_mm2": 7437.16,
+        "within_tol_pct": 99.67,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.33,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 20.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0066
+      },
+      {
+        "group": "pocket_or_slot_floor",
+        "face_count": 2,
+        "face_ids": [
+          15,
+          31
+        ],
+        "area_mm2": 1668.72,
+        "within_tol_pct": 99.94,
+        "excess_area_pct": 0.06,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0053,
+        "gouge_cm3": 0.0
+      },
+      {
+        "group": "bottom_face",
+        "face_count": 1,
+        "face_ids": [
+          4
+        ],
+        "area_mm2": 9463.15,
+        "within_tol_pct": 100.0,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 20.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.001
+      },
+      {
+        "group": "top_chamfer",
+        "face_count": 3,
+        "face_ids": [
+          3,
+          7,
+          9
+        ],
+        "area_mm2": 449.72,
+        "within_tol_pct": 99.8,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.2,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 0.3,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0002
+      }
+    ],
+    "recommended_repairs": [
+      {
+        "action": "fix_gouge",
+        "feature_group": "hole_wall",
+        "reason": "hole_wall has 0.61% gouged area (max 0.2 mm, 0.0019 cm3)",
+        "face_ids": [
+          10,
+          11,
+          12,
+          13,
+          20
+        ]
+      },
+      {
+        "action": "inspect_or_re_machine",
+        "feature_group": "blind_hole_floor",
+        "reason": "blind_hole_floor has 99.74% excess area (max 10.0 mm, 0.0316 cm3)",
+        "face_ids": [
+          29,
+          30
+        ]
+      }
+    ],
+    "top_faces_by_deviation": [
+      {
+        "face_id": 18,
+        "group": "pocket_or_slot_wall",
+        "area_mm2": 141.37,
+        "within_tol_pct": 84.65,
+        "excess_area_pct": 14.21,
+        "gouge_area_pct": 1.14,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.1083,
+        "gouge_cm3": 0.0003,
+        "mean_normal": [
+          0.2312,
+          -0.0006,
+          0.0
+        ],
+        "bbox_min_mm": [
+          92.5,
+          37.5,
+          8.0
+        ],
+        "bbox_max_mm": [
+          97.5,
+          42.5,
+          19.997
+        ]
+      },
+      {
+        "face_id": 20,
+        "group": "hole_wall",
+        "area_mm2": 188.5,
+        "within_tol_pct": 87.47,
+        "excess_area_pct": 11.46,
+        "gouge_area_pct": 1.07,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.1019,
+        "gouge_cm3": 0.0003,
+        "mean_normal": [
+          0.0183,
+          -0.014,
+          0.0
+        ],
+        "bbox_min_mm": [
+          22.5,
+          37.5,
+          8.001
+        ],
+        "bbox_max_mm": [
+          27.5,
+          42.5,
+          19.999
+        ]
+      },
+      {
+        "face_id": 30,
+        "group": "blind_hole_floor",
+        "area_mm2": 19.63,
+        "within_tol_pct": 0.26,
+        "excess_area_pct": 99.74,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 10.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0162,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          22.547,
+          37.565,
+          8.0
+        ],
+        "bbox_max_mm": [
+          27.478,
+          42.428,
+          8.0
+        ]
+      },
+      {
+        "face_id": 29,
+        "group": "blind_hole_floor",
+        "area_mm2": 19.63,
+        "within_tol_pct": 0.26,
+        "excess_area_pct": 99.74,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0154,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          92.552,
+          37.611,
+          8.0
+        ],
+        "bbox_max_mm": [
+          97.475,
+          42.424,
+          8.0
+        ]
+      },
+      {
+        "face_id": 10,
+        "group": "hole_wall",
+        "area_mm2": 414.69,
+        "within_tol_pct": 99.39,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.61,
+        "max_excess_mm": 0.025,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.0102,
+        "gouge_cm3": 0.0004,
+        "mean_normal": [
+          -0.008,
+          -0.0042,
+          0.0
+        ],
+        "bbox_min_mm": [
+          6.7,
+          6.7,
+          0.001
+        ],
+        "bbox_max_mm": [
+          13.3,
+          13.3,
+          19.995
+        ]
+      },
+      {
+        "face_id": 11,
+        "group": "hole_wall",
+        "area_mm2": 414.69,
+        "within_tol_pct": 99.38,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.62,
+        "max_excess_mm": 0.025,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.0102,
+        "gouge_cm3": 0.0004,
+        "mean_normal": [
+          0.0185,
+          0.0051,
+          0.0
+        ],
+        "bbox_min_mm": [
+          106.7,
+          6.7,
+          0.002
+        ],
+        "bbox_max_mm": [
+          113.3,
+          13.3,
+          19.998
+        ]
+      },
+      {
+        "face_id": 12,
+        "group": "hole_wall",
+        "area_mm2": 414.69,
+        "within_tol_pct": 99.54,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.46,
+        "max_excess_mm": 0.025,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.0102,
+        "gouge_cm3": 0.0004,
+        "mean_normal": [
+          0.0082,
+          -0.0084,
+          0.0
+        ],
+        "bbox_min_mm": [
+          6.7,
+          66.7,
+          0.002
+        ],
+        "bbox_max_mm": [
+          13.3,
+          73.3,
+          20.0
+        ]
+      },
+      {
+        "face_id": 13,
+        "group": "hole_wall",
+        "area_mm2": 414.69,
+        "within_tol_pct": 99.48,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.52,
+        "max_excess_mm": 0.025,
+        "max_gouge_mm": 0.2,
+        "excess_cm3": 0.0103,
+        "gouge_cm3": 0.0003,
+        "mean_normal": [
+          -0.0014,
+          -0.0031,
+          0.0
+        ],
+        "bbox_min_mm": [
+          106.7,
+          66.7,
+          0.002
+        ],
+        "bbox_max_mm": [
+          113.3,
+          73.3,
+          19.994
+        ]
+      },
+      {
+        "face_id": 8,
+        "group": "top_face",
+        "area_mm2": 7437.16,
+        "within_tol_pct": 99.67,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.33,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 20.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0066,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          1.002,
+          1.0,
+          20.0
+        ],
+        "bbox_max_mm": [
+          120.0,
+          78.999,
+          20.0
+        ]
+      },
+      {
+        "face_id": 6,
+        "group": "outer_wall",
+        "area_mm2": 1551.0,
+        "within_tol_pct": 99.33,
+        "excess_area_pct": 0.0,
+        "gouge_area_pct": 0.67,
+        "max_excess_mm": 0.0,
+        "max_gouge_mm": 20.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0048,
+        "mean_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          120.0,
+          0.005,
+          0.0
+        ],
+        "bbox_max_mm": [
+          120.0,
+          79.999,
+          19.995
+        ]
+      },
+      {
+        "face_id": 15,
+        "group": "pocket_or_slot_floor",
+        "area_mm2": 190.18,
+        "within_tol_pct": 99.5,
+        "excess_area_pct": 0.5,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 5.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0048,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "bbox_min_mm": [
+          95.003,
+          36.001,
+          14.0
+        ],
+        "bbox_max_mm": [
+          119.986,
+          43.999,
+          14.0
+        ]
+      },
+      {
+        "face_id": 14,
+        "group": "outer_wall",
+        "area_mm2": 150.0,
+        "within_tol_pct": 95.67,
+        "excess_area_pct": 4.33,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 20.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0037,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.012,
+          36.0,
+          14.0
+        ],
+        "bbox_max_mm": [
+          119.998,
+          36.0,
+          20.0
+        ]
+      },
+      {
+        "face_id": 16,
+        "group": "outer_wall",
+        "area_mm2": 150.0,
+        "within_tol_pct": 95.74,
+        "excess_area_pct": 4.26,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 1.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0026,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.004,
+          44.0,
+          14.001
+        ],
+        "bbox_max_mm": [
+          119.998,
+          44.0,
+          20.0
+        ]
+      },
+      {
+        "face_id": 17,
+        "group": "pocket_or_slot_wall",
+        "area_mm2": 9.0,
+        "within_tol_pct": 32.4,
+        "excess_area_pct": 67.6,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 1.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0023,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.0,
+          42.503,
+          14.002
+        ],
+        "bbox_max_mm": [
+          95.0,
+          43.991,
+          19.949
+        ]
+      },
+      {
+        "face_id": 19,
+        "group": "pocket_or_slot_wall",
+        "area_mm2": 9.0,
+        "within_tol_pct": 34.08,
+        "excess_area_pct": 65.92,
+        "gouge_area_pct": 0.0,
+        "max_excess_mm": 1.0,
+        "max_gouge_mm": 0.0,
+        "excess_cm3": 0.0023,
+        "gouge_cm3": 0.0,
+        "mean_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "bbox_min_mm": [
+          95.0,
+          36.017,
+          14.034
+        ],
+        "bbox_max_mm": [
+          95.0,
+          37.496,
+          19.972
+        ]
+      }
+    ],
+    "mesh": null,
+    "seconds": 7.87
+  },
+  "physical_incl_thread_mill": null
+}

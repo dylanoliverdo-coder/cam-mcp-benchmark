@@ -1,5 +1,7 @@
 # Standard inch tooling · demo bracket
 
+[Updated inch runs with Mastercam’s tangent profile leads, FreeCAD finishing and both M6 threads](../profile_leads_inch/README.md)
+
 Nine G20 programs use the original 120 × 80 × 20 mm bracket and the original blank. The CAM systems regenerated the toolpaths for inch-size cutters. Four programs also cut both M6×1 threads. All nine drill the holes before opening the slot.
 
 ![Posted air-entry cutter centerlines in inches for CamCraft, FreeCAD and Mastercam](posted-toolpaths.png)

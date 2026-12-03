@@ -2,19 +2,21 @@
 
 This benchmark runs CamCraft, FreeCAD and Mastercam on one public 6061-T6 bracket and measures the stock left by each program against the original STEP. The comparison uses 600,000 surface samples, a ±0.1 mm tolerance and the same starting blank.
 
-[Standard inch results and NC](results/demo_bracket/standard_inch/README.md) · [Original STEP](parts/demo_bracket/demo_bracket.step) · [Shop-finish comparison](results/demo_bracket/shop_finish/README.md) · [Reproduce the scores](#reproduce-the-scores)
+[Matched inch results, NC and native projects](results/demo_bracket/profile_leads_inch/README.md) · [Original STEP](parts/demo_bracket/demo_bracket.step) · [Earlier inch runs](results/demo_bracket/standard_inch/README.md) · [Reproduce the scores](#reproduce-the-scores)
 
-![Three top views of the standard inch runs, drawn from each system’s posted G-code](results/demo_bracket/standard_inch/posted-toolpaths.png)
+![Outside-profile entry and exit measured from each system’s posted G-code](results/demo_bracket/profile_leads_inch/profile-detail.png)
 
-## Standard inch tooling
+## Matched outside-profile leads · standard inch tools
 
-| Air-entry baseline | Surface within tolerance | Estimated cycle | Excess / gouge (cm³) |
-|---|---:|---:|---:|
-| [CamCraft](results/demo_bracket/standard_inch/camcraft-air-entry/program.nc) | 99.57% | 4.53 min | 0.326 / 0.003 |
-| [FreeCAD](results/demo_bracket/standard_inch/freecad-air-entry/program.ngc) | 99.56% | 3.32 min | 0.338 / 0.007 |
-| [Mastercam](results/demo_bracket/standard_inch/mastercam-air-entry/program.nc) | 99.56% | 3.12 min | 0.338 / 0.004 |
+CamCraft and FreeCAD now enter and leave the north wall on the same 90° tangent arcs as Mastercam. All 36 outside-profile cutting laps across eight regenerated programs match the reference posts within .0001″ per checked coordinate or arc-center offset. All 16 stock-entry replays found zero endmill plunges and zero rapids into remaining stock.
 
-All nine inch programs posted. The four shop-finish programs add adjustable D3 slot sizing and D8 corner-rest finishing. Four threaded programs retain both M6×1 bores. All 18 stock-entry replays found zero endmill plunges and zero rapids into remaining stock. Hole-edge-break contacts and the held lower bore rim are documented with the NC. [Tool sizes, all nine programs and verification](results/demo_bracket/standard_inch/README.md)
+| Workflow | Air-entry score | Air-entry time | Finishing score | Finishing time |
+|---|---:|---:|---:|---:|
+| CamCraft | 99.57% | 4.38 min | 99.47% | 8.02 min |
+| FreeCAD | 99.56% | 3.29 min | 99.48% | 4.87 min |
+| Mastercam | 99.56% | 3.12 min | 99.48% | 4.04 min |
+
+The finishing programs rough and finish the pocket, size the open slot with D3 wear and rest-machine its square roots with a 1/8″ end mill and D8 wear. The threaded variants cut both M6×1 bores. FreeCAD’s finishing jobs use the included LinuxCNC wear post with zero-based diameter wear. Times in the table are NC estimates for the unthreaded programs. [Full-part plots, threaded variants and verification](results/demo_bracket/profile_leads_inch/README.md)
 
 ## Original tooling · air-entry baseline
 

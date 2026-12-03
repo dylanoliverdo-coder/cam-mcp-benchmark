@@ -1,0 +1,65 @@
+{
+  "operations": [
+    {
+      "operation": "01 FACE FROM AIR",
+      "tool_number": 1,
+      "diameter_mm": 50.8,
+      "commands": 17
+    },
+    {
+      "operation": "02 THROUGH DRILL",
+      "tool_number": 4,
+      "diameter_mm": 6.5278,
+      "commands": 12
+    },
+    {
+      "operation": "03 BLIND DRILL",
+      "tool_number": 5,
+      "diameter_mm": 4.9784,
+      "commands": 10
+    },
+    {
+      "operation": "04 POCKET HELIX",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 104
+    },
+    {
+      "operation": "05 SLOT SOUTH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 16
+    },
+    {
+      "operation": "06 SLOT NORTH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 16
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "tool_number": 2,
+      "diameter_mm": 9.525,
+      "commands": 86
+    },
+    {
+      "operation": "08 CHAMFER FROM AIR",
+      "tool_number": 7,
+      "diameter_mm": 9.524999999999999,
+      "commands": 25
+    },
+    {
+      "operation": "THREAD MILL TWO M6X1",
+      "tool_number": 6,
+      "diameter_mm": 4.572,
+      "commands": 107
+    }
+  ],
+  "reopened_motion_identical": true,
+  "nc_sha256": "dadd15c8e31750beb03ad18ddaf1d94b066b62f33b1da844047c00b9445751ea",
+  "version": [
+    "26",
+    "3",
+    "0"
+  ]
+}

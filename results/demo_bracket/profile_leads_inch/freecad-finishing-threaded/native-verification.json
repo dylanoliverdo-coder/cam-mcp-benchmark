@@ -1,0 +1,137 @@
+{
+  "operations": [
+    {
+      "operation": "01 FACE FROM AIR",
+      "tool_number": 1,
+      "diameter_mm": 50.8,
+      "commands": 17
+    },
+    {
+      "operation": "DRILL 4X LETTER F THRU",
+      "tool_number": 4,
+      "diameter_mm": 6.5278,
+      "commands": 12
+    },
+    {
+      "operation": "DRILL 2X NUMBER 9 BLIND",
+      "tool_number": 5,
+      "diameter_mm": 4.9784,
+      "commands": 10
+    },
+    {
+      "operation": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool_number": 7,
+      "diameter_mm": 9.524999999999999,
+      "commands": 12
+    },
+    {
+      "operation": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "tool_number": 7,
+      "diameter_mm": 9.524999999999999,
+      "commands": 10
+    },
+    {
+      "operation": "POCKET HELIX ROUGH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 104
+    },
+    {
+      "operation": "POCKET FLOOR FINISH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 76
+    },
+    {
+      "operation": "POCKET WALL FINISH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 22
+    },
+    {
+      "operation": "OPEN SLOT ROUGH SOUTH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 16
+    },
+    {
+      "operation": "OPEN SLOT ROUGH NORTH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 16
+    },
+    {
+      "operation": "OPEN SLOT FLOOR FINISH SOUTH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 12
+    },
+    {
+      "operation": "OPEN SLOT FLOOR FINISH NORTH",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 12
+    },
+    {
+      "operation": "OPEN SLOT WALL FINISH WEAR D3",
+      "tool_number": 3,
+      "diameter_mm": 6.35,
+      "commands": 15
+    },
+    {
+      "operation": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "tool_number": 8,
+      "diameter_mm": 3.175,
+      "commands": 25
+    },
+    {
+      "operation": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "tool_number": 8,
+      "diameter_mm": 3.175,
+      "commands": 13
+    },
+    {
+      "operation": "07 OUTSIDE PROFILE WITH TANGENT LEADS",
+      "tool_number": 2,
+      "diameter_mm": 9.525,
+      "commands": 86
+    },
+    {
+      "operation": "OUTSIDE PROFILE WALL FINISH",
+      "tool_number": 2,
+      "diameter_mm": 9.525,
+      "commands": 26
+    },
+    {
+      "operation": "08 CHAMFER FROM AIR",
+      "tool_number": 7,
+      "diameter_mm": 9.524999999999999,
+      "commands": 25
+    },
+    {
+      "operation": "FOURTH SIDE LOWER EDGE BREAK 0.010 IN",
+      "tool_number": 7,
+      "diameter_mm": 9.524999999999999,
+      "commands": 13
+    },
+    {
+      "operation": "FOURTH SIDE UPPER EDGE BREAK 0.010 IN",
+      "tool_number": 7,
+      "diameter_mm": 9.524999999999999,
+      "commands": 13
+    },
+    {
+      "operation": "THREAD MILL TWO M6X1",
+      "tool_number": 6,
+      "diameter_mm": 4.572,
+      "commands": 107
+    }
+  ],
+  "reopened_motion_identical": true,
+  "nc_sha256": "37a8f1749962e6fc8969badc63255ea80efb195467b674c4141b7c0984007ee8",
+  "version": [
+    "26",
+    "3",
+    "0"
+  ]
+}

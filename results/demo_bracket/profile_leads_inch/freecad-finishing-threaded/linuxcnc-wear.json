@@ -1,0 +1,71 @@
+{
+  "nc_sha256": "37a8f1749962e6fc8969badc63255ea80efb195467b674c4141b7c0984007ee8",
+  "interpreter": "LinuxCNC rs274",
+  "runs": [
+    {
+      "D3_diameter_in": 0,
+      "D8_diameter_in": 0,
+      "program_end": true,
+      "D3_walls": {
+        "north_y_in": 1.6073,
+        "south_y_in": 1.5423
+      },
+      "D8_walls": {
+        "north_y_in": 1.6698,
+        "south_y_in": 1.4798
+      }
+    },
+    {
+      "D3_diameter_in": 0.002,
+      "D8_diameter_in": 0,
+      "program_end": true,
+      "D3_walls": {
+        "north_y_in": 1.6063,
+        "south_y_in": 1.5433
+      },
+      "D8_walls": {
+        "north_y_in": 1.6698,
+        "south_y_in": 1.4798
+      }
+    },
+    {
+      "D3_diameter_in": -0.002,
+      "D8_diameter_in": 0,
+      "program_end": true,
+      "D3_walls": {
+        "north_y_in": 1.6083,
+        "south_y_in": 1.5413
+      },
+      "D8_walls": {
+        "north_y_in": 1.6698,
+        "south_y_in": 1.4798
+      }
+    },
+    {
+      "D3_diameter_in": 0,
+      "D8_diameter_in": 0.002,
+      "program_end": true,
+      "D3_walls": {
+        "north_y_in": 1.6073,
+        "south_y_in": 1.5423
+      },
+      "D8_walls": {
+        "north_y_in": 1.6688,
+        "south_y_in": 1.4808
+      }
+    },
+    {
+      "D3_diameter_in": 0,
+      "D8_diameter_in": -0.002,
+      "program_end": true,
+      "D3_walls": {
+        "north_y_in": 1.6073,
+        "south_y_in": 1.5423
+      },
+      "D8_walls": {
+        "north_y_in": 1.6708,
+        "south_y_in": 1.4788
+      }
+    }
+  ]
+}

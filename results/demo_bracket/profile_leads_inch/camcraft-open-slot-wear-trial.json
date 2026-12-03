@@ -1,0 +1,95 @@
+{
+  "camcraft_fork": "34c077d19",
+  "source_run": "camcraft-shop-finish",
+  "feature": {
+    "bounds": {
+      "max": [
+        131.0,
+        44.0,
+        21.0
+      ],
+      "min": [
+        95.0,
+        36.0,
+        21.0
+      ]
+    },
+    "closed": false,
+    "drawn_end": [
+      131.0,
+      36.0,
+      21.0
+    ],
+    "drawn_start": [
+      131.0,
+      44.0,
+      21.0
+    ],
+    "end": [
+      131.0,
+      44.0,
+      21.0
+    ],
+    "id": "sketch_chain:c420a00011e33b91d2872c105904e410",
+    "layer": "0",
+    "length": 80.0,
+    "name": "Open chain 1 (0) of 'slot-open-wall'",
+    "nesting": null,
+    "nesting_error": null,
+    "primitives": 3,
+    "start": [
+      131.0,
+      36.0,
+      21.0
+    ]
+  },
+  "operation_geometry": {
+    "area": {
+      "containment": null,
+      "corner": "round",
+      "extension": 0.0,
+      "extra": [],
+      "offset": 0.0,
+      "open": null,
+      "outer_offset": 0.0
+    },
+    "area_applies": true,
+    "chain_overrides": [
+      {
+        "chain": "c420a00011e33b91d2872c105904e410",
+        "model": "slot-open-wall",
+        "reverse": false,
+        "side": "left"
+      }
+    ],
+    "do_not_touch": {
+      "clearance": 0.0,
+      "picks": []
+    },
+    "kind": "2D Contour",
+    "notes": [
+      "DXF sketch contour: 0 outside, 0 inside, 0 open centerline, 1 sided open"
+    ],
+    "operation": "OPEN SLOT WALL FINISH WEAR D3",
+    "source": {
+      "picks": [
+        {
+          "id": "sketch_chain:c420a00011e33b91d2872c105904e410",
+          "model": "slot-open-wall",
+          "name": "Open chain 1 (0) of 'slot-open-wall'"
+        }
+      ]
+    }
+  },
+  "requested": {
+    "register": 3,
+    "lead_radius_mm": 4,
+    "straight_extensions_mm": 4,
+    "wear_comp": true
+  },
+  "native_generate_result": {
+    "text": "generate: OPEN SLOT WALL FINISH WEAR D3 - could not generate the toolpath: OPEN SLOT WALL FINISH WEAR D3: invalid machining parameters: wear compensation does not ride open sketch chain Open chain 1 (0) of 'slot-open-wall' - choose In computer",
+    "_is_error": true
+  },
+  "posted": false
+}
