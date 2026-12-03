@@ -1,10 +1,10 @@
 # cam-mcp-benchmark
 
-CAM workflows compared on a single part on the open MIT **`demo_bracket.step`** (`120 Ã— 80 Ã— 20 mm`, AL6061-T6, starting blank `[-2, -2, 0] .. [122, 82, 21] mm`), evaluated under **one identical geometric verifier**: MillBill's exact 600,000-point B-rep swept-volume scorer (`tol = Â±0.1 mm`, `arc_tol = 0.0005 mm`, `rapids = cut`).
+CAM workflows compared on a single part on the open MIT **`demo_bracket.step`** (`120 × 80 × 20 mm`, AL6061-T6, starting blank `[-2, -2, 0] .. [122, 82, 21] mm`), evaluated under **one identical geometric verifier**: MillBill's exact 600,000-point B-rep swept-volume scorer (`tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, `rapids = cut`).
 
 ## Air-entry baseline
 
-| Posted program | Surface area within Â±0.1 mm | Cycle estimate | Milling axial entries into stock | Rapids into stock |
+| Posted program | Surface area within ±0.1 mm | Cycle estimate | Milling axial entries into stock | Rapids into stock |
 |---|---:|---:|---:|---:|
 | [CamCraft 0.29 fork](results/demo_bracket/camcraft_fork/build.json) | 99.53% | 4.69 min | 0 | 0 |
 | FreeCAD 26.3 | 99.57% | 3.32 min | 0 | 0 |
@@ -18,17 +18,17 @@ All three runs use the same original STEP, nominal blank and 600,000-point score
 
 ## Threaded variants
 
-The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6Ã—1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
+The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
 
 The operator-assisted [Mastercam threaded run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#threaded-variant) also posted both bores from the original STEP. Its posted motion and entry replay passed. The standard geometry comparison excludes the thread-mill sweep. In the lab follow-up, Mastercam exported both native Stock Models from saved operations. The baseline STL is watertight. The threaded STL has 48 non-manifold edges near the two bores. [Native stock exports and checks](results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)
 
-## Historical three-way comparison (`demo_bracket.step`, 600,000 B-Rep Samples, Â±0.1 mm)
+## Historical three-way comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
 
-| Arm | Within `Â±0.1 mm` | Excl. Drill Cones | Excess Area / Vol | Gouge Area / Vol | Posted NC Cycle Estimate | Independent `nc_check` | Recorded Run Time / Peak RSS |
+| Arm | Within `±0.1 mm` | Excl. Drill Cones | Excess Area / Vol | Gouge Area / Vol | Posted NC Cycle Estimate | Independent `nc_check` | Recorded Run Time / Peak RSS |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Arm 1: MillBill** *(FreeCAD, saved deterministic plan)* | `90.63%` *(4B: `88.84%`)* | `90.76%` | `8.87%` / `27.624 cmÂ³` | `0.50%` / `0.030 cmÂ³` | `6.33 min` | â€” | `121.1 s` *(2 model calls for notes and reporting)* |
-| **Arm 2: CamCraft 0.28 Rust MCP** *(7 ops: OP1â€“OP6 + OP8 chamfer)* | **`99.35%`** | **`99.48%`** | **`0.65%`** / **`0.472 cmÂ³`** | **`0.00%`** / `0.003 cmÂ³` | `3.68 min` | `12 err* / 0 warn` | **`4.40 s`** / **`171 MiB`** |
-| **Arm 3: Mastercam 2027 MCP** *(OP1â€“OP6 MillBill-std, no chamfer in this run)* | **`96.99%`** *(+OP7 thread: `96.05%`)* | **`97.12%`** | `3.01%` / `0.765 cmÂ³` | **`0.00%`** / `0.004 cmÂ³` | `3.14 min` *(posted OP1â€“OP7)* | **`0 err / 0 warn`** | `8.44 s` / `1.60 GiB` |
+| **Arm 1: MillBill** *(FreeCAD, saved deterministic plan)* | `90.63%` *(4B: `88.84%`)* | `90.76%` | `8.87%` / `27.624 cm³` | `0.50%` / `0.030 cm³` | `6.33 min` | — | `121.1 s` *(2 model calls for notes and reporting)* |
+| **Arm 2: CamCraft 0.28 Rust MCP** *(7 ops: OP1–OP6 + OP8 chamfer)* | **`99.35%`** | **`99.48%`** | **`0.65%`** / **`0.472 cm³`** | **`0.00%`** / `0.003 cm³` | `3.68 min` | `12 err* / 0 warn` | **`4.40 s`** / **`171 MiB`** |
+| **Arm 3: Mastercam 2027 MCP** *(OP1–OP6 MillBill-std, no chamfer in this run)* | **`96.99%`** *(+OP7 thread: `96.05%`)* | **`97.12%`** | `3.01%` / `0.765 cm³` | **`0.00%`** / `0.004 cm³` | `3.14 min` *(posted OP1–OP7)* | **`0 err / 0 warn`** | `8.44 s` / `1.60 GiB` |
 
 *\*The static `nc_check` flags 12 rapid plunges below the raw stock top in the posted CamCraft NC. The geometric score measures the final shape with rapids included in the sweep. Clearance at each flagged move remains unverified. The Mastercam NC received 0 errors and 0 warnings in the static check.*
 
@@ -42,11 +42,11 @@ Recorded wall times cover different workflow boundaries. MillBill includes the s
 
 ## Transparency Notes (Operation Scope & Real Catches)
 
-1. **Same part, same blank, same scorer:** Every arm cuts `parts/demo_bracket/demo_bracket.step` from `[-2, -2, 0] .. [122, 82, 21] mm` and is scored using the same `600,000` area-weighted B-rep surface samples at `Â±0.1 mm`.
+1. **Same part, same blank, same scorer:** Every arm cuts `parts/demo_bracket/demo_bracket.step` from `[-2, -2, 0] .. [122, 82, 21] mm` and is scored using the same `600,000` area-weighted B-rep surface samples at `±0.1 mm`.
 2. **Operation scope:**
-   - **Arm 3 (Mastercam 2027)** posted `OP1â€“OP7` (Face, Closed Pocket, Open Slot, Outer Contour, 4Ã— Ã˜6.6 mm Thru Drill, 2Ã— Ã˜5.0 mm Blind Drill, 2Ã— M6Ã—1.0 Thread Mill with `G41 D6` wear comp) **without** the 1 mm top outer chamfer (`Faces 3, 7, 9`, `1.49%` of part area). The residuals on those chamfers and in the pocket explain most of the `2.36 pp` score gap. The table uses the full posted program for the cycle estimate and omits the T6 sweep for the standard geometry score.
-   - **Arm 2 (CamCraft 0.28)** automatically found the closed pocket, open slot, and both flat-bottom blind holes via `detect_pockets`, and found all 3Ã— 1 mm top outer chamfers via `list_features` (cutting them to **`100.00%`** within Â±0.1 mm), while `detect_holes` returned `0` on this tessellated STEP (so the harness falls back to `parts/demo_bracket/spec.json` hole positions). Its strict built-in `verify` gate caught a shank collision on a `4.0 mm` thread-mill shank (fixed to `2.8 mm`) and then held `OP7` M6Ã—1.0 thread milling because `demo_bracket.step` models unthreaded Ã˜5.0 mm tap-drill cylinders rather than helical thread crests; the remaining seven operations passed CamCraftâ€™s native verification and posted.
-   - **Arm 1 (MillBill)** used deterministic process sequencing, tool selection and CAM repair in the headline run. Its two model calls extracted a drawing note and wrote a report summary. The saved NC includes chamfering and rest finishing and leaves undrilled material across `F01â€“F06`. [Saved runs and programs](results/demo_bracket/millbill/summary.json)
+   - **Arm 3 (Mastercam 2027)** posted `OP1–OP7` (Face, Closed Pocket, Open Slot, Outer Contour, 4× Ø6.6 mm Thru Drill, 2× Ø5.0 mm Blind Drill, 2× M6×1.0 Thread Mill with `G41 D6` wear comp) **without** the 1 mm top outer chamfer (`Faces 3, 7, 9`, `1.49%` of part area). The residuals on those chamfers and in the pocket explain most of the `2.36 pp` score gap. The table uses the full posted program for the cycle estimate and omits the T6 sweep for the standard geometry score.
+   - **Arm 2 (CamCraft 0.28)** automatically found the closed pocket, open slot, and both flat-bottom blind holes via `detect_pockets`, and found all 3× 1 mm top outer chamfers via `list_features` (cutting them to **`100.00%`** within ±0.1 mm), while `detect_holes` returned `0` on this tessellated STEP (so the harness falls back to `parts/demo_bracket/spec.json` hole positions). Its strict built-in `verify` gate caught a shank collision on a `4.0 mm` thread-mill shank (fixed to `2.8 mm`) and then held `OP7` M6×1.0 thread milling because `demo_bracket.step` models unthreaded Ø5.0 mm tap-drill cylinders rather than helical thread crests; the remaining seven operations passed CamCraft’s native verification and posted.
+   - **Arm 1 (MillBill)** used deterministic process sequencing, tool selection and CAM repair in the headline run. Its two model calls extracted a drawing note and wrote a report summary. The saved NC includes chamfering and rest finishing and leaves undrilled material across `F01–F06`. [Saved runs and programs](results/demo_bracket/millbill/summary.json)
 3. **Header path scrubbing:** Only two parenthesized local file-path comment lines in `results/demo_bracket/mastercam_2027_mcp/demo_bracket.NC` were scrubbed to relative filenames; zero G-code motion blocks were altered.
 
 ## Reproduce the scores
@@ -100,10 +100,10 @@ A posting refusal or an NC hash mismatch exits with an error and leaves the scor
 
 ## Repository Layout
 
-- `parts/demo_bracket/` â€” MIT `demo_bracket.step` CAD fixture and machine-readable `spec.json`.
-- `harnesses/` â€” Portable CLI harnesses (`run_camcraft_mcp.py`, `score_nc_millbill_exact.py`, `eval_stl_vs_step.py`).
-- `results/demo_bracket/` â€” Comparison, four MillBill programs with replay tool maps, CamCraft posted NC and build manifest, and Mastercam posted NC and viewport captures.
-- `docs/` â€” Architecture & engineering notes (`camcraft-mcp-and-adaptations.md`, `mastercam-2027-net10-sdk-notes.md`).
+- `parts/demo_bracket/` — MIT `demo_bracket.step` CAD fixture and machine-readable `spec.json`.
+- `harnesses/` — Portable CLI harnesses (`run_camcraft_mcp.py`, `score_nc_millbill_exact.py`, `eval_stl_vs_step.py`).
+- `results/demo_bracket/` — Comparison, four MillBill programs with replay tool maps, CamCraft posted NC and build manifest, and Mastercam posted NC and viewport captures.
+- `docs/` — Architecture & engineering notes (`camcraft-mcp-and-adaptations.md`, `mastercam-2027-net10-sdk-notes.md`).
 
 ## License & Credits
 
