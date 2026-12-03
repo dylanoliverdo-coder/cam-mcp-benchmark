@@ -1,0 +1,59 @@
+# Mastercam 2027 operator-assisted rerun
+
+Both programs use the original [demo bracket STEP](../../../parts/demo_bracket/demo_bracket.step), the benchmark blank and the shop's inch configuration. The posts are G20. The [manifest](manifest.json) records both the original and public NC hashes. Only the two path comments at lines 4 and 5 were changed in each post. All NC blocks match the original output.
+
+| Run | Posted NC | Setup and tool map | Within ±0.1 mm | Excess / gouge | Estimated cycle |
+|---|---|---|---:|---:|---:|
+| Seven-operation baseline | [G20 NC](baseline/demo_bracket_baseline_final.NC) | [JSON](baseline/setup.json) | 99.57% | 0.289 / 0.004 cm³ | 3.09 min |
+| Eight-operation threaded variant | [G20 NC](threaded/demo_bracket_threaded_final.NC) | [JSON](threaded/setup-corrected-thread.json) | 99.57% | 0.289 / 0.004 cm³ | 3.60 min |
+
+Both geometry scores use 600,000 B-rep samples. The standard threaded score excludes the T6 sweep. The raw program includes it, so the threaded cycle estimate includes its motion. Both programs have zero ordered stock contacts at 0.10 mm and 0.05 mm spacing.
+
+## Baseline
+
+The baseline covers facing, the closed pocket, the open slot, the outer profile, through drills, blind tap drills and all three modeled top chamfers. It uses a helical entry in the offset pocket and enters the open slot from air. The chamfer follows the modeled edges with zero additional width. Its fourth connecting segment stays clear of the blank.
+
+![Mastercam baseline native project view](baseline/viewport.png)
+
+[Geometry score](baseline/score.json) · [0.10 mm entry replay](baseline/entry-0.1.json) · [0.05 mm entry replay](baseline/entry-0.05.json)
+
+## Threaded variant
+
+The separate variant adds both right-hand M6×1 bores with ascending G3 motion. The [posted-motion audit](threaded/thread-motion.json) records 10 turns per bore, a mean pitch of 0.999998 mm, and a nominal 5.9986 mm swept major diameter. It assumes zero T6 wear offset. The open slot interrupts the upper thread of one bore. Physical form and fit require a gauge.
+
+![Mastercam threaded variant native project view](threaded/viewport.png)
+
+[Geometry score](threaded/score.json) · [0.10 mm entry replay](threaded/entry-0.1.json) · [0.05 mm entry replay](threaded/entry-0.05.json)
+
+The screenshots are native project views. The shop regenerated a Stock Model from all eight operations. Native cut-stock STL export remains pending.
+
+## Operator assistance
+
+The operator corrected inch-mode handling, supplemental chamfer width and tool angle, chain direction and compensation, the missing thread cycle, and the thread tool definition. The operator manually corrected the face tool's secondary diameter and supplied the exact bridge source. The agent added typed geometry editing and used it to correct the thread tool, then verified that the changes persisted after saving and reopening. The initial attempt also mislabeled clockwise and counterclockwise direction and changed chain direction and compensation together. This run is operator-assisted.
+
+## Rescore and replay
+
+Set up the pinned MillBill checkout and FreeCADCmd as described in the [repo quick-start](../../../README.md#reproduce-the-scores). Run from the benchmark repository root.
+
+```bash
+mc=results/demo_bracket/mastercam_2027_operator_assisted
+for run in baseline threaded; do
+  if [ "$run" = baseline ]; then
+    program=demo_bracket_baseline_final.NC
+    setup=setup.json
+    flags=()
+  else
+    program=demo_bracket_threaded_final.NC
+    setup=setup-corrected-thread.json
+    flags=(--threaded)
+  fi
+  python harnesses/score_nc_millbill_exact.py \
+    --nc "$mc/$run/$program" --setup "$mc/$run/$setup" \
+    --cache-dir out/brep-samples --out-dir "out/mastercam-$run"
+  for cell in 0.1 0.05; do
+    python harnesses/check_demo_bracket_entries.py \
+      --nc "$mc/$run/$program" --setup "$mc/$run/$setup" \
+      --cell-mm "$cell" "${flags[@]}"
+  done
+done
+```

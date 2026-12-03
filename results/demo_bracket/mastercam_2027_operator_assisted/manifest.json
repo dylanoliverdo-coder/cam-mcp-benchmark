@@ -1,0 +1,41 @@
+{
+  "evaluation": "operator-assisted",
+  "shop_benchmark_commit": "b519418c5994eed55d0622640dd0f9b3f7d1cedf",
+  "bridge_commit": "7d324f0b3ecc796c195d04f8725cde6d7cfa3ffe",
+  "original_step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "post_units": "G20",
+  "millbill_commit": "a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec",
+  "native_stock_model": {
+    "threaded_source_operations": 8,
+    "link_ok": true,
+    "regen_ok": true,
+    "export_ok": false,
+    "stl_bytes": 0
+  },
+  "runs": {
+    "baseline": {
+      "operation_count": 7,
+      "nc_file": "baseline/demo_bracket_baseline_final.NC",
+      "setup_file": "baseline/setup.json",
+      "public_nc_sha256": "662e88042528eb0e3cc1ef62b81be333c25b31f50ccbcdbc5bcc6e1f890c24be",
+      "original_nc_sha256": "266ac6c2321ea62ee3f8e2bd895cc70989ddf7e910e2d1d700e77ec7653e17a0",
+      "path_comments_redacted_at_lines": [
+        4,
+        5
+      ],
+      "standard_score_scope": "original STEP"
+    },
+    "threaded": {
+      "operation_count": 8,
+      "nc_file": "threaded/demo_bracket_threaded_final.NC",
+      "setup_file": "threaded/setup-corrected-thread.json",
+      "public_nc_sha256": "8d06b3f4c860b93bd2f9826385a5c6b7ec2fcca354de9084cb19aeadb634cab4",
+      "original_nc_sha256": "fa806fad34dfe5dd8086543608a0b40aefb5b79bc09c6540fe367bbb5373c276",
+      "path_comments_redacted_at_lines": [
+        4,
+        5
+      ],
+      "standard_score_scope": "original STEP; T6 sweep excluded"
+    }
+  }
+}

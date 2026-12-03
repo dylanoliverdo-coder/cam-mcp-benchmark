@@ -17,5 +17,6 @@
     "assets/machines/3axis-vmc.mch": "e0b355adab580ed91c8be571640efded5a6904fdceab231bcc08c73ac8354bc4",
     "assets/posts/fanuc.cps": "87ad399b585461cdf467d13ca09cf4894d922323423dd135b6a646f059b16ebc",
     "assets/posts/haas.cps": "83356933f2c9918a943e73bdde4fd98fd0a78d9bcacf2386cc83bafa93425e27"
-  }
+  },
+  "download_url": "https://github.com/dylanoliverdo-coder/cam-mcp-benchmark/releases/download/v0.1.0/camcraft-cli-0.29.0-fork-34c077d19-win-x64.zip"
 }

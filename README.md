@@ -1,6 +1,6 @@
 # cam-mcp-benchmark
 
-Three CAM workflows compared on a single part on the open MIT **`demo_bracket.step`** (`120 × 80 × 20 mm`, AL6061-T6, starting blank `[-2, -2, 0] .. [122, 82, 21] mm`), evaluated under **one identical geometric verifier**: MillBill's exact 600,000-point B-rep swept-volume scorer (`tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, `rapids = cut`).
+CAM workflows compared on a single part on the open MIT **`demo_bracket.step`** (`120 × 80 × 20 mm`, AL6061-T6, starting blank `[-2, -2, 0] .. [122, 82, 21] mm`), evaluated under **one identical geometric verifier**: MillBill's exact 600,000-point B-rep swept-volume scorer (`tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, `rapids = cut`).
 
 ## Air-entry baseline
 
@@ -8,28 +8,31 @@ Three CAM workflows compared on a single part on the open MIT **`demo_bracket.st
 |---|---:|---:|---:|---:|
 | [CamCraft 0.29 fork](results/demo_bracket/camcraft_fork/build.json) | 99.53% | 4.69 min | 0 | 0 |
 | FreeCAD 26.3 | 99.57% | 3.32 min | 0 | 0 |
+| [Mastercam 2027, operator-assisted](results/demo_bracket/mastercam_2027_operator_assisted/README.md) | 99.57% | 3.09 min | 0 | 0 |
 
-Both reruns use the same part, blank, tool diameters and 600,000-point scorer. CamCraft uses offset rings with helical entry and cuts the open slot from the air side. FreeCAD uses a helical ramp around the innermost offset, two slot passes from the air side and tangent air leads on the face and chamfer. The ordered cutter-stock replay passed both programs at 0.10 mm and 0.05 mm XY spacing.
+All three runs use the same original STEP, nominal blank and 600,000-point scorer. Each uses a helical pocket entry and starts the open slot from the air side. The ordered cutter-stock replay passed all three posts at 0.10 mm and 0.05 mm XY spacing. The Mastercam rerun cut all three modeled top chamfers and records the operator corrections that made the run possible.
 
-[Programs, verification receipts and Mastercam rerun instructions](results/demo_bracket/entry_baseline/README.md)
+[Programs, tool data and verification receipts](results/demo_bracket/entry_baseline/README.md)
 
-## CamCraft threaded baseline
+## Threaded variants
 
 The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
 
-## Original 3-Way Comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
+The operator-assisted [Mastercam threaded run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#threaded-variant) also posted both bores from the original STEP. Its posted motion and entry replay passed. Native cut-stock STL export is pending. The standard geometry comparison excludes the thread-mill sweep.
+
+## Historical three-way comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
 
 | Arm | Within `±0.1 mm` | Excl. Drill Cones | Excess Area / Vol | Gouge Area / Vol | Posted NC Cycle Estimate | Independent `nc_check` | Recorded Run Time / Peak RSS |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Arm 1: MillBill** *(FreeCAD, saved deterministic plan)* | `90.63%` *(4B: `88.84%`)* | `90.76%` | `8.87%` / `27.624 cm³` | `0.50%` / `0.030 cm³` | `6.33 min` | — | `121.1 s` *(2 model calls for notes and reporting)* |
 | **Arm 2: CamCraft 0.28 Rust MCP** *(7 ops: OP1–OP6 + OP8 chamfer)* | **`99.35%`** | **`99.48%`** | **`0.65%`** / **`0.472 cm³`** | **`0.00%`** / `0.003 cm³` | `3.68 min` | `12 err* / 0 warn` | **`4.40 s`** / **`171 MiB`** |
-| **Arm 3: Mastercam 2027 MCP** *(OP1–OP6 MillBill-std, no chamfer yet)* | **`96.99%`** *(+OP7 thread: `96.05%`)* | **`97.12%`** | `3.01%` / `0.765 cm³` | **`0.00%`** / `0.004 cm³` | `3.14 min` *(posted OP1–OP7)* | **`0 err / 0 warn`** | `8.44 s` / `1.60 GiB` |
+| **Arm 3: Mastercam 2027 MCP** *(OP1–OP6 MillBill-std, no chamfer in this run)* | **`96.99%`** *(+OP7 thread: `96.05%`)* | **`97.12%`** | `3.01%` / `0.765 cm³` | **`0.00%`** / `0.004 cm³` | `3.14 min` *(posted OP1–OP7)* | **`0 err / 0 warn`** | `8.44 s` / `1.60 GiB` |
 
 *\*The static `nc_check` flags 12 rapid plunges below the raw stock top in the posted CamCraft NC. The geometric score measures the final shape with rapids included in the sweep. Clearance at each flagged move remains unverified. The Mastercam NC received 0 errors and 0 warnings in the static check.*
 
 Recorded wall times cover different workflow boundaries. MillBill includes the saved planning and reporting session, CamCraft covers its MCP workflow before external scoring, and Mastercam measures the seven-operation MCP run against a running desktop session.
 
-## Visual Evidence
+## Historical viewport captures
 
 | Mastercam 2027 MCP (7 Ops, Native Viewport) | CamCraft 0.28 Rust MCP (Deviation-Colored Stock + Toolpaths) |
 |---|---|
@@ -60,17 +63,17 @@ python harnesses/score_nc_millbill_exact.py \
   --nc results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.nc \
   --cache-dir out/brep-samples --out-dir out/camcraft-score
 
-# Mastercam posted NC. Include the second score with the T6 sweep enabled.
+# Historical Mastercam posted NC. Include the second score with the T6 sweep enabled.
 python harnesses/score_nc_millbill_exact.py \
   --nc results/demo_bracket/mastercam_2027_mcp/demo_bracket.NC --sweep-thread-mill \
   --cache-dir out/brep-samples --out-dir out/mastercam-score
 ```
 
-All three commands score saved output with the original blank and STEP. Scoring requires neither a model endpoint nor a CAM license. The Mastercam SDK notes describe the original generation workflow.
+These commands rescore the historical outputs with the original blank and STEP. Scoring requires neither a model endpoint nor a CAM license. The [current Mastercam run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#rescore-and-replay) supplies two G20 posts and their individual tool maps. The Mastercam SDK notes describe the historical generation workflow.
 
 ### Regenerate the current CamCraft baselines
 
-Use the Windows x64 ZIP identified by the [fork build manifest](results/demo_bracket/camcraft_fork/build.json). Keep the extracted `assets/` directory beside the executable. Both recipes import the original `demo_bracket.step`.
+Use the [pinned Windows x64 ZIP](https://github.com/dylanoliverdo-coder/cam-mcp-benchmark/releases/download/v0.1.0/camcraft-cli-0.29.0-fork-34c077d19-win-x64.zip) and its [fork build manifest](results/demo_bracket/camcraft_fork/build.json). Keep the extracted `assets/` directory beside the executable. Both recipes import the original `demo_bracket.step`.
 
 ```bash
 python harnesses/run_camcraft_mcp.py --air-entry --reproduce \

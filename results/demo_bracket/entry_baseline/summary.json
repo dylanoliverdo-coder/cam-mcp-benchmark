@@ -159,6 +159,40 @@
       "stock_bite_threshold_mm": 0.01,
       "score_receipt": "freecad_score.json",
       "entry_receipt": "freecad_entry_replay.json"
+    },
+    {
+      "arm": "mastercam",
+      "version": "Mastercam 2027",
+      "evaluation": "operator-assisted",
+      "program": "../mastercam_2027_operator_assisted/baseline/demo_bracket_baseline_final.NC",
+      "program_sha256": "662e88042528eb0e3cc1ef62b81be333c25b31f50ccbcdbc5bcc6e1f890c24be",
+      "operations": 7,
+      "covered_features": 7,
+      "surface_within_tol_pct": 99.57,
+      "surface_within_tol_pct_excl_expected": 99.7,
+      "excess_cm3": 0.289,
+      "gouge_cm3": 0.004,
+      "cycle_estimate_min": 3.09,
+      "ordered_replay": [
+        {
+          "cell_mm": 0.05,
+          "milling_axial_descents_checked": 11,
+          "below_stock_top_rapids_checked": 7,
+          "milling_axial_descents_in_stock": 0,
+          "rapids_in_stock": 0
+        },
+        {
+          "cell_mm": 0.1,
+          "milling_axial_descents_checked": 11,
+          "below_stock_top_rapids_checked": 7,
+          "milling_axial_descents_in_stock": 0,
+          "rapids_in_stock": 0
+        }
+      ],
+      "stock_bite_threshold_mm": 0.01,
+      "score_receipt": "../mastercam_2027_operator_assisted/baseline/score.json",
+      "entry_receipt": "../mastercam_2027_operator_assisted/baseline/entry-0.05.json",
+      "setup": "../mastercam_2027_operator_assisted/baseline/setup.json"
     }
   ],
   "entry_replay_controls": [

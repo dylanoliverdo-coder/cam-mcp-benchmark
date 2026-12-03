@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "nc_sha256": "8d06b3f4c860b93bd2f9826385a5c6b7ec2fcca354de9084cb19aeadb634cab4",
+  "threads": [
+    {
+      "center_mm": [
+        25.0,
+        40
+      ],
+      "helical_arc_count": 40,
+      "direction": "G3 CCW, bottom-to-top, RH internal climb",
+      "turns": 10.000000000000005,
+      "mean_pitch_mm": 0.9999979999999994,
+      "nominal_swept_major_diameter_mm": 5.9986,
+      "z_range_mm": [
+        9.999979999999999,
+        19.999959999999998
+      ],
+      "max_center_error_mm": 0.0012226201372464995,
+      "max_quarter_arc_implied_pitch_error_mm": 0.005840000000009837
+    },
+    {
+      "center_mm": [
+        95.0,
+        40
+      ],
+      "helical_arc_count": 40,
+      "direction": "G3 CCW, bottom-to-top, RH internal climb",
+      "turns": 9.999999999999984,
+      "mean_pitch_mm": 0.9999980000000015,
+      "nominal_swept_major_diameter_mm": 5.998600000000003,
+      "z_range_mm": [
+        9.999979999999999,
+        19.999959999999998
+      ],
+      "max_center_error_mm": 0.0010829589096565133,
+      "max_quarter_arc_implied_pitch_error_mm": 0.005840000000018497
+    }
+  ],
+  "scope": "Posted nominal centerline geometry; assumes D6 wear zero; not a physical thread-form or fit gauge. F04 upper thread is interrupted by the open slot."
+}

@@ -1,5 +1,7 @@
 # 3-Way Benchmark Analysis: `demo_bracket.step`
 
+This page records the original runs. See the [current air-entry baselines](entry_baseline/README.md) and the [corrected operator-assisted Mastercam run](mastercam_2027_operator_assisted/README.md).
+
 All three arms were scored under **one identical geometric evaluator**: MillBill's exact 600,000-point B-rep swept-volume scorer (`verify.surface_metric` + `exact.workpiece`), using the identical `demo_bracket.step` B-rep sample set, identical starting blank `[-2, -2, 0] .. [122, 82, 21] mm`, `tol = ±0.1 mm`, `arc_tol = 0.0005 mm`, and `rapids = cut`.
 
 ## 1. Summary Table
