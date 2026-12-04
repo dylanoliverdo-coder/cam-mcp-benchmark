@@ -1,0 +1,366 @@
+{
+  "up": "+Z",
+  "translation_mm": [
+    0,
+    0,
+    0
+  ],
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "2 IN FACE MILL",
+      "category": "face_mill",
+      "diameter_mm": 50.8,
+      "diameter_in": 2,
+      "native_geometry_in": {
+        "diameter": 2,
+        "corner_radius": 0,
+        "flute_length": 0.4724409448818898,
+        "length": 3.425196850393701,
+        "shoulder_length": 2.047244094488189,
+        "shank_diameter": 1,
+        "shoulder_diameter": 1,
+        "secondary_diameter": 2,
+        "tip_angle": 0,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 2,
+      "name": "3/8 IN FLAT ENDMILL",
+      "category": "endmill",
+      "diameter_mm": 9.524999999999999,
+      "diameter_in": 0.37499999999999994,
+      "native_geometry_in": {
+        "diameter": 0.37499999999999994,
+        "corner_radius": 0,
+        "flute_length": 0.984251968503937,
+        "length": 3.937007874015748,
+        "shoulder_length": 2.5590551181102366,
+        "shank_diameter": 0.37499999999999994,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 3,
+      "name": "1/4 IN FLAT ENDMILL",
+      "category": "endmill",
+      "diameter_mm": 6.35,
+      "diameter_in": 0.25,
+      "native_geometry_in": {
+        "diameter": 0.25,
+        "corner_radius": 0,
+        "flute_length": 0.7086614173228347,
+        "length": 3.4645669291338583,
+        "shoulder_length": 2.0866141732283467,
+        "shank_diameter": 0.25,
+        "shoulder_diameter": 0.25,
+        "secondary_diameter": 0,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 4,
+      "name": "LETTER F THROUGH DRILL",
+      "category": "twist_drill",
+      "diameter_mm": 6.5278,
+      "shape_params": {
+        "Diameter": 6.5278,
+        "TipAngle": 118
+      },
+      "diameter_in": 0.257,
+      "native_geometry_in": {
+        "diameter": 0.257,
+        "corner_radius": 0,
+        "flute_length": 1.3779527559055118,
+        "length": 4.52755905511811,
+        "shoulder_length": 3.1496062992125986,
+        "shank_diameter": 0.257,
+        "shoulder_diameter": 0.257,
+        "secondary_diameter": 0,
+        "tip_angle": 118,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 5,
+      "name": "NUMBER 9 TAP DRILL",
+      "category": "twist_drill",
+      "diameter_mm": 4.9784,
+      "shape_params": {
+        "Diameter": 4.9784,
+        "TipAngle": 118
+      },
+      "diameter_in": 0.196,
+      "native_geometry_in": {
+        "diameter": 0.196,
+        "corner_radius": 0,
+        "flute_length": 1.1023622047244095,
+        "length": 3.9763779527559056,
+        "shoulder_length": 2.598425196850394,
+        "shank_diameter": 0.196,
+        "shoulder_diameter": 0.196,
+        "secondary_diameter": 0,
+        "tip_angle": 118,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 6,
+      "name": "MICRO 100 TM-180-12 THREAD MILL",
+      "category": "thread_mill",
+      "diameter_mm": 4.571999999999999,
+      "diameter_in": 0.17999999999999997,
+      "native_geometry_in": {
+        "diameter": 0.17999999999999997,
+        "corner_radius": 0,
+        "flute_length": 0.055,
+        "length": 2.5,
+        "shoulder_length": 0.75,
+        "shank_diameter": 0.25,
+        "shoulder_diameter": 0.09,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0.03937007874015748,
+        "thread_root_diameter": 0.09,
+        "thread_included_angle": 60
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 7,
+      "name": "3/8 IN 90 DEG CHAMFER MILL",
+      "category": "chamfer_mill",
+      "diameter_mm": 9.524999999999999,
+      "shape_params": {
+        "Diameter": 9.524999999999999,
+        "CuttingEdgeAngle": 90,
+        "TipDiameter": 2.54
+      },
+      "diameter_in": 0.37499999999999994,
+      "native_geometry_in": {
+        "diameter": 0.37499999999999994,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 3.070866141732284,
+        "shoulder_length": 1.6929133858267718,
+        "shank_diameter": 0.37499999999999994,
+        "shoulder_diameter": 0.375,
+        "secondary_diameter": 0.1,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    },
+    {
+      "tool_number": 8,
+      "category": "endmill",
+      "name": "1/8 IN FLAT REST MILL",
+      "diameter_mm": 3.175,
+      "diameter_in": 0.125,
+      "native_geometry_in": {
+        "diameter": 0.125,
+        "corner_radius": 0,
+        "flute_length": 0.31496062992125984,
+        "length": 3.070866141732284,
+        "shoulder_length": 1.6929133858267718,
+        "shank_diameter": 0.125,
+        "shoulder_diameter": 0.125,
+        "secondary_diameter": 0,
+        "tip_angle": 45,
+        "thread_pitch": 0,
+        "thread_root_diameter": 0,
+        "thread_included_angle": 0
+      },
+      "geometry_source": "Reopened fresh Mastercam native tool",
+      "physical_measurement": "Not supplied; source-library translation"
+    }
+  ],
+  "operations": [
+    {
+      "step": 1,
+      "shop_order": 1,
+      "native_id": 1,
+      "name": "OP1 FACE TOP",
+      "label": "OP1 FACE TOP",
+      "tool_number": 1
+    },
+    {
+      "step": 2,
+      "shop_order": 2,
+      "native_id": 2,
+      "name": "OP5 DRILL 4X LETTER F THRU",
+      "label": "OP5 DRILL 4X LETTER F THRU",
+      "tool_number": 4
+    },
+    {
+      "step": 3,
+      "shop_order": 3,
+      "native_id": 3,
+      "name": "OP6 DRILL 2X NUMBER 9 BLIND",
+      "label": "OP6 DRILL 2X NUMBER 9 BLIND",
+      "tool_number": 5
+    },
+    {
+      "step": 4,
+      "shop_order": 4,
+      "native_id": 4,
+      "name": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "label": "THROUGH HOLE COUNTERSINK 0.010 IN",
+      "tool_number": 7
+    },
+    {
+      "step": 5,
+      "shop_order": 5,
+      "native_id": 5,
+      "name": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "label": "BLIND HOLE COUNTERSINK 0.010 IN",
+      "tool_number": 7
+    },
+    {
+      "step": 6,
+      "shop_order": 6,
+      "native_id": 6,
+      "name": "OP2 CLOSED POCKET OFFSET HELIX",
+      "label": "OP2 CLOSED POCKET OFFSET HELIX",
+      "tool_number": 3
+    },
+    {
+      "step": 7,
+      "shop_order": 7,
+      "native_id": 7,
+      "name": "OP2 CLOSED POCKET FLOOR AND WALL FINISH",
+      "label": "OP2 CLOSED POCKET FLOOR AND WALL FINISH",
+      "tool_number": 3
+    },
+    {
+      "step": 8,
+      "shop_order": 8,
+      "native_id": 8,
+      "name": "OPEN SLOT ROUGH IN FROM AIR",
+      "label": "OPEN SLOT ROUGH IN FROM AIR",
+      "tool_number": 3
+    },
+    {
+      "step": 9,
+      "shop_order": 9,
+      "native_id": 34,
+      "name": "OPEN SLOT FLOOR FINISH",
+      "label": "OPEN SLOT FLOOR FINISH",
+      "tool_number": 3
+    },
+    {
+      "step": 10,
+      "shop_order": 10,
+      "native_id": 30,
+      "name": "OPEN SLOT WALL FINISH WEAR D3",
+      "label": "OPEN SLOT WALL FINISH WEAR D3",
+      "tool_number": 3
+    },
+    {
+      "step": 11,
+      "shop_order": 11,
+      "native_id": 37,
+      "name": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "label": "OPEN SLOT ROOT CORNER REST ROUGH",
+      "tool_number": 8
+    },
+    {
+      "step": 12,
+      "shop_order": 12,
+      "native_id": 32,
+      "name": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "label": "OPEN SLOT ROOT CORNER REST FINISH WEAR D8",
+      "tool_number": 8
+    },
+    {
+      "step": 13,
+      "shop_order": 13,
+      "native_id": 27,
+      "name": "OP4 OUTER PROFILE",
+      "label": "OP4 OUTER PROFILE",
+      "tool_number": 2
+    },
+    {
+      "step": 14,
+      "shop_order": 14,
+      "native_id": 28,
+      "name": "OP4 OUTER PROFILE WALL FINISH",
+      "label": "OP4 OUTER PROFILE WALL FINISH",
+      "tool_number": 2
+    },
+    {
+      "step": 15,
+      "shop_order": 15,
+      "native_id": 24,
+      "name": "THREE MODELED CHAMFERS OPEN CHAIN",
+      "label": "THREE MODELED CHAMFERS OPEN CHAIN",
+      "tool_number": 7
+    },
+    {
+      "step": 16,
+      "shop_order": 16,
+      "native_id": 17,
+      "name": "FOURTH SIDE EDGE BREAK LOWER 0.010 IN",
+      "label": "FOURTH SIDE EDGE BREAK LOWER 0.010 IN",
+      "tool_number": 7
+    },
+    {
+      "step": 17,
+      "shop_order": 17,
+      "native_id": 18,
+      "name": "FOURTH SIDE EDGE BREAK UPPER 0.010 IN",
+      "label": "FOURTH SIDE EDGE BREAK UPPER 0.010 IN",
+      "tool_number": 7
+    },
+    {
+      "step": 18,
+      "shop_order": 18,
+      "native_id": 19,
+      "name": "OP8 THREAD MILL TWO M6X1.0 RH",
+      "label": "OP8 THREAD MILL TWO M6X1.0 RH",
+      "tool_number": 6
+    }
+  ],
+  "nc_sha256": "cc5ed97eeccb3b8c9bb0dd6979d633c0111868e03cad991143f915f371235bbe",
+  "stock_bounds_mm": [
+    [
+      -2,
+      -2,
+      0
+    ],
+    [
+      122,
+      82,
+      21
+    ]
+  ]
+}

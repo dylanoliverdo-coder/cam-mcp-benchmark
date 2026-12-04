@@ -6,7 +6,7 @@ The threaded CamCraft finishing project below supplied the December 3 shop plan.
 
 ## Posted results
 
-The later [December 3 Mastercam shop result](../mastercam_shop_2026-12-03/README.md) records the corrected G20 repost and native chain checks. Its own NC score is pending lab replay.
+The later [December 3 Mastercam shop result](../mastercam_shop_2026-12-03/README.md) records the corrected G20 repost and native chain checks. The [lab replay](../mastercam_shop_2026-12-03/lab-replay/README.md) scored that NC at 99.40% / 4.99 min.
 
 | Run | Ops | In tolerance | Excess / raw gouge (cm³) | Est. min | Evidence |
 |---|---:|---:|---:|---:|---|

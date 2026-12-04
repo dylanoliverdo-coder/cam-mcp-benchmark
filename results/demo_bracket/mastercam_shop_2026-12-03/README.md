@@ -28,8 +28,17 @@ The successful export followed both reopens. The shop found no successful refres
 
 ## Handback archive
 
-The shop identifies the deliverable as `shop-handoff-digital-20261203.zip`. It contains the native MCAM, untouched posted NC, native stock STL, actual maps, receipts and repeatable checks. Its `handback/README.txt` records geometry residuals, post and material discrepancies, and outstanding physical tooling and thread checks. The shop recomputed the ZIP SHA-256 and matched the packaging receipt’s value of `63f9132b0d7e9c5b09f3a320fbc427d085b4a36781e3c47dca05d5510ec3a3a1`. The lab has the shop’s records report. Archive inspection and independent replay of this shop post are pending transfer of the ZIP.
+The shop identifies the deliverable as `shop-handoff-digital-20261203.zip`. It contains the native MCAM, untouched posted NC, native stock STL, actual maps, receipts and repeatable checks. Its `handback/README.txt` records geometry residuals, post and material discrepancies, and outstanding physical tooling and thread checks. The shop recomputed the ZIP SHA-256 and matched the packaging receipt’s value of `63f9132b0d7e9c5b09f3a320fbc427d085b4a36781e3c47dca05d5510ec3a3a1`. The lab received the ZIP on December 4 and computed the same SHA-256.
 
-The corrected repost’s surface score, excess stock, raw gouge and cycle estimate are pending lab replay. [Machine-readable results](shop-result.json)
+## Lab replay
+
+The lab replayed the corrected repost and the held first post with the pinned MillBill scorer and the shop’s actual tool map. Every figure the shop reported for the corrected repost was reproduced exactly.
+
+| Post | Surface area within ±0.1 mm | Excess / gouge (cm³) | Cycle estimate | Endmill plunges / rapids into stock |
+|---|---:|---:|---:|---:|
+| Corrected native G20 repost | 99.40% | 0.299 / 0.022 | 4.99 min | 0 / 0 |
+| First lab post, held | 99.40% | 0.299 / 0.022 | 5.05 min | 0 / 0 |
+
+Both posts leave the same stock. The repost has 28.0 mm less feed travel. The entry replay flags only the six intended T7 countersink descents, which the shop’s disposition marks as expected. [Lab replay, posted NC and hashes](lab-replay/README.md) · [Machine-readable results](shop-result.json)
 
 Digital work stopped at verification. Dylan retains spindle release. The [head-to-head scores](../profile_leads_inch/README.md) belong to the earlier comparison runs.

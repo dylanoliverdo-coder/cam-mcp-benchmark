@@ -6,7 +6,7 @@ The benchmark uses one [120 × 80 × 20 mm bracket](../../parts/demo_bracket/spe
 
 | Posted program | Shop-reported checks | Independent surface score / estimated cycle |
 |---|---|---|
-| Corrected native Mastercam 2027 G20 repost | D3 and D8 native chains passed. The first lab post was held and preserved. The corrected repost passed its posted cutter-comp check. | **Pending** · awaiting independent replay of the corrected NC and its actual tool map from `shop-handoff-digital-20261203.zip`. |
+| Corrected native Mastercam 2027 G20 repost | D3 and D8 native chains passed. The first lab post was held and preserved. The corrected repost passed its posted cutter-comp check. | [**99.40% / 4.99 min**](mastercam_shop_2026-12-03/lab-replay/shop/score.json) · lab replay of the corrected NC with its actual tool map from `shop-handoff-digital-20261203.zip`. Excess / gouge 0.299 / 0.022 cm³. The held first post scored 99.40% / 5.05 min. [Lab replay](mastercam_shop_2026-12-03/lab-replay/README.md) |
 
 The T1 angle change, restore and reopen check passed on the licensed seat. The [shop export sequence](mastercam_shop_2026-12-03/README.md#stock-model-export-sequence) records two document reopens before the separate op 38 export. The resulting 490,184-byte STL had four non-manifold edges. Physical tooling checks and thread gauging remain open. [Shop handback](mastercam_shop_2026-12-03/README.md) · [Machine-readable status](mastercam_shop_2026-12-03/shop-result.json)
 

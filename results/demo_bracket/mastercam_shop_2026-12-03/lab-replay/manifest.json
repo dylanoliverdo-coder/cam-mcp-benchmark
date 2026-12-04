@@ -1,0 +1,35 @@
+{
+  "evaluation": "lab replay of the December 3 shop handback",
+  "replay_date": "2026-12-04",
+  "archive": {
+    "filename": "shop-handoff-digital-20261203.zip",
+    "sha256": "63f9132b0d7e9c5b09f3a320fbc427d085b4a36781e3c47dca05d5510ec3a3a1"
+  },
+  "original_step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "benchmark_commit": "455562a5c129a5902e7ab4cef191a590f86d8d70",
+  "millbill_commit": "a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec",
+  "post_units": "G20",
+  "setup_file": "setup.json",
+  "setup_source": "maps/setup.json in the archive",
+  "setup_sha256": "362090ec0748fcfa1ea8180475018f1a875cba0855e31dcf36dadb5abbbb9d95",
+  "entry_disposition_source": "checks/entry-disposition.json in the archive",
+  "runs": {
+    "shop": {
+      "description": "Corrected native G20 repost",
+      "archive_path": "shop.nc",
+      "nc_file": "shop/shop.nc",
+      "original_nc_sha256": "cc5ed97eeccb3b8c9bb0dd6979d633c0111868e03cad991143f915f371235bbe",
+      "public_nc_sha256": "5c80c6265b94ab635fb1e9c4d82cb72ef9c55e2d02955b2e0278806e5be8a860",
+      "path_comments_redacted_at_lines": [4, 5]
+    },
+    "held-first": {
+      "description": "First lab post, held by the shop",
+      "archive_path": "history/lab-first-post-hold/first-lab-raw-post.nc",
+      "nc_file": "held-first/held-first.nc",
+      "original_nc_sha256": "efae285294068973d4a8c71a3943e0071b7a2212c4c02eb512beefbbb522662c",
+      "public_nc_sha256": "80320f690fa1d9be78c7a920e1f691b09f0edc2a36d750a52c3cf03ae8f6a0c5",
+      "path_comments_redacted_at_lines": [4, 5]
+    }
+  },
+  "scored_files": "original NC from the archive; the public NC gives identical score and entry results"
+}

@@ -1,0 +1,194 @@
+{
+  "nc_file": "shop.nc",
+  "nc_sha256": "cc5ed97eeccb3b8c9bb0dd6979d633c0111868e03cad991143f915f371235bbe",
+  "cell_mm": 0.05,
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "stock_bite_threshold_mm": 0.01,
+  "excluded_machine_coordinate_blocks": 10,
+  "parse_warnings": [],
+  "unmapped_below_top_moves": [],
+  "operations": [
+    {
+      "operation": "T1",
+      "tool": 1,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T4",
+      "tool": 4,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T5",
+      "tool": 5,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "below_top_rapids": 6,
+      "milling_axial_descents": 6,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T3",
+      "tool": 3,
+      "below_top_rapids": 4,
+      "milling_axial_descents": 6,
+      "descending_xy_feed_segments": 3961
+    },
+    {
+      "operation": "T8",
+      "tool": 8,
+      "below_top_rapids": 0,
+      "milling_axial_descents": 4,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T2",
+      "tool": 2,
+      "below_top_rapids": 0,
+      "milling_axial_descents": 5,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "below_top_rapids": 0,
+      "milling_axial_descents": 3,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T6",
+      "tool": 6,
+      "below_top_rapids": 2,
+      "milling_axial_descents": 2,
+      "descending_xy_feed_segments": 0
+    }
+  ],
+  "findings": [
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 5,
+      "kind": "axial",
+      "from_xyz_mm": [
+        9.999979999999999,
+        9.999979999999999,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        9.999979999999999,
+        9.999979999999999,
+        17.752059999999997
+      ],
+      "max_bite_mm": 0.2512,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 9,
+      "kind": "axial",
+      "from_xyz_mm": [
+        109.99978,
+        9.999979999999999,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        109.99978,
+        9.999979999999999,
+        17.752059999999997
+      ],
+      "max_bite_mm": 0.2514,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 13,
+      "kind": "axial",
+      "from_xyz_mm": [
+        109.99978,
+        69.99986,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        109.99978,
+        69.99986,
+        17.752059999999997
+      ],
+      "max_bite_mm": 0.2515,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 17,
+      "kind": "axial",
+      "from_xyz_mm": [
+        9.999979999999999,
+        69.99986,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        9.999979999999999,
+        69.99986,
+        17.752059999999997
+      ],
+      "max_bite_mm": 0.2513,
+      "stock_mm3": 0.6755
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 22,
+      "kind": "axial",
+      "from_xyz_mm": [
+        25.001219999999996,
+        39.999919999999996,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        25.001219999999996,
+        39.999919999999996,
+        18.01622
+      ],
+      "max_bite_mm": 0.7639,
+      "stock_mm3": 5.0242
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 26,
+      "kind": "axial",
+      "from_xyz_mm": [
+        95.00108,
+        39.999919999999996,
+        21.998939999999997
+      ],
+      "to_xyz_mm": [
+        95.00108,
+        39.999919999999996,
+        18.01622
+      ],
+      "max_bite_mm": 0.764,
+      "stock_mm3": 5.0242
+    }
+  ],
+  "ok": false,
+  "thread_mill_entry_check": "full cutter diameter; no thread stock removal credited"
+}

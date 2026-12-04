@@ -91,11 +91,52 @@
     "sha256_source": "Recomputed by shop and matched package-verification.json, line 5."
   },
   "lab_replay": {
-    "status": "pending archive transfer",
-    "within_tol_pct": null,
-    "excess_cm3": null,
-    "raw_gouge_cm3": null,
-    "cycle_min": null
+    "status": "complete",
+    "date": "2026-12-04",
+    "record": "lab-replay/README.md",
+    "manifest": "lab-replay/manifest.json",
+    "archive_sha256_matched": true,
+    "scorer": "MillBill a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec",
+    "setup": "lab-replay/setup.json (maps/setup.json from the archive)",
+    "shop_reported_figures_reproduced": true,
+    "within_tol_pct": 99.4,
+    "excess_cm3": 0.299,
+    "raw_gouge_cm3": 0.022,
+    "cycle_min": 4.99,
+    "posts": {
+      "corrected_repost": {
+        "archive_path": "shop.nc",
+        "nc_sha256": "cc5ed97eeccb3b8c9bb0dd6979d633c0111868e03cad991143f915f371235bbe",
+        "within_tol_pct": 99.4,
+        "within_tol_pct_without_blind_hole_drill_points": 99.53,
+        "excess_cm3": 0.299,
+        "raw_gouge_cm3": 0.022,
+        "cycle_min": 4.99,
+        "feed_length_mm": 6636.7,
+        "score": "lab-replay/shop/score.json"
+      },
+      "held_first_lab_post": {
+        "archive_path": "history/lab-first-post-hold/first-lab-raw-post.nc",
+        "nc_sha256": "efae285294068973d4a8c71a3943e0071b7a2212c4c02eb512beefbbb522662c",
+        "within_tol_pct": 99.4,
+        "within_tol_pct_without_blind_hole_drill_points": 99.53,
+        "excess_cm3": 0.299,
+        "raw_gouge_cm3": 0.022,
+        "cycle_min": 5.05,
+        "feed_length_mm": 6664.7,
+        "score": "lab-replay/held-first/score.json"
+      }
+    },
+    "standard_score_excludes": "T6 thread-mill sweep",
+    "entry_replay": {
+      "grid_mm": [0.1, 0.05],
+      "ok": false,
+      "findings": "6 T7 chamfer-mill axial descents per post and spacing: 4 through-hole mouths at 0.25 mm, 2 blind-hole mouths at 0.76 mm",
+      "shop_disposition": "Expected intentional T7 countersink contacts (lab-replay/entry-disposition.json)",
+      "endmill_plunges_into_stock": 0,
+      "rapids_into_stock": 0,
+      "thread_mill_findings": 0
+    }
   },
   "shop_review_items": [
     "geometry residuals",

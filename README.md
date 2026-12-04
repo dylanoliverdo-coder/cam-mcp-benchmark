@@ -23,7 +23,7 @@ The shop used the CamCraft process plan on the licensed Mastercam seat. It repor
 | Corrected native G20 repost | **PASS** · posted cutter-comp check |
 | T1 face-mill angle | **PASS** · automatic change, restore and reopen |
 | Native stock STL | [Op 38 exported after two reopens](results/demo_bracket/mastercam_shop_2026-12-03/README.md#stock-model-export-sequence) · 490,184 bytes · **4 non-manifold edges** |
-| Corrected repost’s surface score and cycle estimate | Pending receipt and replay of the shop NC |
+| Corrected repost’s surface score and cycle estimate | [**99.40%** · 0.299 / 0.022 cm³ excess / gouge · **4.99 min**](results/demo_bracket/mastercam_shop_2026-12-03/lab-replay/README.md) · lab replay matched every shop figure · 0 endmill plunges or rapids into stock |
 
 The shop verified the archive hashes and CRC. Its review records geometry residuals and post/material discrepancies. Physical tooling and thread-fit checks remain open. Dylan retains spindle release. [Shop handback record](results/demo_bracket/mastercam_shop_2026-12-03/README.md) · [Machine-readable shop results](results/demo_bracket/mastercam_shop_2026-12-03/shop-result.json) · [Cutter-comp checks](.agents/skills/mastercam-cutter-comp/SKILL.md)
 

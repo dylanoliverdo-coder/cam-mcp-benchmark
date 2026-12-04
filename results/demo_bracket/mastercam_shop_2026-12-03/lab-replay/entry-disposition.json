@@ -1,0 +1,338 @@
+{
+  "nc_sha256": "cc5ed97eeccb3b8c9bb0dd6979d633c0111868e03cad991143f915f371235bbe",
+  "disposition": "Six planned T7 contacts only at both grid spacings; raw exit 1 retained",
+  "checks": [
+    {
+      "grid_mm": 0.1,
+      "raw_exit_code": 1,
+      "raw_ok": false,
+      "expected_contacts": [
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 5,
+            "kind": "axial",
+            "from_xyz_mm": [
+              9.999979999999999,
+              9.999979999999999,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              9.999979999999999,
+              9.999979999999999,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2491,
+            "stock_mm3": 0.6377
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            10,
+            10
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 9,
+            "kind": "axial",
+            "from_xyz_mm": [
+              109.99978,
+              9.999979999999999,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              109.99978,
+              9.999979999999999,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2493,
+            "stock_mm3": 0.6377
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            110,
+            10
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 13,
+            "kind": "axial",
+            "from_xyz_mm": [
+              109.99978,
+              69.99986,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              109.99978,
+              69.99986,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2493,
+            "stock_mm3": 0.6377
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            110,
+            70
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 17,
+            "kind": "axial",
+            "from_xyz_mm": [
+              9.999979999999999,
+              69.99986,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              9.999979999999999,
+              69.99986,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2492,
+            "stock_mm3": 0.6377
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            10,
+            70
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 22,
+            "kind": "axial",
+            "from_xyz_mm": [
+              25.001219999999996,
+              39.999919999999996,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              25.001219999999996,
+              39.999919999999996,
+              18.01622
+            ],
+            "max_bite_mm": 0.764,
+            "stock_mm3": 4.9961
+          },
+          "shop_step": 5,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            25,
+            40
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 26,
+            "kind": "axial",
+            "from_xyz_mm": [
+              95.00108,
+              39.999919999999996,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              95.00108,
+              39.999919999999996,
+              18.01622
+            ],
+            "max_bite_mm": 0.7638,
+            "stock_mm3": 4.9961
+          },
+          "shop_step": 5,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            95,
+            40
+          ]
+        }
+      ],
+      "unexpected_contacts": 0,
+      "rapid_stock_findings": 0,
+      "endmill_axial_stock_findings": 0
+    },
+    {
+      "grid_mm": 0.05,
+      "raw_exit_code": 1,
+      "raw_ok": false,
+      "expected_contacts": [
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 5,
+            "kind": "axial",
+            "from_xyz_mm": [
+              9.999979999999999,
+              9.999979999999999,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              9.999979999999999,
+              9.999979999999999,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2512,
+            "stock_mm3": 0.6755
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            10,
+            10
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 9,
+            "kind": "axial",
+            "from_xyz_mm": [
+              109.99978,
+              9.999979999999999,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              109.99978,
+              9.999979999999999,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2514,
+            "stock_mm3": 0.6755
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            110,
+            10
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 13,
+            "kind": "axial",
+            "from_xyz_mm": [
+              109.99978,
+              69.99986,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              109.99978,
+              69.99986,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2515,
+            "stock_mm3": 0.6755
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            110,
+            70
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 17,
+            "kind": "axial",
+            "from_xyz_mm": [
+              9.999979999999999,
+              69.99986,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              9.999979999999999,
+              69.99986,
+              17.752059999999997
+            ],
+            "max_bite_mm": 0.2513,
+            "stock_mm3": 0.6755
+          },
+          "shop_step": 4,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            10,
+            70
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 22,
+            "kind": "axial",
+            "from_xyz_mm": [
+              25.001219999999996,
+              39.999919999999996,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              25.001219999999996,
+              39.999919999999996,
+              18.01622
+            ],
+            "max_bite_mm": 0.7639,
+            "stock_mm3": 5.0242
+          },
+          "shop_step": 5,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            25,
+            40
+          ]
+        },
+        {
+          "finding": {
+            "operation": "T7",
+            "tool": 7,
+            "segment": 26,
+            "kind": "axial",
+            "from_xyz_mm": [
+              95.00108,
+              39.999919999999996,
+              21.998939999999997
+            ],
+            "to_xyz_mm": [
+              95.00108,
+              39.999919999999996,
+              18.01622
+            ],
+            "max_bite_mm": 0.764,
+            "stock_mm3": 5.0242
+          },
+          "shop_step": 5,
+          "disposition": "Expected intentional T7 axial countersink contact",
+          "target_xy_mm": [
+            95,
+            40
+          ]
+        }
+      ],
+      "unexpected_contacts": 0,
+      "rapid_stock_findings": 0,
+      "endmill_axial_stock_findings": 0
+    }
+  ]
+}
