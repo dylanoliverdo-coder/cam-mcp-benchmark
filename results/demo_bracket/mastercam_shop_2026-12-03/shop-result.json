@@ -1,7 +1,7 @@
 {
   "run_date": "2026-12-03",
   "workflow": "CamCraft process plan executed in Mastercam 2027",
-  "evidence_source": "shop handback summary",
+  "evidence_source": "Shop handback summary and December 3 shop records check citing the saved receipts, bridge log and bridge source.",
   "native_chain_checks": {
     "D3_slot_wall": "PASS",
     "D8_slot_root_rest_finish": "PASS"
@@ -16,11 +16,79 @@
   },
   "T1_face_mill_angle_change_restore_reopen": "PASS",
   "native_stock_stl": {
-    "non_manifold_edges": 4
+    "non_manifold_edges": 4,
+    "stock_model_op_id": 38,
+    "file": "return/native-final-stock.stl",
+    "bytes": 490184,
+    "length_units": "inch",
+    "document_reopens_before_export": 2,
+    "successful_refresh_only_export_recorded": false,
+    "reason_dirty_state_cleared": null,
+    "timezone": "MST",
+    "sequence": [
+      {
+        "time": "12:19:15",
+        "action": "verify_stock_model",
+        "link_ok": true,
+        "regen_ok": true,
+        "export_ok": false,
+        "stl_bytes": 0,
+        "dirty_before_save": null,
+        "source": "return/receipts/final-stock-current-sources.json:34"
+      },
+      {
+        "time": "12:19:16",
+        "action": "save, reopen, list operations",
+        "dirty_on_readback": true,
+        "sources": [
+          "return/receipts/final-stock-current-reopen.json:12",
+          "return/receipts/final-stock-current-operations.json:118"
+        ]
+      },
+      {
+        "time": "12:19:17",
+        "action": "regenerate_operations([38])",
+        "regen_returned": false,
+        "still_dirty": [
+          38
+        ],
+        "refresh_before_dirty_check": "Mastercam.Operations.OperationsManager.RefreshOperationsManager(true)",
+        "sources": [
+          "return/receipts/final-stock-managed-regen-receipt.json:14",
+          "bridge-face-angle/plugin/McamMcp/Commands/OperationCommands.cs:174"
+        ]
+      },
+      {
+        "time": "12:19:18",
+        "action": "save, reopen, list operations",
+        "dirty_count_in_open_file_summary": 1,
+        "op_38_dirty_on_readback": false,
+        "sources": [
+          "return/receipts/final-stock-managed-reopen.json:12",
+          "return/receipts/final-stock-clean-reopened-map.json:118"
+        ]
+      },
+      {
+        "time": "12:20:07",
+        "action": "export_saved_stock_model",
+        "api": "Mastercam.Operations.OperationsManager.ExportStockModelToSTL(id, path)",
+        "ok": true,
+        "sources": [
+          "return/receipts/final-native-stock-stl-export.json:13",
+          "bridge-face-angle/plugin/McamMcp/Commands/NativeSdkCommands.cs:389"
+        ]
+      }
+    ],
+    "corroboration": [
+      "bridge.log:2000 onward (two reopens before export)",
+      "return/native-stock-inspection.json:47 (four non-manifold edges)"
+    ]
   },
   "archive": {
     "filename": "shop-handoff-digital-20261203.zip",
-    "hash_and_crc_check": "PASS (shop reported)"
+    "hash_and_crc_check": "PASS (shop reported)",
+    "sha256": "63f9132b0d7e9c5b09f3a320fbc427d085b4a36781e3c47dca05d5510ec3a3a1",
+    "sha256_source": "Recomputed by shop and matched package-verification.json, line 5."
   },
   "lab_replay": {
     "status": "pending archive transfer",

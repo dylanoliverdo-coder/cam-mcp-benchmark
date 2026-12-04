@@ -1,0 +1,102 @@
+{
+  "camcraft_fork": "34c077d19e1d83165aec33e2d901a9b2be208104",
+  "helix_control_repost_matches_published_nc": true,
+  "ramp_trial": {
+    "parameter_change": {
+      "operation": "OP2 CLOSED POCKET 50X30",
+      "entry_from": "helix",
+      "entry_to": "ramp"
+    },
+    "numeric_settings": "Unchanged from the published project.",
+    "nc_sha256": "5d369b2d2da619c3d7be3edc2b2bea6c2cfe164e03f6a8b6861386018cd37846",
+    "native_gate": {
+      "ok": true,
+      "problems": []
+    },
+    "native_findings": [],
+    "pocket_notes": [
+      "entry: the ramp's chord is blocked - axial dive on the floor instead at (70.466, 39.534)"
+    ],
+    "posted_blocks": [
+      {
+        "line": 87,
+        "block": "G0 X2.7743 Y1.5565 Z0.8661"
+      },
+      {
+        "line": 88,
+        "block": "G1 X2.7743 Y1.5565 Z0.7874 F17.7165"
+      },
+      {
+        "line": 162,
+        "block": "G0 X3.1481 Y1.1171 Z0.7874"
+      },
+      {
+        "line": 163,
+        "block": "G1 X2.7743 Y1.5565 Z0.6299 F70.8661"
+      },
+      {
+        "line": 164,
+        "block": "G1 X2.7743 Y1.5931 Z0.6299 F70.8661"
+      }
+    ],
+    "ordered_replays": [
+      {
+        "xy_spacing_mm": 0.1,
+        "raw_ok": false,
+        "endmill_axial_contacts": 0,
+        "rapid_contacts": 0,
+        "T7_axial_contacts": 5
+      },
+      {
+        "xy_spacing_mm": 0.05,
+        "raw_ok": false,
+        "endmill_axial_contacts": 0,
+        "rapid_contacts": 0,
+        "T7_axial_contacts": 5
+      }
+    ]
+  },
+  "opening_pass_section_method": "Use the first horizontal X feed crossing G54 X60 mm below the faced top in each rough-pocket operation. At 0.01 mm above that move, intersect its transverse cutter-width segment with all earlier swept XY segments clipped to that Z or deeper. Earlier tools use their mapped outside diameters. The sample measures fresh width at a single position and axial slice.",
+  "opening_pass_sections": [
+    {
+      "post": "results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/program.nc",
+      "nc_sha256": "c9a53881e82f2887ebf5583e529c4ecdbad033906f9ad6a7c35cb8b3682bbc88",
+      "tool_number": 3,
+      "move_start_in": [
+        2.7743,
+        1.5931,
+        0.6299
+      ],
+      "move_end_in": [
+        1.9502,
+        1.5931,
+        0.6299
+      ],
+      "section_x_mm": 60,
+      "section_z_mm": 16.00946,
+      "nominal_tool_diameter_mm": 6.35,
+      "previously_cleared_width_mm": 0,
+      "fresh_width_mm": 6.35
+    },
+    {
+      "post": "results/demo_bracket/standard_inch/mastercam-shop-finish-threaded/program.nc",
+      "nc_sha256": "21ba1e5bec987d3da0ac4b722ca10f4523c188d976056119e3a03e80d83e1f55",
+      "tool_number": 2,
+      "move_start_in": [
+        1.967,
+        1.5733,
+        0.6329
+      ],
+      "move_end_in": [
+        2.7574,
+        1.5733,
+        0.6329
+      ],
+      "section_x_mm": 60,
+      "section_z_mm": 16.08566,
+      "nominal_tool_diameter_mm": 9.525,
+      "previously_cleared_width_mm": 0,
+      "fresh_width_mm": 9.525
+    }
+  ]
+}
