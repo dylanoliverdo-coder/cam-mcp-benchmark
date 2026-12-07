@@ -1,0 +1,744 @@
+{
+  "schema": "cam-mcp-benchmark.agent-summary.v1",
+  "updated_utc": "2026-12-07T08:33:21Z",
+  "part": "parts/demo_bracket/demo_bracket.step",
+  "camcraft_cli": "0.29.0-fork-34c077d19",
+  "run_count": 10,
+  "runs": [
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T07:04:18Z",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "slug": "opencode_deepseek-v4.1-flash-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 572.62,
+      "returncode": 0,
+      "timed_out": false,
+      "turns": 55,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 210962,
+        "output": 7056,
+        "reasoning": 21465,
+        "cache_read": 3976192,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 48,
+      "mcp_tool_errors": 3,
+      "distinct_tools": 26,
+      "verify_calls": 4,
+      "post_calls": 4,
+      "posted_nc": true,
+      "nc_bytes": 48131,
+      "nc_sha256": "12ba57c5c664e85cb5cdce2d419b67501a5d153681207e6ef815dcad69371eec",
+      "saved_camproj": true,
+      "camproj_operations_count": 9,
+      "camproj_operations": [
+        {
+          "name": "Face Top",
+          "order": 0,
+          "tool": "T1 Face Mill 50",
+          "type": "face"
+        },
+        {
+          "name": "Outer Profile",
+          "order": 1,
+          "tool": "T2 End Mill 10",
+          "type": "contour"
+        },
+        {
+          "name": "Closed Pocket",
+          "order": 2,
+          "tool": "T3 End Mill 6",
+          "type": "pocket"
+        },
+        {
+          "name": "Open Slot",
+          "order": 3,
+          "tool": "T3 End Mill 6",
+          "type": "pocket"
+        },
+        {
+          "name": "Through Holes 6.6",
+          "order": 4,
+          "tool": "T4 Drill 6.6",
+          "type": "drill"
+        },
+        {
+          "name": "Blind Holes 5.0",
+          "order": 5,
+          "tool": "T5 Drill 5.0",
+          "type": "drill"
+        },
+        {
+          "name": "Chamfer X0",
+          "order": 6,
+          "tool": "T7 Chamfer Mill 10 90",
+          "type": "chamfer2_d"
+        },
+        {
+          "name": "Chamfer Y0",
+          "order": 7,
+          "tool": "T7 Chamfer Mill 10 90",
+          "type": "chamfer2_d"
+        },
+        {
+          "name": "Chamfer Y80",
+          "order": 8,
+          "tool": "T7 Chamfer Mill 10 90",
+          "type": "chamfer2_d"
+        }
+      ],
+      "tool_map_source": "camproj",
+      "score": {
+        "surface_within_tol_pct": 99.47,
+        "surface_within_tol_pct_excl_expected": 99.61,
+        "excess_area_pct": 0.53,
+        "gouge_area_pct": 0.0,
+        "excess_cm3": 0.319,
+        "gouge_cm3": 0.003,
+        "cycle_time_min": 6.96,
+        "parse_warnings": 0,
+        "skipped_ops": [],
+        "feature_residuals": {
+          "pocket_or_slot_wall": {
+            "within_pct": 97.23,
+            "excess_cm3": 0.1217,
+            "gouge_cm3": 0.0
+          },
+          "hole_wall": {
+            "within_pct": 98.83,
+            "excess_cm3": 0.1009,
+            "gouge_cm3": 0.0
+          },
+          "pocket_or_slot_floor": {
+            "within_pct": 99.6,
+            "excess_cm3": 0.0337,
+            "gouge_cm3": 0.0
+          },
+          "outer_wall": {
+            "within_pct": 99.33,
+            "excess_cm3": 0.033,
+            "gouge_cm3": 0.0
+          },
+          "blind_hole_floor": {
+            "within_pct": 0.26,
+            "excess_cm3": 0.0298,
+            "gouge_cm3": 0.0
+          },
+          "top_face": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.003
+          },
+          "top_chamfer": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.0
+          },
+          "bottom_face": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.0
+          }
+        }
+      },
+      "entry_0_1mm": {
+        "ok": false,
+        "endmill_axial_contacts": 7,
+        "rapids_into_stock": 0,
+        "unmapped_below_top_moves": 0,
+        "operations_checked": 9
+      },
+      "entry_0_05mm": {
+        "ok": false,
+        "endmill_axial_contacts": 7,
+        "rapids_into_stock": 0,
+        "unmapped_below_top_moves": 0,
+        "operations_checked": 9
+      },
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T07:01:10Z",
+      "model": "opencode/hy4-flash-free",
+      "slug": "opencode_hy4-flash-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 321.71,
+      "returncode": 0,
+      "timed_out": false,
+      "turns": 43,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 117355,
+        "output": 5777,
+        "reasoning": 15009,
+        "cache_read": 3021824,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 88,
+      "mcp_tool_errors": 4,
+      "distinct_tools": 28,
+      "verify_calls": 13,
+      "post_calls": 3,
+      "posted_nc": true,
+      "nc_bytes": 36767,
+      "nc_sha256": "6111281b93341f914eb5c1ac122a9c1f275d2e618d1b0a098ddc9079acf599ad",
+      "saved_camproj": true,
+      "camproj_operations_count": 7,
+      "camproj_operations": [
+        {
+          "name": "OP1_Face_Top",
+          "order": 0,
+          "tool": "T1_Face50",
+          "type": "face"
+        },
+        {
+          "name": "OP2_Pocket_R5",
+          "order": 1,
+          "tool": "T3_EM6",
+          "type": "pocket"
+        },
+        {
+          "name": "OP3_Open_Slot",
+          "order": 2,
+          "tool": "T3_EM6",
+          "type": "pocket"
+        },
+        {
+          "name": "OP4_Drill_Through_66",
+          "order": 3,
+          "tool": "T4_DR66",
+          "type": "drill"
+        },
+        {
+          "name": "OP5_Drill_Blind_50",
+          "order": 4,
+          "tool": "T5_DR50",
+          "type": "drill"
+        },
+        {
+          "name": "OP6_Outer_Profile",
+          "order": 5,
+          "tool": "T2_EM10",
+          "type": "contour"
+        },
+        {
+          "name": "OP7_Top_Chamfers",
+          "order": 6,
+          "tool": "T7_CM10_90",
+          "type": "chamfer2_d"
+        }
+      ],
+      "tool_map_source": "camproj",
+      "score": {
+        "surface_within_tol_pct": 99.35,
+        "surface_within_tol_pct_excl_expected": 99.48,
+        "excess_area_pct": 0.65,
+        "gouge_area_pct": 0.0,
+        "excess_cm3": 0.472,
+        "gouge_cm3": 0.003,
+        "cycle_time_min": 7.06,
+        "parse_warnings": 0,
+        "skipped_ops": [],
+        "feature_residuals": {
+          "pocket_or_slot_wall": {
+            "within_pct": 97.23,
+            "excess_cm3": 0.1576,
+            "gouge_cm3": 0.0
+          },
+          "hole_wall": {
+            "within_pct": 98.83,
+            "excess_cm3": 0.1009,
+            "gouge_cm3": 0.0
+          },
+          "outer_wall": {
+            "within_pct": 98.98,
+            "excess_cm3": 0.0994,
+            "gouge_cm3": 0.0
+          },
+          "pocket_or_slot_floor": {
+            "within_pct": 98.99,
+            "excess_cm3": 0.0846,
+            "gouge_cm3": 0.0
+          },
+          "blind_hole_floor": {
+            "within_pct": 0.26,
+            "excess_cm3": 0.0298,
+            "gouge_cm3": 0.0
+          },
+          "top_face": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.003
+          },
+          "top_chamfer": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.0
+          },
+          "bottom_face": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.0
+          }
+        }
+      },
+      "entry_0_1mm": {
+        "ok": false,
+        "endmill_axial_contacts": 7,
+        "rapids_into_stock": 0,
+        "unmapped_below_top_moves": 0,
+        "operations_checked": 7
+      },
+      "entry_0_05mm": {
+        "ok": false,
+        "endmill_axial_contacts": 7,
+        "rapids_into_stock": 0,
+        "unmapped_below_top_moves": 0,
+        "operations_checked": 7
+      },
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T08:30:06Z",
+      "model": "opencode/seaglass-alpha-free",
+      "slug": "opencode_seaglass-alpha-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 722.28,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 93,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 524675,
+        "output": 9437,
+        "reasoning": 23445,
+        "cache_read": 10006016,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 135,
+      "mcp_tool_errors": 5,
+      "distinct_tools": 31,
+      "verify_calls": 13,
+      "post_calls": 2,
+      "posted_nc": true,
+      "nc_bytes": 17493,
+      "nc_sha256": "ba7146c3aeb69e35117b0ea03713b8b8b83c1ae534448aa77c7ca7ac2e74e2b1",
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "default_demo_bracket_tools",
+      "score": {
+        "surface_within_tol_pct": 66.25,
+        "surface_within_tol_pct_excl_expected": 66.39,
+        "excess_area_pct": 33.75,
+        "gouge_area_pct": 0.0,
+        "excess_cm3": 47.548,
+        "gouge_cm3": 0.0,
+        "cycle_time_min": 1.6,
+        "parse_warnings": 0,
+        "skipped_ops": [],
+        "feature_residuals": {
+          "hole_wall": {
+            "within_pct": 0.0,
+            "excess_cm3": 28.4409,
+            "gouge_cm3": 0.0
+          },
+          "outer_wall": {
+            "within_pct": 2.76,
+            "excess_cm3": 15.8716,
+            "gouge_cm3": 0.0
+          },
+          "pocket_or_slot_wall": {
+            "within_pct": 88.37,
+            "excess_cm3": 2.5151,
+            "gouge_cm3": 0.0
+          },
+          "blind_hole_floor": {
+            "within_pct": 0.0,
+            "excess_cm3": 0.3927,
+            "gouge_cm3": 0.0
+          },
+          "top_chamfer": {
+            "within_pct": 6.86,
+            "excess_cm3": 0.2429,
+            "gouge_cm3": 0.0
+          },
+          "pocket_or_slot_floor": {
+            "within_pct": 98.99,
+            "excess_cm3": 0.0846,
+            "gouge_cm3": 0.0
+          },
+          "bottom_face": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.0
+          },
+          "top_face": {
+            "within_pct": 100.0,
+            "excess_cm3": 0.0,
+            "gouge_cm3": 0.0
+          }
+        }
+      },
+      "entry_0_1mm": {
+        "ok": false,
+        "endmill_axial_contacts": 4,
+        "rapids_into_stock": 0,
+        "unmapped_below_top_moves": 0,
+        "operations_checked": 3
+      },
+      "entry_0_05mm": {
+        "ok": false,
+        "endmill_axial_contacts": 4,
+        "rapids_into_stock": 0,
+        "unmapped_below_top_moves": 0,
+        "operations_checked": 3
+      },
+      "errors": [
+        "Streaming response failed: [500] litellm.APIConnectionError: APIConnectionError: OpenAIException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+      ]
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T08:33:21Z",
+      "model": "bolt/nemotron-3.5-bolt-e4b",
+      "slug": "bolt_nemotron-3.5-bolt-e4b",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 193.55,
+      "returncode": 0,
+      "timed_out": false,
+      "turns": 18,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 20812,
+        "output": 3167,
+        "reasoning": 0,
+        "cache_read": 325060,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 13,
+      "mcp_tool_errors": 2,
+      "distinct_tools": 10,
+      "verify_calls": 1,
+      "post_calls": 0,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T07:28:39Z",
+      "model": "opencode/nemotron-3.5-super-vl-free",
+      "slug": "opencode_nemotron-3.5-super-vl-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 722.29,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 6,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 20261,
+        "output": 717,
+        "reasoning": 688,
+        "cache_read": 56368,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 3,
+      "mcp_tool_errors": 0,
+      "distinct_tools": 6,
+      "verify_calls": 0,
+      "post_calls": 0,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": true,
+      "camproj_operations_count": 7,
+      "camproj_operations": [
+        {
+          "name": "Face1",
+          "order": 0,
+          "tool": "FM-5000-3FL",
+          "type": "face"
+        },
+        {
+          "name": "2D Pocket1",
+          "order": 1,
+          "tool": "EM-0600-4FL",
+          "type": "pocket"
+        },
+        {
+          "name": "Slot1",
+          "order": 2,
+          "tool": "EM-0600-4FL",
+          "type": "slot"
+        },
+        {
+          "name": "2D Contour1",
+          "order": 3,
+          "tool": "EM-1000-4FL",
+          "type": "contour"
+        },
+        {
+          "name": "2D Chamfer1",
+          "order": 4,
+          "tool": "CM-1000-90",
+          "type": "chamfer2_d"
+        },
+        {
+          "name": "Drill1",
+          "order": 5,
+          "tool": "DR-0660",
+          "type": "drill"
+        },
+        {
+          "name": "Drill2",
+          "order": 6,
+          "tool": "DR-0500",
+          "type": "drill"
+        }
+      ],
+      "tool_map_source": "camproj",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T07:40:43Z",
+      "model": "opencode/iceman-free",
+      "slug": "opencode_iceman-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 722.69,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 15,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 132906,
+        "output": 4094,
+        "reasoning": 5458,
+        "cache_read": 841728,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 42,
+      "mcp_tool_errors": 1,
+      "distinct_tools": 20,
+      "verify_calls": 0,
+      "post_calls": 2,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T08:17:40Z",
+      "model": "opencode/subq-savant-1.4-free",
+      "slug": "opencode_subq-savant-1.4-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 723.21,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 31,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 78849,
+        "output": 4578,
+        "reasoning": 15888,
+        "cache_read": 1475712,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 44,
+      "mcp_tool_errors": 3,
+      "distinct_tools": 17,
+      "verify_calls": 0,
+      "post_calls": 0,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T07:16:15Z",
+      "model": "opencode/big-pickle",
+      "slug": "opencode_big-pickle",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 723.7,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 26,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 72344,
+        "output": 3818,
+        "reasoning": 7701,
+        "cache_read": 1033856,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 43,
+      "mcp_tool_errors": 1,
+      "distinct_tools": 17,
+      "verify_calls": 0,
+      "post_calls": 0,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T08:05:04Z",
+      "model": "opencode/flint-40b-free",
+      "slug": "opencode_flint-40b-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 726.02,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 21,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 336377,
+        "output": 31897,
+        "reasoning": 0,
+        "cache_read": 2307328,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 23,
+      "mcp_tool_errors": 1,
+      "distinct_tools": 17,
+      "verify_calls": 1,
+      "post_calls": 2,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    },
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T07:52:54Z",
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "slug": "opencode_nemotron-3.5-lightning-free",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/demo_bracket/demo_bracket.step",
+      "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+      "prompt_file": "harnesses/agent_mcp_prompt.md",
+      "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+      "wall_s": 728.07,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 81,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 171535,
+        "output": 30451,
+        "reasoning": 23631,
+        "cache_read": 5814336,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 171,
+      "mcp_tool_errors": 3,
+      "distinct_tools": 15,
+      "verify_calls": 4,
+      "post_calls": 4,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    }
+  ]
+}

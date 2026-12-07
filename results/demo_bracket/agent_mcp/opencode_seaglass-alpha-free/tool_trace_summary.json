@@ -1,0 +1,311 @@
+{
+  "turns": 93,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 524675,
+    "output": 9437,
+    "reasoning": 23445,
+    "cache_read": 10006016,
+    "cache_write": 0
+  },
+  "total_tool_calls": 93,
+  "mcp_tool_calls": 135,
+  "mcp_tool_errors": 5,
+  "distinct_tools": 31,
+  "verify_calls": 13,
+  "post_calls": 2,
+  "tool_counts": {
+    "execute": 87,
+    "camcraft.generate": 19,
+    "camcraft.get_job": 18,
+    "camcraft.verify": 13,
+    "camcraft.render_stock": 11,
+    "camcraft.list_features": 10,
+    "camcraft.add_operation": 7,
+    "camcraft.edit_tool": 7,
+    "camcraft.add_tool": 6,
+    "camcraft.delete_operation": 6,
+    "camcraft.set_operation_geometry": 6,
+    "camcraft.undo": 6,
+    "read": 4,
+    "camcraft.edit_operation": 3,
+    "camcraft.get_operation_geometry": 3,
+    "camcraft.add_hole_pattern": 2,
+    "camcraft.detect_pockets": 2,
+    "camcraft.list_operation_types": 2,
+    "camcraft.post": 2,
+    "camcraft.set_tool_number": 2,
+    "grep": 2,
+    "camcraft.add_setup": 1,
+    "camcraft.fit_stock": 1,
+    "camcraft.import_model": 1,
+    "camcraft.list_tool_catalog": 1,
+    "camcraft.reorder_operation": 1,
+    "camcraft.set_stock": 1,
+    "camcraft.set_stock_material": 1,
+    "camcraft.set_units": 1,
+    "camcraft.set_wcs": 1,
+    "camcraft.set_work_material": 1
+  },
+  "last_verify_preview": "{\n  \"findings\": [],\n  \"gate\": {\n    \"ok\": true,\n    \"problems\": []\n  },\n  \"held_by\": [],\n  \"ok\": true,\n  \"operations\": [\n    {\n      \"key\": \"01 Face\",\n      \"kind\": \"Face\",\n      \"name\": \"01 Face\",\n      \"setup\": \"Setup1\",\n      \"status\": \"ok\",\n      \"warnings\": []\n    },\n    {\n      \"key\": \"02 Closed Pocket\",\n      \"kind\": \"2D Pocket\",\n      \"name\": \"02 Closed Pocket\",\n      \"setup\": \"Setup1\",\n      \"status\": \"ok\",\n      \"warnings\": []\n    },\n    {\n      \"key\": \"03 Open Slot\",\n      \"kind\": \"2D Pocket\",\n      \"name\": \"03 Open Slot\",\n      \"notes\": [\n        \"entry: the widened disc fits nowhere at this level - the helix stands down to a ramp along the first cut\"\n      ],\n      \"setup\": \"Setup1\",\n      \"status\": \"ok\",\n      \"warnings\": []\n    },\n    {\n      \"key\": \"04 Outer Profile\",\n      \"kind\": \"2D Contour\",\n      \"name\": \"04 Outer Profile\",\n      \"notes\": [\n        \"entry: the helix needs bounded air only a bore (Side::Inside) has - ramp along the lead-in and the ring instead\"\n      ],\n      \"setup\": \"Setup1\",\n      \"status\": \"ok\",\n      \"warnings\": []\n    },\n    {\n      \"key\": \"05 Four Through Holes\",\n      \"kind\": \"Drill\",\n      \"name\": \"05 Four Through Holes\",\n      \"notes\":",
+  "errors": [
+    "Streaming response failed: [500] litellm.APIConnectionError: APIConnectionError: OpenAIException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+  ],
+  "final_text": "",
+  "first_30_events": [
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "SyntaxError: Syntax 'ImportExpression' is not supported. This is a restricted JavaScript-like language. Supported: plain and async functions, data literals, destructuring, standard control flow, await and Promise, and built-ins such as Arra"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory ., entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3\",\r\n5:   \"source\": \"ku"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.import_model\",\n      \"description\": \"Import a mesh model (STL, STEP or OBJ) through the app's importers. A name already used by a model updates that model. A STEP model too large to import "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  \"tools.camcraft.activate_setup\",\n  \"tools.camcraft.add_accessory\",\n  \"tools.camcraft.add_builtin_vise\",\n  \"tools.camcraft.add_fixture\",\n  \"tools.camcraft.add_fixture_plate\",\n  \"tools.camcraft.add_hole_pattern\",\n  \"tools.camcraft.add_mod"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  {\n    \"path\": \"tools.camcraft.set_stock\",\n    \"description\": \"Set the active setup's stock: a box, a cylinder, or a copy of a model, through the undoable SetStock. Optional axis (z, x or y) or angles_deg {yaw, pitch, roll} turns it; the"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"kinds\": [\n    {\n      \"fields\": [\n        {\n          \"default\": null,\n          \"name\": \"blend_radius\",\n          \"optional\": true,\n          \"type\": \"number\"\n        },\n        {\n          \"default\": null,\n          \"name\": \"blend_tu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"kinds\": [\n    {\n      \"fields\": [\n        {\n          \"default\": null,\n          \"name\": \"bottom_z\",\n          \"optional\": true,\n          \"type\": \"any\"\n        },\n        {\n          \"default\": null,\n          \"name\": \"break_through\","
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n    \"definition_omitted\": false,\n    \"path\": null\n  },\n  \"models\": [],\n  \"note\": \"Summary: operation params list only the fields changed "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_setup",
+        "set_stock",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"model_reference\": null,\n  \"name\": \"Setup1\",\n  \"part_in_spindle\": null,\n  \"post\": null,\n  \"post_offer\": null,\n  \"posts_with\": \"Fanuc (built-in)\",\n  \"router_options\": [\n    \"sheet_job\",\n    \"corner_relief\"\n  ],\n  \"sheet_job\": null,\n  \"st"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.fit_stock\",\n      \"description\": \"Fit the active setup's stock to its part models, as the Stock page's Fit to Models does: a box (`shape` \\\"box\\\", the default) or a Z cylinder snug about th"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"facets\": 11402,\n  \"model\": \"demo_bracket\",\n  \"notes\": [\n    \"length unit: mm (stated by the file)\"\n  ]\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "Invalid arguments for tool \"camcraft_list_features\":\n- model: Missing key\n\nArguments provided:\n{}\n\nUpdate the arguments and call the tool again."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.list_features\",\n      \"description\": \"List pickable model, fixture or DXF features in world coordinates; open-chain Left/Right looks from drawn_start to drawn_end, flipped by Reverse; start"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"chains\": [\n    {\n      \"closed\": false,\n      \"edges\": 1,\n      \"id\": \"chain:0x01505e4b453a316e\",\n      \"length\": 25,\n      \"name\": \"Edge 46 of 'demo_bracket'\"\n    },\n    {\n      \"closed\": false,\n      \"edges\": 1,\n      \"id\": \"chain:0x"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"bounds\": {\n    \"max\": [\n      120,\n      44,\n      20\n    ],\n    \"min\": [\n      95,\n      44,\n      20\n    ]\n  },\n  \"closed\": false,\n  \"edges\": 1,\n  \"end\": [\n    95,\n    44,\n    20\n  ],\n  \"id\": \"chain:0x01505e4b453a316e\",\n  \"length\": 2"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"total\": 50,\n  \"top_count\": 26,\n  \"top\": [\n    {\n      \"id\": \"chain:0x01505e4b453a316e\",\n      \"closed\": false,\n      \"edges\": 1,\n      \"len\": 25,\n      \"min\": [\n        95,\n        44,\n        20\n      ],\n      \"max\": [\n        120,\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"tools\": [\n    {\n      \"definition\": {\n        \"corner_r\": 0,\n        \"diameter\": 2,\n        \"feed\": 600,\n        \"flute_len\": 6,\n        \"flutes\": 2,\n        \"holder_d\": 44,\n        \"holder_len\": 35,\n        \"kind\": \"end_mill\",\n       "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.set_tool_number\",\n      \"description\": \"Give a document tool its controller number (the T.. / H.. a post writes, which must match the machine's tool table). Returns the tool's own number an"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"holder\": null,\n  \"holder_from\": null,\n  \"note\": null,\n  \"number\": 1,\n  \"posts_as\": 1,\n  \"tool\": \"T1\",\n  \"warning\": null\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"definition\": {\n    \"corner_r\": 0,\n    \"diameter\": 10,\n    \"feed\": 3000,\n    \"flute_len\": 22,\n    \"flutes\": 4,\n    \"holder_d\": 44,\n    \"holder_len\": 35,\n    \"kind\": \"end_mill\",\n    \"material_group\": \"aluminum\",\n    \"nose_radius\": 0,\n   "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.edit_tool\",\n      \"description\": \"Edit a document tool: \\\"patch\\\" is a partial tool definition (the shape add_tool's definition and get_job show, JSON merge patch - null removes an optional"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "fit_stock"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"stock\": {\n    \"box\": {\n      \"dx\": 124,\n      \"dy\": 84,\n      \"dz\": 21\n    }\n  }\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"stock\": {\n    \"box\": {\n      \"dx\": 124,\n      \"dy\": 84,\n      \"dz\": 21\n    }\n  },\n  \"stock_bounds\": {\n    \"max\": [\n      122,\n      82,\n      21\n    ],\n    \"min\": [\n      -2,\n      -2,\n      0\n    ]\n  },\n  \"model\": {\n    \"bounds\": {\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_wcs",
+        "set_units"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "set_units: invalid parameters: the document is already in Millimeters"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"entity\": \"G54\",\n  \"flip\": {\n    \"x\": false,\n    \"y\": false,\n    \"z\": false\n  },\n  \"index\": 1,\n  \"label\": \"WCS (G54)\",\n  \"name\": \"G54\",\n  \"origin\": [\n    0,\n    0,\n    0\n  ],\n  \"placed\": true,\n  \"rotation\": [\n    0,\n    0,\n    0,\n    1\n"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_work_material",
+        "set_stock_material"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "ok"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"work_material\": \"aluminium_6061\",\n  \"stock_material\": {\n    \"box\": {\n      \"dx\": 124,\n      \"dy\": 84,\n      \"dz\": 21\n    }\n  },\n  \"material_hints\": [\n    \"box\"\n  ]\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "\"flute_len\":22,\"flutes\":4,\"holder_d\":44,\"holder_len\":35,\"kind\":\"end_mill\",\"material_group\":\"aluminum\",\"nose_radius\":0,\"pitch\":0,\"rpm\":5800,\"shank_d\":10,\"shank_len\":40,\"tip_angle\":0,\"tool_material\":\"carbide\",\"width\":0},\"holder\":null,\"name\":\""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  [\n    \"model_reference\",\n    \"\"\n  ],\n  [\n    \"name\",\n    \"Setup1\"\n  ],\n  [\n    \"part_in_spindle\",\n    \"\"\n  ],\n  [\n    \"post\",\n    \"\"\n  ],\n  [\n    \"post_offer\",\n    \"\"\n  ],\n  [\n    \"posts_with\",\n    \"Fanuc (built-in)\"\n  ],\n  [\n    \"route"
+    }
+  ]
+}

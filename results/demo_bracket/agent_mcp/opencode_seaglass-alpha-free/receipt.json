@@ -1,0 +1,106 @@
+{
+  "schema": "cam-mcp-benchmark.agent-run.v1",
+  "timestamp_utc": "2026-12-07T08:30:06Z",
+  "model": "opencode/seaglass-alpha-free",
+  "slug": "opencode_seaglass-alpha-free",
+  "camcraft_cli_version": "0.29.0-fork-34c077d19",
+  "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+  "step_file": "parts/demo_bracket/demo_bracket.step",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "prompt_file": "harnesses/agent_mcp_prompt.md",
+  "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+  "wall_s": 722.28,
+  "returncode": -9,
+  "timed_out": true,
+  "turns": 93,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 524675,
+    "output": 9437,
+    "reasoning": 23445,
+    "cache_read": 10006016,
+    "cache_write": 0
+  },
+  "mcp_tool_calls": 135,
+  "mcp_tool_errors": 5,
+  "distinct_tools": 31,
+  "verify_calls": 13,
+  "post_calls": 2,
+  "posted_nc": true,
+  "nc_bytes": 17493,
+  "nc_sha256": "ba7146c3aeb69e35117b0ea03713b8b8b83c1ae534448aa77c7ca7ac2e74e2b1",
+  "saved_camproj": false,
+  "camproj_operations_count": 0,
+  "camproj_operations": [],
+  "tool_map_source": "default_demo_bracket_tools",
+  "score": {
+    "surface_within_tol_pct": 66.25,
+    "surface_within_tol_pct_excl_expected": 66.39,
+    "excess_area_pct": 33.75,
+    "gouge_area_pct": 0.0,
+    "excess_cm3": 47.548,
+    "gouge_cm3": 0.0,
+    "cycle_time_min": 1.6,
+    "parse_warnings": 0,
+    "skipped_ops": [],
+    "feature_residuals": {
+      "hole_wall": {
+        "within_pct": 0.0,
+        "excess_cm3": 28.4409,
+        "gouge_cm3": 0.0
+      },
+      "outer_wall": {
+        "within_pct": 2.76,
+        "excess_cm3": 15.8716,
+        "gouge_cm3": 0.0
+      },
+      "pocket_or_slot_wall": {
+        "within_pct": 88.37,
+        "excess_cm3": 2.5151,
+        "gouge_cm3": 0.0
+      },
+      "blind_hole_floor": {
+        "within_pct": 0.0,
+        "excess_cm3": 0.3927,
+        "gouge_cm3": 0.0
+      },
+      "top_chamfer": {
+        "within_pct": 6.86,
+        "excess_cm3": 0.2429,
+        "gouge_cm3": 0.0
+      },
+      "pocket_or_slot_floor": {
+        "within_pct": 98.99,
+        "excess_cm3": 0.0846,
+        "gouge_cm3": 0.0
+      },
+      "bottom_face": {
+        "within_pct": 100.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0
+      },
+      "top_face": {
+        "within_pct": 100.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0
+      }
+    }
+  },
+  "entry_0_1mm": {
+    "ok": false,
+    "endmill_axial_contacts": 4,
+    "rapids_into_stock": 0,
+    "unmapped_below_top_moves": 0,
+    "operations_checked": 3
+  },
+  "entry_0_05mm": {
+    "ok": false,
+    "endmill_axial_contacts": 4,
+    "rapids_into_stock": 0,
+    "unmapped_below_top_moves": 0,
+    "operations_checked": 3
+  },
+  "errors": [
+    "Streaming response failed: [500] litellm.APIConnectionError: APIConnectionError: OpenAIException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+  ]
+}

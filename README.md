@@ -82,21 +82,35 @@ Moving beyond one bracket, our December 4–7 lab sprint focused on two practica
 
 ---
 
-## 3. AI Model Comparisons: Local 4B vs. Frontier Models
+## 3. AI Model Comparisons: Live 10-Model CamCraft MCP Leaderboard & Lab Benchmarks
 
-We evaluated small local models (`nemotron-3.5-bolt-e4b` running locally in ~8 GB VRAM, `inkling-2-mini`), open-weight models (`DeepSeek V4 Flash`, `Qwen 3.6 35B`), and frontier models (`Claude Opus 5.5`, `ERNIE`, `GPT-6 Luna`) across structured CAM pipelines and blind end-to-end programming.
+We ran **10 live models** (`9` free models via OpenCode at `$0.00` spend + local 4B `Bolt E4B`) directly against our pinned headless **CamCraft 0.29 MCP server** on `demo_bracket.step` — isolated with no bash and no file-write tools, 12-minute cap, and independent 600k-point B-rep + ordered stock-entry scoring.
+
+![Live 10-model autonomous CamCraft 0.29 MCP leaderboard](assets/charts/live_agent_mcp_leaderboard.png)
+
+### Live Autonomous CamCraft MCP Highlights (`demo_bracket.step`, `$0.00` Cost)
+
+| Model | Outcome | Surface `±0.1 mm` | Gouge | Cycle Time | Entry Replay (`0.05 mm`) | Wall Time |
+|---|---|---:|---:|---:|---|---:|
+| **`opencode/deepseek-v4.1-flash-free`** | **Posted (9 ops)** | **`99.47%`** (`99.61%` excl. cones) | `0.00%` | `6.96 min` | `0` rapids · `7` axial plunges | `573 s` |
+| **`opencode/hy4-flash-free`** | **Posted (7 ops)** | **`99.35%`** (`99.48%` excl. cones) | `0.00%` | `7.06 min` | `0` rapids · `7` axial plunges | **`322 s`** |
+| **`opencode/seaglass-alpha-free`** | Partial NC (3 ops) | `66.25%` | `0.00%` | `1.60 min` | `0` rapids · `4` axial plunges | `722 s` |
+| **`opencode/flint-40b-free`** | **Blocked by `verify`** | — | — | — | CamCraft caught `OuterProfile` gouge (move 24) | `726 s` |
+| **`opencode/nemotron-3.5-super-vl-free`** | Saved 7-op `.camproj` | — | — | — | Timed out on latency before `verify`/`post` | `722 s` |
+| `lightning` / `iceman` / `subq-savant` / `big-pickle` | Timeout (0 posted) | — | — | — | Setup loop (`post_gate` refused) or 12m API cap | `723–728 s` |
+| **`bolt/nemotron-3.5-bolt-e4b`** (4B local) | Ungrounded claim | — | — | — | Claimed verified & done with 0 posted NC | `194 s` |
+
+- **Two free models matched hand-written CAM accuracy autonomously:** `DeepSeek V4.1 Flash` (`99.47%`, `0.319 cm³` excess) and `HY4 Flash` (`99.35%`, `5.4 min`) cut all 3 modeled chamfers to `100.00%` with `0.00%` gouge at `$0.00` cost.
+- **The automatic-transmission safety rails held:** Zero gouging NC programs escaped CamCraft's `verify` gate (`Flint 40B`'s contour gouge was blocked before posting). Yet independent `0.05 mm` ordered entry replay still caught `7` small axial stepdowns (`0.045–0.12 mm³`) in both top runs — proving layered verification beats any single check.
+
+→ Full 10-model leaderboard, posted NC files, scores & traces: [`results/demo_bracket/agent_mcp/README.md`](results/demo_bracket/agent_mcp/README.md)
+
+### Broader Lab Model Comparisons (Structured Pipelines vs. Multi-Part Blind CAM)
 
 ![AI model comparison across structured pipelines and blind autonomous CAM](assets/charts/ai_model_comparison.png)
 
-### What the Data Actually Says
-1. **On structured shop & CAM pipelines, a 4B local model already matches `35B+` and frontier models:**
-   - **63-pack shop process sheets:** `Bolt E4B` (local 4B, thinking ON) hit **`61/63` (96.8%)**, tying `ERNIE` (`61/63`) and matching `GPT-6 Luna` (`60/63`, 2 packs unpassable on source data).
-   - **3-part MillBill surface match:** `Inkling 2 Mini` (`98.7%`), `DeepSeek V4 Flash` (`98.6%`), `Bolt E4B` (`98.6%`), and `Qwen 3.6 35B` (`98.5%`) all landed within `0.2 pp` of each other.
-   - **Test-time thinking matters hugely on small models:** Enabling thinking on `Bolt E4B` lifted 107-question machining Q&A from **`81.8%`** (`87.5/107`) to **`95.8%`** (`102.5/107`).
-2. **On blind end-to-end CAM (`STEP + Print → Posted NC`), harness fixes just exposed the real frontier:**
-   - **Frontier (`Claude Opus 5.5` on Mastercam MCP):** Autonomously posted `3/3` held-out parts (`12 min`, `$5.01`, `0` tool errors by round 6), self-repaired 4 post errors, and scored **`100.00%` surface within tolerance with `0` gouges** on its first scored pass.
-   - **Local 4B (`Bolt E4B` on CamCraft & Mastercam MCP):** After fixing harness infrastructure (grammar-constrained tool calls, Clipper2 edge curves, pinned assets), Bolt climbed from `0/6` posted to **`3/3` posted in `11 min` with `0` harness faults** on CamCraft (Dec 7) and **`3/3` posted (`258` real tool calls)** on Mastercam.
-   - **Where 4B models still fail:** **`0/3` full-part passes on CamCraft** (e.g., ran a top face pass and skipped a `2.3 mm` pocket) and **`0/18` on the Mastercam dev panel** (`7` gouges — `5 of 7` on parts modeled sideways `Y-up`). Now that harness noise is zero, **3D spatial machining judgment** is cleanly isolated for training.
+1. **On structured shop & CAM pipelines, a 4B local model matches `35B+` and frontier models:** `Bolt E4B` (local 4B, ~8 GB VRAM) hit **`61/63` (96.8%)** on shop process sheets (tying `ERNIE` and matching `GPT-6 Luna`'s `60/63`), landed within `0.2 pp` of `DeepSeek V4 Flash`, `Inkling 2 Mini`, and `Qwen 3.6 35B` on 3-part MillBill scoring (`98.5%–98.7%`), and jumped from `81.8%` to **`95.8%`** on machining Q&A with thinking enabled.
+2. **On unguided multi-part blind CAM (`STEP + Print → Posted NC`), spatial 3D judgment is the frontier:** `Claude Opus 5.5` autonomously posted `3/3` held-out parts on Mastercam MCP (`12 min`, `$5.01`, `100.00%` surface / `0` gouges on its first scored pass), while local 4B `Bolt E4B` reached `3/3` clean posting with `0` harness faults (Dec 7) but `0/3` full-part passes (e.g., stopping after facing or misreading `Y-up` parts).
 
 → Full model tables & failure analysis: [`docs/model-comparisons.md`](docs/model-comparisons.md)
 
@@ -128,6 +142,11 @@ python harnesses/score_nc_millbill_exact.py \
   --setup results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/setup.json \
   --cache-dir out/brep-samples --out-dir out/camcraft-score
 
+# Benchmark any OpenCode model live against headless CamCraft 0.29 MCP
+python harnesses/run_opencode_camcraft_bench.py \
+  --camcraft-cli /path/to/camcraft-cli.exe \
+  --models opencode/deepseek-v4.1-flash-free opencode/hy4-flash-free
+
 # Regenerate the benchmark charts in assets/charts/
 python harnesses/render_benchmark_charts.py
 ```
@@ -155,7 +174,8 @@ For the matched outside-profile leads, FreeCAD wear-comp runs, and historical Ro
 
 | Path | What's Inside |
 |---|---|
-| [`docs/model-comparisons.md`](docs/model-comparisons.md) | Local 4B vs. 35B+ vs. frontier model results across MillBill, process sheets, and blind CAM. |
+| [`results/demo_bracket/agent_mcp/`](results/demo_bracket/agent_mcp/README.md) | **Live 10-model CamCraft 0.29 MCP leaderboard** — posted NC, scores, stock replays & traces (`$0` spend). |
+| [`docs/model-comparisons.md`](docs/model-comparisons.md) | Live 10-model MCP results + local 4B vs. 35B+ vs. frontier model evaluations across CAM workflows. |
 | [`docs/roadmap-and-weekend-findings.md`](docs/roadmap-and-weekend-findings.md) | Dec 4–7 strategy physics A/B, Mastercam SDK hardening, and next development priorities. |
 | [`results/demo_bracket/comparison.md`](results/demo_bracket/comparison.md) | Full cross-phase scoreboard: Dec 3 shop transfer, 12 inch posts, original tooling, and Round 1 per-feature residuals. |
 | [`results/demo_bracket/profile_leads_inch/`](results/demo_bracket/profile_leads_inch/README.md) | Matched standard-inch programs, native projects, lead overlays, and LinuxCNC wear-comp checks. |

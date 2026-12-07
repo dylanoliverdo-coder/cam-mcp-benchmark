@@ -1,0 +1,335 @@
+{
+  "turns": 43,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 117355,
+    "output": 5777,
+    "reasoning": 15009,
+    "cache_read": 3021824,
+    "cache_write": 0
+  },
+  "total_tool_calls": 45,
+  "mcp_tool_calls": 88,
+  "mcp_tool_errors": 4,
+  "distinct_tools": 28,
+  "verify_calls": 13,
+  "post_calls": 3,
+  "tool_counts": {
+    "execute": 41,
+    "camcraft.get_job": 14,
+    "camcraft.verify": 13,
+    "camcraft.generate": 12,
+    "camcraft.add_operation": 6,
+    "camcraft.list_features": 5,
+    "camcraft.list_operation_types": 4,
+    "read": 4,
+    "camcraft.detect_pockets": 3,
+    "camcraft.set_operation_geometry": 3,
+    "camcraft.set_wcs": 3,
+    "camcraft.add_hole_pattern": 2,
+    "camcraft.add_tool": 2,
+    "camcraft.delete_operation": 2,
+    "camcraft.edit_operation": 2,
+    "camcraft.edit_tool": 2,
+    "camcraft.get_operation_geometry": 2,
+    "camcraft.set_stock": 2,
+    "camcraft.set_tool_number": 2,
+    "camcraft.fit_stock": 1,
+    "camcraft.import_model": 1,
+    "camcraft.list_posts": 1,
+    "camcraft.list_tool_catalog": 1,
+    "camcraft.post": 1,
+    "camcraft.render_stock": 1,
+    "camcraft.save_project": 1,
+    "camcraft.select_post": 1,
+    "camcraft.set_work_material": 1
+  },
+  "last_verify_preview": "{\n \"p\": {\n  \"post\": \"Haas (built-in)\",\n  \"previous\": \"Fanuc (built-in)\"\n },\n \"g\": {\n  \"generated\": []\n },\n \"v\": {\n  \"findings\": [],\n  \"gate\": {\n   \"ok\": true,\n   \"problems\": []\n  },\n  \"held_by\": [],\n  \"ok\": true,\n  \"operations\": [\n   {\n    \"key\": \"OP1_Face_Top\",\n    \"kind\": \"Face\",\n    \"name\": \"OP1_Face_Top\",\n    \"setup\": null,\n    \"status\": \"ok\",\n    \"warnings\": []\n   },\n   {\n    \"key\": \"OP2_Pocket_R5\",\n    \"kind\": \"2D Pocket\",\n    \"name\": \"OP2_Pocket_R5\",\n    \"setup\": null,\n    \"status\": \"ok\",\n    \"warnings\": []\n   },\n   {\n    \"key\": \"OP3_Open_Slot\",\n    \"kind\": \"2D Pocket\",\n    \"name\": \"OP3_Open_Slot\",\n    \"notes\": [\n     \"entry: the widened disc fits nowhere at this level - the helix stands down to a ramp along the first cut\"\n    ],\n    \"setup\": null,\n    \"status\": \"ok\",\n    \"warnings\": []\n   },\n   {\n    \"key\": \"OP4_Drill_Through_66\",\n    \"kind\": \"Drill\",\n    \"name\": \"OP4_Drill_Through_66\",\n    \"notes\": [\n     \"through holes run 2.983 mm past the part bottom (Break-through 1.000 mm from the full diameter, plus the 1.983 mm drill point), the deepest to Z-2.983\",\n     \"Break-through below stock: the through hole at (10.000, 10.000) runs to Z-2.983, 2.983 mm under the stock bottom",
+  "errors": [],
+  "final_text": "Done. Programmed, verified, saved, and posted successfully.\n\n**Operations created**\n| Op | Feature | Tool | Kind |\n|---|---|---|---|\n| OP1_Face_Top | Top face Z20 | T1 \u00d850 face mill | Face |\n| OP2_Pocket_R5 | 50\u00d730 R5 pocket, floor Z12 | T3 \u00d86 EM | 2D Pocket (helical entry) |\n| OP3_Open_Slot | 25\u00d78 open slot, floor Z14 | T3 \u00d86 EM | 2D Pocket (ramp in from open end) |\n| OP4_Drill_Through_66 | 4\u00d7 \u00d86.6 through Z0 | T4 \u00d86.6 drill | Drill |\n| OP5_Drill_Blind_50 | 2\u00d7 \u00d85 blind to Z8 | T5 \u00d85 drill | Drill |\n| OP6_Outer_Profile | 120\u00d780 profile to Z0 | T2 \u00d810 EM | 2D Contour (ramp lead-in) |\n| OP7_Top_Chamfers | 3\u00d7 1 mm \u00d7 45\u00b0 bevels | T7 \u00d810 90\u00b0 chamfer | 2D Chamfer |\n\n**Final verify:** `ok: true` \u2014 all 7 operations fresh/current, 0 findings, post gate clean, no gouges, no shank/holder collisions, no axial plunges.\n\n**Issues fixed during programming**\n- Stock box needed per-side fitting (`fit_stock` with sides `[2,2,2,2,0,1]`) to land exactly at `[-2,-2,0]\u2026[122,82,21]` with G54 at the part corner.\n- Straight Slot op gouged the sharp closed end near the \u00d85 hole \u2192 replaced with a model-based pocket following the exact open-slot boundary; entry ramps in from the open side.\n- \u00d86.6 drills were refused (20 mm flute insufficient from stock top Z21 plus drill point) \u2192 T4 flute length increased to 30 mm.\n- Outer contour was rejected until perimeter chains were re-ordered into a continuous ring; helical entry automatically converted to a ramp lead-in (still no plunge).\n- Minor unavoidable rest ",
+  "first_30_events": [
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "noop"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43a056734f9c"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.activate_setup :: Make a declared setup the active one: where new operations, stock and WCS edits go.\ntools.camcraft.add_accessory :: Place a built-in workholding accessory as a fixture of a setup (the active one by default):"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.set_fixture_plate :: Change a placed built-in plate's figures (dimensions, thread, dowels, counterbore). The mesh is regenerated and every fixture on it is re-placed at its named location (refused if a location is gone, a fix"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "import_model: tools.camcraft.import_model({\n  /**\n   * STEP facet budget: the most triangles a STEP model may be meshed into (default 30000000). Raise it to import a large model at full detail; STEP files only.\n   * @integer @minimum 1000 @"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "list_tool_catalog",
+        "list_posts",
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"job\": {\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n   \"definition_omitted\": false,\n   \"path\": null\n  },\n  \"models\": [],\n  \"note\": \"Summary: operation params list only the fields "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\"kinds\",\"note\"]"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "face | Face | Mill2D | tools:\ncontour | 2D Contour | Mill2D | tools:\npocket | 2D Pocket | Mill2D | tools:\nslot | Slot | Mill2D | tools:\ntrace | Trace | Mill2D | tools:\nadaptive2_d | 2D Adaptive | Mill2D | tools:\noffset2_d | 2D Offset | Mill"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"face\": {\n  \"kinds\": [\n   {\n    \"fields\": [\n     {\n      \"default\": null,\n      \"name\": \"blend_radius\",\n      \"optional\": true,\n      \"type\": \"number\"\n     },\n     {\n      \"default\": null,\n      \"name\": \"blend_turns\",\n      \"optional\": t"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model",
+        "set_work_material",
+        "set_stock",
+        "set_wcs",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"import\": {\n  \"facet_budget\": 6000000,\n  \"facets\": 11402,\n  \"model\": \"demo_bracket\",\n  \"notes\": [\n   \"length unit: mm (stated by the file)\"\n  ]\n },\n \"material\": {\n  \"work_material\": \"aluminium_6061\"\n },\n \"stock\": {\n  \"angles_deg\": [\n   0"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_wcs",
+        "set_stock",
+        "set_wcs",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"a\": {\n  \"index\": 1,\n  \"label\": \"WCS (G54)\",\n  \"name\": \"G54\",\n  \"origin\": [\n   60,\n   40,\n   0\n  ],\n  \"rotation\": [\n   0,\n   0,\n   0,\n   1\n  ],\n  \"setup\": null,\n  \"word\": \"G54\"\n },\n \"b\": {\n  \"angles_deg\": [\n   0,\n   0,\n   0\n  ],\n  \"axis\""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"setups\": [\n  {\n   \"model_reference\": {\n    \"kind\": \"solid\",\n    \"solid\": true\n   },\n   \"name\": null,\n   \"part_in_spindle\": null,\n   \"post\": null,\n   \"post_offer\": null,\n   \"posts_with\": \"Fanuc (built-in)\",\n   \"router_options\": [\n    \"sh"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.fit_stock({\n  /** Allowance in mm on every side (default 2). */\n  margin?: number,\n  /** The stock shape to fit (default box). */\n  shape?: \"box\" | \"cylinder\",\n  /** Per-side allowances in mm: [-X, +X, -Y, +Y, -Z, +Z]; a box "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "fit_stock",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"a\": {\n  \"stock\": {\n   \"box\": {\n    \"dx\": 124,\n    \"dy\": 84,\n    \"dz\": 21\n   }\n  }\n },\n \"stock\": {\n  \"max\": [\n   122,\n   82,\n   21\n  ],\n  \"min\": [\n   -2,\n   -2,\n   0\n  ]\n },\n \"wcs\": [\n  0,\n  0,\n  0\n ]\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool",
+        "set_tool_number",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "set_tool_number: invalid parameters: 'T1_Face50' already has that tool number"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n {\n  \"definition\": {\n   \"corner_r\": 0,\n   \"diameter\": 50,\n   \"feed\": 2500,\n   \"flute_len\": 10,\n   \"flutes\": 6,\n   \"holder_d\": 44,\n   \"holder_len\": 35,\n   \"kind\": \"end_mill\",\n   \"material_group\": \"aluminum\",\n   \"nose_radius\": 0,\n   \"pitch\""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool",
+        "get_job",
+        "set_tool_number",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"out\": [\n  {\n   \"name\": \"T2_EM10\",\n   \"add\": {\n    \"holder\": null,\n    \"holder_from\": null,\n    \"note\": null,\n    \"number\": 2,\n    \"posts_as\": 2,\n    \"tool\": \"T2_EM10\",\n    \"warning\": null\n   },\n   \"num\": {\n    \"skipped\": true\n   }\n  },\n"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "detect_pockets",
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"pockets\": {\n  \"count\": 4,\n  \"features\": [\n   {\n    \"area\": 19.603222395016004,\n    \"boundary\": [\n     [\n      27.458263421041433,\n      40.45490763103036\n     ],\n     [\n      27.403497395467582,\n      40.68789553711343\n     ],\n     [\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"longChains\": [\n  {\n   \"id\": \"chain:0x104669cc618fe71b\",\n   \"name\": \"Edge 35 of 'demo_bracket'\",\n   \"length\": 119,\n   \"closed\": false,\n   \"edges\": 1\n  },\n  {\n   \"id\": \"chain:0x5b7b938dcf233fd7\",\n   \"name\": \"Edge 38 of 'demo_bracket'\",\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"firstChain\": [\n  {\n   \"bounds\": {\n    \"max\": [\n     120,\n     44,\n     20\n    ],\n    \"min\": [\n     95,\n     44,\n     20\n    ]\n   },\n   \"closed\": false,\n   \"edges\": 1,\n   \"end\": [\n    95,\n    44,\n    20\n   ],\n   \"id\": \"chain:0x01505e4b45"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Edge 46 of 'demo_bracket' chain:0x01505e4b453a316e len=25.00 z=20-20 xy=95,44-120,44\nEdge 33 of 'demo_bracket' chain:0x051471c57f3914ab len=1.73 z=19-20 xy=0,79-1,80\nEdge 48 of 'demo_bracket' chain:0x090008bb4395131a len=20.73 z=20-20 xy=6."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Face 5 of 'demo_bracket' face:0x64a3757e3aa920c2 area=1520 normal=-1,0,0 z=0-19 xy=0,0-0,80\nFace 4 of 'demo_bracket' face:0x4a5c0347fa840f93 area=2280 normal=0,-1,0 z=0-19 xy=0,0-120,0\nFace 15 of 'demo_bracket' face:0x826ee17ec36ab377 area="
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation",
+        "generate",
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"a\": {\n  \"kind\": \"Face\",\n  \"operation\": \"OP1_Face_Top\",\n  \"status\": \"never\"\n },\n \"g\": {\n  \"generated\": [\n   {\n    \"key\": \"OP1_Face_Top\",\n    \"kind\": \"Face\",\n    \"name\": \"OP1_Face_Top\",\n    \"setup\": null,\n    \"status\": \"ok\"\n   }\n  ]\n },\n "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "detect_pockets",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"a\": {\n  \"count\": 4,\n  \"created\": {\n   \"feature\": 2,\n   \"kind\": \"2D Pocket\",\n   \"operation\": \"OP2_Pocket_R5\",\n   \"status\": \"never\"\n  },\n  \"features\": [\n   {\n    \"area\": 19.603222395016004,\n    \"boundary\": [\n     [\n      27.45826342104143"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n {\n  \"coolant\": \"flood\",\n  \"key\": \"OP1_Face_Top\",\n  \"kind\": \"Face\",\n  \"name\": \"OP1_Face_Top\",\n  \"params\": {\n   \"face\": {\n    \"cut_z\": {\n     \"offset\": 0,\n     \"reference\": \"top_of_model\"\n    },\n    \"feed\": 2500,\n    \"plunge_feed\": 500,\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "edit_operation",
+        "generate",
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"e\": {\n  \"operation\": \"OP2_Pocket_R5\",\n  \"params\": {\n   \"pocket\": {\n    \"bottom_z\": {\n     \"offset\": 0,\n     \"reference\": \"bottom_of_selection\"\n    },\n    \"clearance_z\": {\n     \"offset\": 25,\n     \"reference\": \"top_of_stock\"\n    },\n    \"c"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation",
+        "generate",
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "add_operation: bad params patch: data did not match any variant of untagged enum Repr"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n {\n  \"params\": {\n   \"a\": [\n    120,\n    40\n   ],\n   \"b\": [\n    95,\n    40\n   ],\n   \"width\": 8\n  },\n  \"ok\": {\n   \"kind\": \"Slot\",\n   \"operation\": \"TEST_0\",\n   \"status\": \"never\"\n  }\n },\n {\n  \"params\": {\n   \"a\": [\n    120,\n    40\n   ],\n   \"b\""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "delete_operation",
+        "add_operation",
+        "generate",
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"a\": {\n  \"kind\": \"Slot\",\n  \"operation\": \"OP3_Open_Slot\",\n  \"status\": \"never\"\n },\n \"g\": {\n  \"generated\": [\n   {\n    \"key\": \"OP3_Open_Slot\",\n    \"kind\": \"Slot\",\n    \"name\": \"OP3_Open_Slot\",\n    \"notes\": [\n     \"entry: the ramp's chord is b"
+    }
+  ]
+}

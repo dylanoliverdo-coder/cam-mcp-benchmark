@@ -1,0 +1,91 @@
+{
+  "turns": 6,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 20261,
+    "output": 717,
+    "reasoning": 688,
+    "cache_read": 56368,
+    "cache_write": 0
+  },
+  "total_tool_calls": 8,
+  "mcp_tool_calls": 3,
+  "mcp_tool_errors": 0,
+  "distinct_tools": 6,
+  "verify_calls": 0,
+  "post_calls": 0,
+  "tool_counts": {
+    "execute": 3,
+    "read": 3,
+    "camcraft.list_operation_types": 2,
+    "camcraft.get_job": 1,
+    "glob": 1,
+    "search": 1
+  },
+  "last_verify_preview": null,
+  "errors": [],
+  "final_text": "I now understand the operation types. Let me find the remaining camcraft tools for import, stock, tools, operations, and posting.",
+  "first_30_events": [
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "glob",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "<workspace>\\trace.jsonl\n<workspace>\\demo_bracket.step\n<workspace>\\opencode.json\n<workspace>\\runs\\"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>/spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>/demo_bracket.step, lines 1-80\n1: ISO-10303-21;\n2: HEADER;\n3: FILE_DESCRIPTION(('FreeCAD Model'),'2;1');\n4: FILE_NAME('Open CASCADE Shape Model','2026-11-27T16:23:11',('Free"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "ReferenceError: Cannot access 'tools' before initialization. (line 1, col 27)"
+    },
+    {
+      "tool": "search",
+      "camcraft_methods": [],
+      "status": "error",
+      "is_error": true,
+      "output_preview": "No tool named \"search\" is currently available. Please use a tool from the available tool list."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nGET_JOB: {\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n    \"definition\": null,\n    \"path\": null\n  },\n  \"models\": [],\n  \"operations\": [],\n  \"profiles\": [],\n  \"setups\": [\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\n=== KEY: face | LABEL: Face | SECTION: Mill2D | mounts_tool: true\n   fields: blend_radius?:number default=null, blend_turns?:boolean default=null, clearance_z:object default={\"offset\":25,\"reference\":\"top_of_stock\"}, climb:boolea"
+    }
+  ]
+}

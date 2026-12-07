@@ -1,0 +1,159 @@
+{
+  "schema": "cam-mcp-benchmark.agent-run.v1",
+  "timestamp_utc": "2026-12-07T07:04:18Z",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "slug": "opencode_deepseek-v4.1-flash-free",
+  "camcraft_cli_version": "0.29.0-fork-34c077d19",
+  "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+  "step_file": "parts/demo_bracket/demo_bracket.step",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "prompt_file": "harnesses/agent_mcp_prompt.md",
+  "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+  "wall_s": 572.62,
+  "returncode": 0,
+  "timed_out": false,
+  "turns": 55,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 210962,
+    "output": 7056,
+    "reasoning": 21465,
+    "cache_read": 3976192,
+    "cache_write": 0
+  },
+  "mcp_tool_calls": 48,
+  "mcp_tool_errors": 3,
+  "distinct_tools": 26,
+  "verify_calls": 4,
+  "post_calls": 4,
+  "posted_nc": true,
+  "nc_bytes": 48131,
+  "nc_sha256": "12ba57c5c664e85cb5cdce2d419b67501a5d153681207e6ef815dcad69371eec",
+  "saved_camproj": true,
+  "camproj_operations_count": 9,
+  "camproj_operations": [
+    {
+      "name": "Face Top",
+      "order": 0,
+      "tool": "T1 Face Mill 50",
+      "type": "face"
+    },
+    {
+      "name": "Outer Profile",
+      "order": 1,
+      "tool": "T2 End Mill 10",
+      "type": "contour"
+    },
+    {
+      "name": "Closed Pocket",
+      "order": 2,
+      "tool": "T3 End Mill 6",
+      "type": "pocket"
+    },
+    {
+      "name": "Open Slot",
+      "order": 3,
+      "tool": "T3 End Mill 6",
+      "type": "pocket"
+    },
+    {
+      "name": "Through Holes 6.6",
+      "order": 4,
+      "tool": "T4 Drill 6.6",
+      "type": "drill"
+    },
+    {
+      "name": "Blind Holes 5.0",
+      "order": 5,
+      "tool": "T5 Drill 5.0",
+      "type": "drill"
+    },
+    {
+      "name": "Chamfer X0",
+      "order": 6,
+      "tool": "T7 Chamfer Mill 10 90",
+      "type": "chamfer2_d"
+    },
+    {
+      "name": "Chamfer Y0",
+      "order": 7,
+      "tool": "T7 Chamfer Mill 10 90",
+      "type": "chamfer2_d"
+    },
+    {
+      "name": "Chamfer Y80",
+      "order": 8,
+      "tool": "T7 Chamfer Mill 10 90",
+      "type": "chamfer2_d"
+    }
+  ],
+  "tool_map_source": "camproj",
+  "score": {
+    "surface_within_tol_pct": 99.47,
+    "surface_within_tol_pct_excl_expected": 99.61,
+    "excess_area_pct": 0.53,
+    "gouge_area_pct": 0.0,
+    "excess_cm3": 0.319,
+    "gouge_cm3": 0.003,
+    "cycle_time_min": 6.96,
+    "parse_warnings": 0,
+    "skipped_ops": [],
+    "feature_residuals": {
+      "pocket_or_slot_wall": {
+        "within_pct": 97.23,
+        "excess_cm3": 0.1217,
+        "gouge_cm3": 0.0
+      },
+      "hole_wall": {
+        "within_pct": 98.83,
+        "excess_cm3": 0.1009,
+        "gouge_cm3": 0.0
+      },
+      "pocket_or_slot_floor": {
+        "within_pct": 99.6,
+        "excess_cm3": 0.0337,
+        "gouge_cm3": 0.0
+      },
+      "outer_wall": {
+        "within_pct": 99.33,
+        "excess_cm3": 0.033,
+        "gouge_cm3": 0.0
+      },
+      "blind_hole_floor": {
+        "within_pct": 0.26,
+        "excess_cm3": 0.0298,
+        "gouge_cm3": 0.0
+      },
+      "top_face": {
+        "within_pct": 100.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.003
+      },
+      "top_chamfer": {
+        "within_pct": 100.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0
+      },
+      "bottom_face": {
+        "within_pct": 100.0,
+        "excess_cm3": 0.0,
+        "gouge_cm3": 0.0
+      }
+    }
+  },
+  "entry_0_1mm": {
+    "ok": false,
+    "endmill_axial_contacts": 7,
+    "rapids_into_stock": 0,
+    "unmapped_below_top_moves": 0,
+    "operations_checked": 9
+  },
+  "entry_0_05mm": {
+    "ok": false,
+    "endmill_axial_contacts": 7,
+    "rapids_into_stock": 0,
+    "unmapped_below_top_moves": 0,
+    "operations_checked": 9
+  },
+  "errors": []
+}

@@ -1,0 +1,316 @@
+{
+  "turns": 31,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 78849,
+    "output": 4578,
+    "reasoning": 15888,
+    "cache_read": 1475712,
+    "cache_write": 0
+  },
+  "total_tool_calls": 33,
+  "mcp_tool_calls": 44,
+  "mcp_tool_errors": 3,
+  "distinct_tools": 17,
+  "verify_calls": 0,
+  "post_calls": 0,
+  "tool_counts": {
+    "execute": 28,
+    "camcraft.get_job": 14,
+    "camcraft.set_wcs": 6,
+    "camcraft.list_features": 4,
+    "read": 4,
+    "camcraft.list_tool_catalog": 3,
+    "camcraft.set_stock": 3,
+    "camcraft.edit_tool": 2,
+    "camcraft.fit_stock": 2,
+    "camcraft.list_operation_types": 2,
+    "camcraft.move_model": 2,
+    "camcraft.set_work_material": 2,
+    "camcraft.add_tool": 1,
+    "camcraft.import_model": 1,
+    "camcraft.set_tool_number": 1,
+    "camcraft.set_units": 1,
+    "subagent": 1
+  },
+  "last_verify_preview": null,
+  "errors": [],
+  "final_text": "",
+  "first_30_events": [
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43a056"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.activate_setup :: Make a declared setup the active one: where new operations, stock and WCS edits go.\ntools.camcraft.add_accessory :: Place a built-in workholding accessory as a fixture of a setup (the active one by default):"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "### get_job (remaining 33)\ntools.camcraft.get_job :: The whole document as JSON: setups (each with model_reference: a solid part, or the virtual reference of its placed DXF profiles), stock, work offsets, models (one imported at reduced fid"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.activate_setup\ntools.camcraft.add_accessory\ntools.camcraft.add_builtin_vise\ntools.camcraft.add_fixture\ntools.camcraft.add_fixture_plate\ntools.camcraft.add_hole_pattern\ntools.camcraft.add_mod_vise_pair\ntools.camcraft.add_opera"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "list_operation_types",
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"job\": {\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n   \"definition\": null,\n   \"path\": null\n  },\n  \"models\": [],\n  \"operations\": [],\n  \"profiles\": [],\n  \"setups\": [\n   {\n    \"model"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "face | Face | tools: EndMill,BullNose | fields: blend_radius,blend_turns,clearance_z,climb,cut_z,feed,holes,picks,plunge_feed,stepdown,stepover,tilt,top_z\ncontour | 2D Contour | tools: EndMill,BullNose | fields: blend_radius,blend_turns,bot"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.import_model\n  tools.camcraft.import_model({\n  /**\n   * STEP facet budget: the most triangles a STEP model may be meshed into (default 30000000). Raise it to import a large model at full detail; STEP files only.\n   * @integer"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model",
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"imp\": {\n  \"facets\": 11402,\n  \"model\": \"demo_bracket\",\n  \"notes\": [\n   \"length unit: mm (stated by the file)\"\n  ]\n },\n \"catalog\": {\n  \"tools\": [\n   {\n    \"definition\": {\n     \"corner_r\": 0,\n     \"diameter\": 2,\n     \"feed\": 600,\n     \"flu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "EM-0200-2FL | kind=end_mill | dia=2 | flutes=2 | tip=0 | corner_r=0 | flute_len=6\nEM-0300-2FL | kind=end_mill | dia=3 | flutes=2 | tip=0 | corner_r=0 | flute_len=9\nEM-0400-2FL | kind=end_mill | dia=4 | flutes=2 | tip=0 | corner_r=0 | flute_"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.fit_stock\ntools.camcraft.fit_stock({\n  /** Allowance in mm on every side (default 2). */\n  margin?: number,\n  /** The stock shape to fit (default box). */\n  shape?: \"box\" | \"cylinder\",\n  /** Per-side allowances in mm: [-X, +X"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_units",
+        "fit_stock",
+        "set_wcs",
+        "set_work_material",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "set_units: invalid parameters: the document is already in Millimeters"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "fit_stock",
+        "set_wcs",
+        "set_work_material",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"results\": {\n  \"fit\": \"ERR: fit_stock: stock fit refused: every side's allowance must be zero or more\",\n  \"wcs\": {\n   \"index\": 1,\n   \"label\": \"WCS (G54)\",\n   \"name\": \"G54\",\n   \"origin\": [\n    0,\n    0,\n    0\n   ],\n   \"rotation\": [\n    0,"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_stock",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"r\": {\n  \"angles_deg\": [\n   0,\n   0,\n   0\n  ],\n  \"axis\": \"Along Z\",\n  \"stock\": {\n   \"box\": {\n    \"dx\": 124,\n    \"dy\": 84,\n    \"dz\": 21\n   }\n  }\n },\n \"stock\": {\n  \"box\": {\n   \"dx\": 124,\n   \"dy\": 84,\n   \"dz\": 21\n  }\n },\n \"stock_bounds\": {\n"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_wcs",
+        "set_stock",
+        "get_job",
+        "set_wcs",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"afterSet\": {\n  \"max\": [\n   62,\n   42,\n   21\n  ],\n  \"min\": [\n   -62,\n   -42,\n   0\n  ]\n },\n \"afterWcsBack\": {\n  \"max\": [\n   62,\n   42,\n   21\n  ],\n  \"min\": [\n   -62,\n   -42,\n   0\n  ]\n }\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "move_model",
+        "set_wcs",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "Invalid arguments for tool \"camcraft_move_model\":\n- name: Missing key\n\nArguments provided:\n{\n  \"position\": [\n    -60,\n    -40,\n    0\n  ]\n}\n\nUpdate the arguments and call the tool again."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "tools.camcraft.move_model\ntools.camcraft.move_model({\n  /** An imported part's name (not a fixture or work offset). */\n  name: string,\n  /** World position [x, y, z] in mm. @minItems 3 @maxItems 3 */\n  position: Array<number>,\n  /** Unit qu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "move_model",
+        "set_wcs",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"mv\": {\n  \"model\": \"demo_bracket\",\n  \"origin\": [\n   -60,\n   -40,\n   0\n  ],\n  \"rotation\": [\n   0,\n   0,\n   0,\n   1\n  ],\n  \"stock\": [\n   {\n    \"name\": \"Stock\",\n    \"origin\": [\n     -60,\n     -40,\n     0\n    ],\n    \"rotation\": [\n     0,\n   "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_stock",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"s\": {\n  \"box\": {\n   \"dx\": 124,\n   \"dy\": 84,\n   \"dz\": 21\n  }\n },\n \"stock_bounds\": {\n  \"max\": [\n   62,\n   42,\n   21\n  ],\n  \"min\": [\n   -62,\n   -42,\n   0\n  ]\n },\n \"wcs\": [\n  -60,\n  -40,\n  0\n ]\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"T1 50mm Face Mill\": {\n  \"holder\": null,\n  \"holder_from\": null,\n  \"note\": null,\n  \"number\": 1,\n  \"posts_as\": 1,\n  \"tool\": \"T1 50mm Face Mill\",\n  \"warning\": null\n },\n \"T2 10mm Flat\": {\n  \"holder\": null,\n  \"holder_from\": null,\n  \"note\": nu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "edit_tool",
+        "set_tool_number",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "{\n \"t1\": \"ERR: Invalid arguments for tool \\\"camcraft_edit_tool\\\":\\n- name: Missing key\\n\\nArguments provided:\\n{\\n  \\\"patch\\\": {\\n    \\\"diameter\\\": 50,\\n    \\\"shank_d\\\": 50,\\n    \\\"flute_len\\\": 8,\\n    \\\"flutes\\\": 4,\\n    \\\"rpm\\\": 3000,\\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "edit_tool",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"t1\": {\n  \"definition\": {\n   \"corner_r\": 0,\n   \"diameter\": 50,\n   \"feed\": 1800,\n   \"flute_len\": 8,\n   \"flutes\": 4,\n   \"holder_d\": 44,\n   \"holder_len\": 35,\n   \"kind\": \"end_mill\",\n   \"material_group\": \"aluminum\",\n   \"nose_radius\": 0,\n   \"p"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"faces\": [\n  {\n   \"area\": 1520,\n   \"bounds\": {\n    \"max\": [\n     -60,\n     40,\n     19\n    ],\n    \"min\": [\n     -60,\n     -40,\n     0\n    ]\n   },\n   \"facing\": \"side\",\n   \"id\": \"face:0x64a3757e3aa920c2\",\n   \"loops\": [\n    {\n     \"bounds\":"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n {\n  \"id\": \"patch:0x2baedaf1c922d681\",\n  \"name\": \"Bore 4 of 'demo_bracket'\"\n },\n {\n  \"id\": \"patch:0x3cf16e9d7a914b21\",\n  \"name\": \"Bore 6 of 'demo_bracket'\"\n },\n {\n  \"id\": \"patch:0x44f394a7ca68c61c\",\n  \"name\": \"Bore 2 of 'demo_bracket'\"\n }"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n \"totalFaces\": 2000,\n \"horizontal\": [\n  {\n   \"id\": \"face:0x1b778091c20d2951\",\n   \"name\": \"Face 1 of 'demo_bracket'\",\n   \"z\": 0,\n   \"facing\": \"down\",\n   \"area\": 9463,\n   \"bmin\": [\n    -60,\n    -40,\n    0\n   ],\n   \"bmax\": [\n    60,\n    40,\n"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "MCP tool \"list_features\" on server \"camcraft\" failed: Connection closed: MCP server process exited with code 1: \u001b[2m2026-12-07T08:06:21.099241Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2mcamcraft_app::posting::files\u001b[0m\u001b[2m:\u001b[0m posts folder: 27 shipped, 1 oth"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "ERR: MCP server \"camcraft\" is not connected: Connection closed: MCP server process exited with code 1: \u001b[2m2026-12-07T08:06:21.099241Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2mcamcraft_app::posting::files\u001b[0m\u001b[2m:\u001b[0m posts folder: 27 shipped, 1 other file(s"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "ERR: Unknown tool 'camcraft.get_job'. Did you mean tools.opencode.session_move? | has camcraft: function"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\"resources\":[],\"templates\":[]}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "ERR: Unknown tool 'camcraft.get_job'. Did you mean tools.opencode.session_move?"
+    }
+  ]
+}

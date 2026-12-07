@@ -1,0 +1,305 @@
+{
+  "turns": 81,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 171535,
+    "output": 30451,
+    "reasoning": 23631,
+    "cache_read": 5814336,
+    "cache_write": 0
+  },
+  "total_tool_calls": 81,
+  "mcp_tool_calls": 171,
+  "mcp_tool_errors": 3,
+  "distinct_tools": 15,
+  "verify_calls": 4,
+  "post_calls": 4,
+  "tool_counts": {
+    "execute": 77,
+    "camcraft.add_tool": 56,
+    "camcraft.add_operation": 35,
+    "camcraft.get_job": 23,
+    "camcraft.generate": 17,
+    "camcraft.list_tool_catalog": 13,
+    "camcraft.activate_setup": 10,
+    "camcraft.list_operation_types": 4,
+    "camcraft.list_posts": 4,
+    "camcraft.verify": 4,
+    "read": 4,
+    "camcraft.delete_operation": 2,
+    "camcraft.apply_cutting_data": 1,
+    "camcraft.import_model": 1,
+    "camcraft.list_holder_library": 1
+  },
+  "last_verify_preview": "null\n\nLogs:\nVerify ok: false\nGate problems: [\"not_judged\",\"ok\",\"problems\"]\nFindings: 1\n - post_gate : stock sim did not judge this program: no operations to post - and no operation's generator verdict can be read (no operations to post), so nothing judged it; refusing",
+  "errors": [],
+  "final_text": "Now let me create all 7 operations from scratch.",
+  "first_30_events": [
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "activate_setup"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "activate_setup: no entity named 'Setup1'"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nTool catalog result: {\"tools\":[{\"definition\":{\"corner_r\":0,\"diameter\":2,\"feed\":600,\"flute_len\":6,\"flutes\":2,\"holder_d\":44,\"holder_len\":35,\"kind\":\"end_mill\",\"material_group\":\"aluminum\",\"nose_radius\":0,\"pitch\":0,\"rpm\":18000,\"shank"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "activate_setup"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError: activate_setup: no entity named 'Default'"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError: generate: no operation named ''"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nGenerate all result: {\"generated\":[]}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nVerify result: {\"findings\":[{\"blocks_post\":true,\"kind\":\"post_gate\",\"message\":\"stock sim did not judge this program: no operations to post - and no operation's generator verdict can be read (no operations to post), so nothing jud"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_posts"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nPosts result: {\"builtin\":[{\"description\":\"Fanuc (3-axis mill, G73/G81/G82/G83/G84/G86/G89, G2/G3, G99)\",\"extension\":\"nc\",\"name\":\"Fanuc\",\"options\":[{\"default\":\"off\",\"description\":\"Where to emit N-word block numbers\",\"group\":\"Form"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError: generate: no operation named 'FaceMill'"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\opencode.json, lines 1-20\n1: {\r\n2:   \"permission\": {\r\n3:     \"external_directory\": \"deny\",\r\n4:     \"bash\": \"deny\",\r\n5:     \"edit\": \"deny\",\r\n6:     \"write\": \"deny\",\r\n7:    "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "activate_setup"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError activating Setup1: activate_setup: no entity named 'Setup1'"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nGenerate undefined result: {\"generated\":[]}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "activate_setup"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "null\n\nLogs:\nError activating empty: Invalid arguments for tool \"camcraft_activate_setup\":\n- name: Missing key\n\nArguments provided:\n{}\n\nUpdate the arguments and call the tool again."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nlist_operation_types: [Promise (await it to get its value)]"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\n[showing lines 1-3 of 4; full output saved to <user_home>\\.local\\share\\opencode\\tool-output\\tool_24f748a1d001ITOY4SnGc6yusT]"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nlist_operation_types result: {\n  \"kinds\": [\n    {\n      \"fields\": [\n        {\n          \"default\": null,\n          \"name\": \"blend_radius\",\n          \"optional\": true,\n          \"type\": \"number\"\n        },\n        {\n          \"de"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError generating Face1: generate: no operation named 'Face1'"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nVerify result has operations: 0\nVerify result ok: false\nVerify result findings: 1"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError: generate: no operation named ''"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "activate_setup"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError activating G54: activate_setup: no entity named 'G54'"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog",
+        "list_posts",
+        "list_holder_library"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nTool catalog has 88 tools\nPosts have 27 built-in posts\nHolders: available"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "activate_setup"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nGenerate face1: generate: no operation named 'face1'\nGenerate pocket1: generate: no operation named 'pocket1'\nGenerate contour1: generate: no operation named 'contour1'\nGenerate slot1: generate: no operation named 'slot1'\nGenera"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nget_job result: {\"active_setup\":null,\"can_redo\":false,\"can_undo\":true,\"document\":null,\"machine\":{\"definition\":null,\"path\":null},\"models\":[{\"bounds\":{\"max\":[120,80,20],\"min\":[0,0,0]},\"facets\":11402,\"fixture\":false,\"name\":\"demo_br"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nFull job state: {\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": true,\n  \"document\": null,\n  \"machine\": {\n    \"definition\": null,\n    \"path\": null\n  },\n  \"models\": [\n    {\n      \"bounds\": {\n        \"max\": [\n         "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError: Unknown identifier 'require'."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nNumber of operations: 4\n\n--- Operation ---\nName: Face_Top\nKind: Face\nTool: T2\nSetup: null\nStatus: never\nParams: {\"face\":{\"clearance_z\":{\"offset\":25,\"reference\":\"top_of_stock\"},\"climb\":true,\"cut_z\":{\"offset\":0,\"reference\":\"top_of"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nVerify ok: false\nVerify gate: {\"ok\":false,\"problems\":[],\"skipped\":\"an operation is stale or never generated - regenerate before judging the program\"}\nVerify findings: []\nOperations count: 4"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "null\n\nLogs:\nError: generate: Open_Slot - discarded: the operation changed while it generated - generate it again"
+    }
+  ]
+}

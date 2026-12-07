@@ -1,0 +1,60 @@
+{
+  "up": "+Z",
+  "translation_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "tools": [
+    {
+      "tool_number": 1,
+      "name": "T1_Face50",
+      "category": "face_mill",
+      "diameter_mm": 50.0
+    },
+    {
+      "tool_number": 2,
+      "name": "T2_EM10",
+      "category": "endmill",
+      "diameter_mm": 10.0
+    },
+    {
+      "tool_number": 3,
+      "name": "T3_EM6",
+      "category": "endmill",
+      "diameter_mm": 6.0
+    },
+    {
+      "tool_number": 4,
+      "name": "T4_DR66",
+      "category": "twist_drill",
+      "diameter_mm": 6.6,
+      "shape_params": {
+        "Diameter": 6.6,
+        "TipAngle": 118.0
+      }
+    },
+    {
+      "tool_number": 5,
+      "name": "T5_DR50",
+      "category": "twist_drill",
+      "diameter_mm": 5.0,
+      "shape_params": {
+        "Diameter": 5.0,
+        "TipAngle": 118.0
+      }
+    },
+    {
+      "tool_number": 7,
+      "name": "T7_CM10_90",
+      "category": "chamfer_mill",
+      "diameter_mm": 10.0,
+      "shape_params": {
+        "Diameter": 10.0,
+        "CuttingEdgeAngle": 90.0,
+        "TipDiameter": 0.0
+      }
+    }
+  ],
+  "operations": []
+}

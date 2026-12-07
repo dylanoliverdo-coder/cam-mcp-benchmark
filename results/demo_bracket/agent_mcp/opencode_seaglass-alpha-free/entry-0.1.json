@@ -1,0 +1,115 @@
+{
+  "nc_file": "program.nc",
+  "nc_sha256": "ba7146c3aeb69e35117b0ea03713b8b8b83c1ae534448aa77c7ca7ac2e74e2b1",
+  "cell_mm": 0.1,
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    122.0,
+    82.0,
+    21.0
+  ],
+  "stock_bite_threshold_mm": 0.01,
+  "excluded_machine_coordinate_blocks": 2,
+  "parse_warnings": [],
+  "unmapped_below_top_moves": [],
+  "operations": [
+    {
+      "operation": "T1",
+      "tool": 1,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T3",
+      "tool": 3,
+      "below_top_rapids": 9,
+      "milling_axial_descents": 3,
+      "descending_xy_feed_segments": 435
+    },
+    {
+      "operation": "T3",
+      "tool": 3,
+      "below_top_rapids": 9,
+      "milling_axial_descents": 3,
+      "descending_xy_feed_segments": 15
+    }
+  ],
+  "findings": [
+    {
+      "operation": "T3",
+      "tool": 3,
+      "segment": 530,
+      "kind": "axial",
+      "from_xyz_mm": [
+        79.967,
+        28.0,
+        22.0
+      ],
+      "to_xyz_mm": [
+        79.967,
+        28.0,
+        16.0
+      ],
+      "max_bite_mm": 4.0,
+      "stock_mm3": 0.16
+    },
+    {
+      "operation": "T3",
+      "tool": 3,
+      "segment": 861,
+      "kind": "axial",
+      "from_xyz_mm": [
+        79.967,
+        28.0,
+        18.0
+      ],
+      "to_xyz_mm": [
+        79.967,
+        28.0,
+        12.0
+      ],
+      "max_bite_mm": 4.0,
+      "stock_mm3": 0.16
+    },
+    {
+      "operation": "T3",
+      "tool": 3,
+      "segment": 44,
+      "kind": "axial",
+      "from_xyz_mm": [
+        117.0,
+        39.0,
+        22.0
+      ],
+      "to_xyz_mm": [
+        117.0,
+        39.0,
+        17.0
+      ],
+      "max_bite_mm": 3.0,
+      "stock_mm3": 0.06
+    },
+    {
+      "operation": "T3",
+      "tool": 3,
+      "segment": 72,
+      "kind": "axial",
+      "from_xyz_mm": [
+        117.0,
+        39.0,
+        19.0
+      ],
+      "to_xyz_mm": [
+        117.0,
+        39.0,
+        14.0
+      ],
+      "max_bite_mm": 3.0,
+      "stock_mm3": 0.06
+    }
+  ],
+  "ok": false
+}

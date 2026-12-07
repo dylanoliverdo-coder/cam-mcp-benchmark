@@ -1,0 +1,211 @@
+{
+  "turns": 15,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 132906,
+    "output": 4094,
+    "reasoning": 5458,
+    "cache_read": 841728,
+    "cache_write": 0
+  },
+  "total_tool_calls": 16,
+  "mcp_tool_calls": 42,
+  "mcp_tool_errors": 1,
+  "distinct_tools": 20,
+  "verify_calls": 0,
+  "post_calls": 2,
+  "tool_counts": {
+    "execute": 15,
+    "camcraft.add_tool": 7,
+    "camcraft.add_operation": 6,
+    "camcraft.list_operation_types": 6,
+    "camcraft.set_operation_geometry": 4,
+    "camcraft.add_hole_pattern": 2,
+    "camcraft.get_job": 2,
+    "camcraft.list_posts": 2,
+    "camcraft.set_stock_material": 2,
+    "camcraft.set_work_material": 2,
+    "camcraft.delete_operation": 1,
+    "camcraft.detect_pockets": 1,
+    "camcraft.fit_stock": 1,
+    "camcraft.generate": 1,
+    "camcraft.import_model": 1,
+    "camcraft.list_features": 1,
+    "camcraft.list_tool_catalog": 1,
+    "camcraft.set_wcs": 1,
+    "camcraft.set_work_offset": 1,
+    "read": 1
+  },
+  "last_verify_preview": null,
+  "errors": [],
+  "final_text": "",
+  "first_30_events": [
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"import model\": [\n    {\n      \"path\": \"tools.camcraft.import_model\",\n      \"sig\": \"tools.camcraft.import_model({\\n  /**\\n   * STEP facet budget: the most triangles a STEP model may be meshed into (default 30000000). Raise it to import a"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"save project camproj\": [\n    {\n      \"path\": \"tools.camcraft.save_project\",\n      \"sig\": \"tools.camcraft.save_project({\\n  /**\\n   * Replace the file even if the file on disk changed after this session opened or saved it. Without this,"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types",
+        "list_operation_types",
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "list_operation_types: no operation kind \"Chamfer\" - call list_operation_types without \"kind\" for the list"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types",
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"mill2d\": {\n    \"kinds\": [\n      {\n        \"fields\": [\n          {\n            \"default\": null,\n            \"name\": \"blend_radius\",\n            \"optional\": true,\n            \"type\": \"number\"\n          },\n          {\n            \"default"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types",
+        "list_tool_catalog",
+        "list_posts"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"drilling\": {\n    \"kinds\": [\n      {\n        \"fields\": [\n          {\n            \"default\": null,\n            \"name\": \"bottom_z\",\n            \"optional\": true,\n            \"type\": \"any\"\n          },\n          {\n            \"default\": nu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_posts"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"builtin\": [\n    {\n      \"description\": \"Fanuc (3-axis mill, G73/G81/G82/G83/G84/G86/G89, G2/G3, G99)\",\n      \"extension\": \"nc\",\n      \"name\": \"Fanuc\",\n      \"options\": [\n        {\n          \"default\": \"off\",\n          \"description\": \"W"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model",
+        "fit_stock",
+        "set_wcs",
+        "set_work_offset",
+        "set_stock_material",
+        "set_work_material",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "set_work_offset: no setup is declared - add_setup first (a document without setups posts at work offset 1)"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"job\": {\n    \"active_setup\": null,\n    \"can_redo\": false,\n    \"can_undo\": true,\n    \"document\": null,\n    \"machine\": {\n      \"definition\": null,\n      \"path\": null\n    },\n    \"models\": [\n      {\n        \"bounds\": {\n          \"max\": [\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_work_material",
+        "set_stock_material",
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"mat1\": {\n    \"work_material\": \"aluminium_6061\"\n  },\n  \"mat2\": {\n    \"operations_seeded\": 0,\n    \"stock\": \"Stock\",\n    \"stock_material\": \"aluminium_6061\"\n  },\n  \"t1\": {\n    \"holder\": null,\n    \"holder_from\": null,\n    \"note\": null,\n    "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "detect_pockets",
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"pockets\": {\n    \"count\": 4,\n    \"features\": [\n      {\n        \"area\": 19.603222395016004,\n        \"boundary\": [\n          [\n            27.458263421041433,\n            40.45490763103036\n          ],\n          [\n            27.403497395"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation",
+        "add_operation",
+        "set_operation_geometry",
+        "add_operation",
+        "set_operation_geometry",
+        "add_operation",
+        "set_operation_geometry"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"face\": {\n    \"kind\": \"Face\",\n    \"operation\": \"Face Top\",\n    \"status\": \"never\"\n  },\n  \"pocket\": {\n    \"kind\": \"2D Pocket\",\n    \"operation\": \"Pocket 50x30 R5\",\n    \"status\": \"never\"\n  },\n  \"pocketGeom\": {\n    \"area\": {\n      \"containme"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_hole_pattern",
+        "add_hole_pattern"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"through\": {\n    \"holes\": 4,\n    \"operations\": [\n      \"Drill 4x D6.6 Through\"\n    ],\n    \"status\": \"never\",\n    \"top\": 20\n  },\n  \"blind\": {\n    \"holes\": 2,\n    \"operations\": [\n      \"Drill 2x D5.0 Blind\"\n    ],\n    \"status\": \"never\",\n "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation",
+        "set_operation_geometry"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"chamfer\": {\n    \"kind\": \"2D Chamfer\",\n    \"operation\": \"Top Outer Chamfers\",\n    \"status\": \"never\"\n  },\n  \"geom\": {\n    \"area\": {\n      \"containment\": null,\n      \"corner\": \"round\",\n      \"extension\": 0,\n      \"extra\": [],\n      \"offse"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "generate: Outer Profile - could not generate the toolpath: Outer Profile: invalid machining parameters: the picked ring at (120.447, -3.980) meets its wall at no level below the part top Z 20.000: the cutter Outside this ring stands in the "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "delete_operation",
+        "add_operation"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"kind\": \"2D Contour\",\n  \"operation\": \"Outer Profile\",\n  \"status\": \"never\"\n}"
+    }
+  ]
+}

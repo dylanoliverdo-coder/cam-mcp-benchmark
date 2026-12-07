@@ -438,7 +438,149 @@ def render_model_comparison():
     print(f"Wrote {out}")
 
 
+def render_live_agent_mcp_leaderboard():
+    """10-Model Live Autonomous CamCraft 0.29 MCP Benchmark on demo_bracket.step."""
+    fig = plt.figure(figsize=(16.0, 7.0), dpi=200)
+    fig.patch.set_facecolor(BG)
+
+    fig.text(
+        0.022, 0.948,
+        "Live Autonomous CamCraft 0.29 MCP Benchmark · 10 Models on demo_bracket.step ($0 Cost)",
+        fontsize=14.8, fontweight="bold", color=INK
+    )
+    fig.text(
+        0.022, 0.903,
+        "Same prompt, isolated workspace (no bash/write), pinned headless CamCraft MCP (158 tools), 12-min cap, exact 600k-point B-rep scoring & ordered entry replay.",
+        fontsize=9.8, color=MUTED
+    )
+
+    gs = fig.add_gridspec(
+        1, 2,
+        left=0.175, right=0.98, top=0.81, bottom=0.145,
+        wspace=0.30, width_ratios=[1.35, 0.95]
+    )
+
+    # ── Panel A: All 10 Models Ranked by Outcome ──
+    ax1 = fig.add_subplot(gs[0])
+    style_axes(ax1, "x")
+
+    models = [
+        "DeepSeek V4.1 Flash",
+        "HY4 Flash",
+        "Seaglass Alpha",
+        "Flint 40B",
+        "Nemotron 3.5 Super VL",
+        "Nemotron 3.5 Lightning",
+        "Iceman",
+        "SubQ Savant 1.4",
+        "Big Pickle",
+        "Bolt E4B (4B local)",
+    ]
+    scores = [99.47, 99.35, 66.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    cols = [
+        C_GOOD, C_CAMCRAFT, C_FREECAD,
+        C_WARN, "#64748B", "#64748B", "#94A3B8", "#94A3B8", "#94A3B8", "#94A3B8"
+    ]
+    y = np.array([0.0, 0.9, 1.8,  3.1, 3.95, 4.8, 5.65, 6.5, 7.35, 8.2])
+
+    bars = ax1.barh(y, scores, height=0.64, color=cols, zorder=3)
+    ax1.set_xlim(0, 108)
+    ax1.set_ylim(8.9, -0.75)
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(models, fontsize=8.8, fontweight="bold", color=INK)
+    ax1.set_xlabel("Swept-Volume Surface Match within ±0.1 mm (%)", fontsize=9.2, fontweight="bold")
+    ax1.set_title("A. 10-Model Autonomous Outcomes (Zero Hand-Holding)", fontsize=11.3, fontweight="bold", loc="left", pad=10)
+
+    # Reference line for hand-written Round 1 CamCraft script (99.35%)
+    ax1.axvline(99.35, color=C_MASTERCAM, linestyle=":", linewidth=1.2, zorder=2)
+    ax1.text(98.5, -0.45, "Round 1 scripted ref (99.35%)", ha="right", fontsize=7.6, color=C_MASTERCAM, fontweight="bold")
+
+    ax1.axhline(2.45, color=BORDER, linestyle="--", linewidth=1.0, zorder=2)
+    ax1.text(2.0, 2.72, "Did not post NC within 12-min cap (0 bad G-code escaped CamCraft's verify gate):",
+             fontsize=7.9, color=MUTED, fontweight="bold")
+
+    # Crisp text annotations
+    ax1.text(3.0, 0.0, "99.47% (99.61% excl. cones) · 0.00% gouge · 6.96 min · 573 s",
+             va="center", ha="left", fontsize=8.0, fontweight="bold", color="#FFFFFF")
+    ax1.text(3.0, 0.9, "99.35% (99.48% excl. cones) · 0.00% gouge · 7.06 min · 322 s",
+             va="center", ha="left", fontsize=8.0, fontweight="bold", color="#FFFFFF")
+    ax1.text(3.0, 1.8, "66.25% · 3-op partial post · 0.00% gouge · timed out mid-run",
+             va="center", ha="left", fontsize=7.8, fontweight="bold", color="#FFFFFF")
+
+    status_notes = [
+        (3.1, "Blocked by verify gate: caught OuterProfile gouge (move 24) before posting", C_WARN),
+        (3.95, "Saved 7-op .camproj in 7 turns — timed out on latency before verify/post", INK),
+        (4.8, "81 turns / 171 MCP calls — setup-switch loop (post_gate refused empty setup)", MUTED),
+        (5.65, "15 turns / 42 MCP calls — built 7 tools & 8 ops, timed out before verify", MUTED),
+        (6.5, "31 turns / 44 MCP calls — spent budget on WCS/stock/features before ops", MUTED),
+        (7.35, "26 turns / 43 MCP calls — built tools & 5 ops, timed out before verify", MUTED),
+        (8.2, "18 turns / 13 MCP calls (194 s) — claimed done without saving or posting NC", C_WARN),
+    ]
+    for yp, txt, col in status_notes:
+        ax1.text(2.0, yp, txt, va="center", ha="left", fontsize=7.9, fontweight="bold", color=col)
+
+    # ── Panel B: Independent Ordered Stock-Entry Replay Catch ──
+    ax2 = fig.add_subplot(gs[1])
+    style_axes(ax2, "x")
+
+    posted_labels = [
+        "Deterministic Ref\n(CamCraft 0.29\nair-entry)",
+        "DeepSeek V4.1\nFlash (Auto MCP)",
+        "HY4 Flash\n(Auto MCP)",
+        "Seaglass Alpha\n(Partial Auto MCP)",
+    ]
+    plunges = [0, 7, 7, 4]
+    rapids = [0, 0, 0, 0]
+    y2 = np.arange(len(posted_labels))
+    h = 0.34
+
+    b_plg = ax2.barh(y2 - h/2, plunges, height=h, color=C_WARN, label="Endmill axial plunges into stock (0.05 mm replay)", zorder=3)
+    b_rap = ax2.barh(y2 + h/2, rapids,  height=h, color=C_MASTERCAM, label="Rapids into remaining stock", zorder=3)
+
+    ax2.set_xlim(0, 9.2)
+    ax2.set_xticks([0, 2, 4, 6, 8])
+    ax2.set_yticks(y2)
+    ax2.set_yticklabels(posted_labels, fontsize=8.5, fontweight="bold", color=INK)
+    ax2.invert_yaxis()
+    ax2.set_xlabel("Violations Caught by Ordered Dexel Replay (0.05 mm)", fontsize=9.0, fontweight="bold")
+    ax2.set_title("B. What Independent Entry Replay Caught", fontsize=11.3, fontweight="bold", loc="left", pad=10)
+
+    plg_inside = [
+        "",
+        "0.045–0.12 mm³ stepdowns",
+        "pocket/slot Z descents",
+        "3 ops checked",
+    ]
+    for bar, v, inside in zip(b_plg, plunges, plg_inside):
+        cy = bar.get_y() + bar.get_height() / 2
+        if v == 0:
+            ax2.text(0.2, cy, "0 plunges · PASS", va="center", ha="left", fontsize=8.1, fontweight="bold", color=C_GOOD)
+        else:
+            ax2.text(0.22, cy, inside, va="center", ha="left", fontsize=7.9, fontweight="bold", color="#FFFFFF")
+            ax2.text(v + 0.2, cy, f"{v} plunges", va="center", ha="left", fontsize=8.2, fontweight="bold", color=C_WARN)
+    for bar, v in zip(b_rap, rapids):
+        ax2.text(0.2, bar.get_y() + bar.get_height() / 2, "0 rapids into stock",
+                 va="center", ha="left", fontsize=7.9, fontweight="bold", color=C_GOOD)
+
+    ax2.legend(loc="lower right", frameon=True, facecolor=CARD, edgecolor=BORDER, fontsize=7.7)
+
+    # Bottom takeaway banner
+    fig.text(
+        0.5, 0.048,
+        "Key insight: DeepSeek V4.1 Flash (99.47%) & HY4 Flash (99.35%) autonomously matched hand-written CAM accuracy at $0 cost, and CamCraft's verify gate blocked bad gouges (Flint 40B).\n"
+        "Yet independent ordered entry replay still caught 7 small axial stepdowns in both top runs — proving layered verification beats any single check.",
+        ha="center", va="center", fontsize=8.4, fontweight="bold", color=INK,
+        bbox=dict(boxstyle="round,pad=0.45", facecolor="#ECFEFF", edgecolor=C_CAMCRAFT, lw=1.0)
+    )
+
+    out = OUT_DIR / "live_agent_mcp_leaderboard.png"
+    fig.savefig(out, dpi=200)
+    plt.close(fig)
+    print(f"Wrote {out}")
+
+
 if __name__ == "__main__":
     render_hero_scorecard()
     render_strategy_depth_ab()
     render_model_comparison()
+    render_live_agent_mcp_leaderboard()

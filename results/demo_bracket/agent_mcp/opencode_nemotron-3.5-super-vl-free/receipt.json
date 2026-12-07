@@ -1,0 +1,83 @@
+{
+  "schema": "cam-mcp-benchmark.agent-run.v1",
+  "timestamp_utc": "2026-12-07T07:28:39Z",
+  "model": "opencode/nemotron-3.5-super-vl-free",
+  "slug": "opencode_nemotron-3.5-super-vl-free",
+  "camcraft_cli_version": "0.29.0-fork-34c077d19",
+  "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+  "step_file": "parts/demo_bracket/demo_bracket.step",
+  "step_sha256": "a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c9b9101e30143390418f3",
+  "prompt_file": "harnesses/agent_mcp_prompt.md",
+  "prompt_sha256": "36840515640d74a83976642a1c7a6c1ae6aacc46684bdf0ec74bc4c3e4358af1",
+  "wall_s": 722.29,
+  "returncode": -9,
+  "timed_out": true,
+  "turns": 6,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 20261,
+    "output": 717,
+    "reasoning": 688,
+    "cache_read": 56368,
+    "cache_write": 0
+  },
+  "mcp_tool_calls": 3,
+  "mcp_tool_errors": 0,
+  "distinct_tools": 6,
+  "verify_calls": 0,
+  "post_calls": 0,
+  "posted_nc": false,
+  "nc_bytes": 0,
+  "nc_sha256": null,
+  "saved_camproj": true,
+  "camproj_operations_count": 7,
+  "camproj_operations": [
+    {
+      "name": "Face1",
+      "order": 0,
+      "tool": "FM-5000-3FL",
+      "type": "face"
+    },
+    {
+      "name": "2D Pocket1",
+      "order": 1,
+      "tool": "EM-0600-4FL",
+      "type": "pocket"
+    },
+    {
+      "name": "Slot1",
+      "order": 2,
+      "tool": "EM-0600-4FL",
+      "type": "slot"
+    },
+    {
+      "name": "2D Contour1",
+      "order": 3,
+      "tool": "EM-1000-4FL",
+      "type": "contour"
+    },
+    {
+      "name": "2D Chamfer1",
+      "order": 4,
+      "tool": "CM-1000-90",
+      "type": "chamfer2_d"
+    },
+    {
+      "name": "Drill1",
+      "order": 5,
+      "tool": "DR-0660",
+      "type": "drill"
+    },
+    {
+      "name": "Drill2",
+      "order": 6,
+      "tool": "DR-0500",
+      "type": "drill"
+    }
+  ],
+  "tool_map_source": "camproj",
+  "score": null,
+  "entry_0_1mm": null,
+  "entry_0_05mm": null,
+  "errors": []
+}

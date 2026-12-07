@@ -1,0 +1,287 @@
+{
+  "turns": 21,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 336377,
+    "output": 31897,
+    "reasoning": 0,
+    "cache_read": 2307328,
+    "cache_write": 0
+  },
+  "total_tool_calls": 33,
+  "mcp_tool_calls": 23,
+  "mcp_tool_errors": 1,
+  "distinct_tools": 17,
+  "verify_calls": 1,
+  "post_calls": 2,
+  "tool_counts": {
+    "execute": 27,
+    "camcraft.add_tool": 6,
+    "read": 5,
+    "camcraft.get_job": 3,
+    "camcraft.get_operation_geometry": 3,
+    "camcraft.generate": 1,
+    "camcraft.get_post_options": 1,
+    "camcraft.import_model": 1,
+    "camcraft.list_features": 1,
+    "camcraft.list_operation_types": 1,
+    "camcraft.list_posts": 1,
+    "camcraft.list_tool_catalog": 1,
+    "camcraft.set_stock": 1,
+    "camcraft.set_wcs": 1,
+    "camcraft.set_work_material": 1,
+    "camcraft.verify": 1,
+    "grep": 1
+  },
+  "last_verify_preview": "{\n  \"findings\": [\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 24 cuts past the finish surface\",\n      \"move\": 24,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 26 cuts past the finish surface\",\n      \"move\": 26,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 39 cuts past the finish surface\",\n      \"move\": 39,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 40 cuts past the finish surface\",\n      \"move\": 40,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 41 cuts past the finish surface\",\n      \"move\": 41,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 54 cuts past the finish surface\",\n      \"move\": 54,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 55 cuts past the finish surface\",\n      \"move\": 55,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": ",
+  "errors": [],
+  "final_text": "Let me inspect the operations' geometry details.",
+  "first_30_events": [
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43a056734f9c"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.export_holders\",\n      \"description\": \"Write the document's user holders (each holder in the component table that is not built in) to a holder file, in the component library format (camcraf"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.get_job\",\n      \"description\": \"The whole document as JSON: setups (each with model_reference: a solid part, or the virtual reference of its placed DXF profiles), stock, work offsets, model"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.list_operation_types\",\n      \"description\": \"Every operation kind with its parameter fields, JSON types and default values, and the tool kinds it accepts. kind or section lists only those k"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.post\",\n      \"description\": \"Post the program to an NC file through a post processor (a built-in name or a .cps path; default the document's own). Returns the written files, or refuses with"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.generate\",\n      \"description\": \"Generate toolpaths: one named operation (always regenerated) or, with no name, every operation that is not current when reached in program order, including "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.set_raw_stock_only\",\n      \"description\": \"For a stock made from a model (set_stock from_model): say whether that source model is raw stock only - a casting or blank you cut into, not the f"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n    \"definition\": null,\n    \"path\": null\n  },\n  \"models\": [],\n  \"operations\": [],\n  \"profiles\": [],\n  \"setups\": [\n    {\n      \"model_refe"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"tools\": [\n    {\n      \"definition\": {\n        \"corner_r\": 0,\n        \"diameter\": 2,\n        \"feed\": 600,\n        \"flute_len\": 6,\n        \"flutes\": 2,\n        \"holder_d\": 44,\n        \"holder_len\": 35,\n        \"kind\": \"end_mill\",\n       "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"kinds\": [\n    {\n      \"fields\": [\n        {\n          \"default\": null,\n          \"name\": \"blend_radius\",\n          \"optional\": true,\n          \"type\": \"number\"\n        },\n        {\n          \"default\": null,\n          \"name\": \"blend_tu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.save_project\",\n      \"description\": \"Save the document as a .camproj file. Without a path, saves over the file last opened or saved. If that file on disk changed after this session opened o"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.list_posts\",\n      \"description\": \"List the built-in posts (name, the machine kinds each serves, description, program_units, extension, declared options) and the user's own .cps files in th"
+    },
+    {
+      "tool": "grep",
+      "camcraft_methods": [],
+      "status": "error",
+      "is_error": true,
+      "output_preview": "Permission denied: external_directory"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\opencode.json, lines 1-20\n1: {\r\n2:   \"permission\": {\r\n3:     \"external_directory\": \"deny\",\r\n4:     \"bash\": \"deny\",\r\n5:     \"edit\": \"deny\",\r\n6:     \"write\": \"deny\",\r\n7:     \"read\": \"all"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_post_options"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"follows_document\": false,\n  \"options\": {\n    \"between_setups\": \"pause\",\n    \"end_units\": \"leave\",\n    \"explain\": false,\n    \"per_op\": false,\n    \"skip_stops\": false,\n    \"smoothing\": false,\n    \"threading\": \"g32\",\n    \"wcs_rotation\": \""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n    \"definition_omitted\": false,\n    \"path\": null\n  },\n  \"models\": [],\n  \"note\": \"Summary: operation params list only the fields changed "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_posts"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"builtin\": [\n    {\n      \"description\": \"Fanuc (3-axis mill, G73/G81/G82/G83/G84/G86/G89, G2/G3, G99)\",\n      \"extension\": \"nc\",\n      \"name\": \"Fanuc\",\n      \"options\": [\n        {\n          \"default\": \"off\",\n          \"description\": \"W"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_stock"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"angles_deg\": [\n    0,\n    0,\n    0\n  ],\n  \"axis\": \"Along Z\",\n  \"stock\": {\n    \"box\": {\n      \"dx\": 124,\n      \"dy\": 84,\n      \"dz\": 21\n    }\n  }\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_wcs"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"index\": 1,\n  \"label\": \"WCS (G54)\",\n  \"name\": \"G54\",\n  \"origin\": [\n    0,\n    0,\n    0\n  ],\n  \"rotation\": [\n    0,\n    0,\n    0,\n    1\n  ],\n  \"setup\": null,\n  \"word\": \"G54\"\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_work_material"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "set_work_material: invalid parameters: that workpiece material is already stated"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"changes\": {\n    \"chains\": {\n      \"added\": 0,\n      \"carried\": 1538,\n      \"missing\": 0\n    },\n    \"faces\": {\n      \"added\": 0,\n      \"carried\": 7487,\n      \"missing\": 0\n    },\n    \"patches\": {\n      \"added\": 0,\n      \"carried\": 7,\n   "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"chains\": [\n    {\n      \"bounds\": {\n        \"max\": [\n          120,\n          44,\n          20\n        ],\n        \"min\": [\n          95,\n          44,\n          20\n        ]\n      },\n      \"closed\": false,\n      \"edges\": 1,\n      \"end\":"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"holder\": \"CAT40 ER32\",\n  \"holder_from\": \"machine default\",\n  \"note\": \"holder CAT40 ER32 (machine default - judged no smaller than the tool's holder cylinder)\",\n  \"number\": 6,\n  \"posts_as\": 6,\n  \"tool\": \"T1\",\n  \"warning\": null\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "add_tool: an entity named 'DR-0660' already exists"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"tools\": [\n    {\n      \"definition\": {\n        \"corner_r\": 0,\n        \"diameter\": 10,\n        \"feed\": 3000,\n        \"flute_len\": 16,\n        \"flutes\": 1,\n        \"holder_d\": 44,\n        \"holder_len\": 35,\n        \"kind\": \"taper\",\n       "
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\stderr.log, 0 lines"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "generate"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"generated\": []\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"findings\": [\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n      \"message\": \"move 24 cuts past the finish surface\",\n      \"move\": 24,\n      \"op\": \"OuterProfile\"\n    },\n    {\n      \"blocks_post\": true,\n      \"kind\": \"gouge\",\n "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "SyntaxError: Syntax 'ImportExpression' is not supported. This is a restricted JavaScript-like language. Supported: plain and async functions, data literals, destructuring, standard control flow, await and Promise, and built-ins such as Arra"
+    }
+  ]
+}

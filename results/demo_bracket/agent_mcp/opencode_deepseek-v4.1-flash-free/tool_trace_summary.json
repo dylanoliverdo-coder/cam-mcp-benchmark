@@ -1,0 +1,314 @@
+{
+  "turns": 55,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 210962,
+    "output": 7056,
+    "reasoning": 21465,
+    "cache_read": 3976192,
+    "cache_write": 0
+  },
+  "total_tool_calls": 56,
+  "mcp_tool_calls": 48,
+  "mcp_tool_errors": 3,
+  "distinct_tools": 26,
+  "verify_calls": 4,
+  "post_calls": 4,
+  "tool_counts": {
+    "execute": 38,
+    "camcraft.get_job": 11,
+    "read": 10,
+    "grep": 8,
+    "camcraft.verify": 4,
+    "camcraft.add_tool": 3,
+    "camcraft.edit_tool": 3,
+    "camcraft.post": 3,
+    "camcraft.delete_tool": 2,
+    "camcraft.list_features": 2,
+    "camcraft.list_tool_catalog": 2,
+    "camcraft.save_project": 2,
+    "camcraft.set_program": 2,
+    "camcraft.set_work_material": 2,
+    "camcraft.detect_pockets": 1,
+    "camcraft.generate": 1,
+    "camcraft.get_operation_do_not_touch": 1,
+    "camcraft.get_operation_geometry": 1,
+    "camcraft.import_model": 1,
+    "camcraft.list_holder_library": 1,
+    "camcraft.list_operation_types": 1,
+    "camcraft.list_posts": 1,
+    "camcraft.load_machine": 1,
+    "camcraft.save": 1,
+    "camcraft.set_tool_number": 1,
+    "camcraft.set_units": 1
+  },
+  "last_verify_preview": "{\n  \"ok\": true,\n  \"gate\": {\n    \"ok\": true,\n    \"problems\": []\n  },\n  \"findings\": [],\n  \"ops\": [\n    {\n      \"n\": \"Face Top\",\n      \"s\": \"ok\",\n      \"w\": 0\n    },\n    {\n      \"n\": \"Outer Profile\",\n      \"s\": \"ok\",\n      \"w\": 0\n    },\n    {\n      \"n\": \"Closed Pocket\",\n      \"s\": \"ok\",\n      \"w\": 0\n    },\n    {\n      \"n\": \"Open Slot\",\n      \"s\": \"ok\",\n      \"w\": 0,\n      \"notes\": [\n        \"entry: the widened disc fits nowhere at this level - the helix stands down to a ramp along the first cut\"\n      ]\n    },\n    {\n      \"n\": \"Through Holes 6.6\",\n      \"s\": \"ok\",\n      \"w\": 0,\n      \"notes\": [\n        \"through holes run 2.983 mm past the part bottom (Break-through 1.000 mm from the full diameter, plus the 1.983 mm drill point), the deepest to Z-2.983\",\n        \"Break-through below stock: the through hole at (10.000, 10.000) runs to Z-2.983, 2.983 mm under the stock bottom Z0.000 - whatever the stock sits on is cut there; model the parallels, spoil board or fixture under it so the fixture laws judge it, or lower the Break-through\"\n      ]\n    },\n    {\n      \"n\": \"Blind Holes 5.0\",\n      \"s\": \"ok\",\n      \"w\": 0\n    },\n    {\n      \"n\": \"Chamfer X0\",\n      \"s\": \"ok\",\n      \"w\": 0\n    },\n",
+  "errors": [],
+  "final_text": "Everything checks out. Final state:\n\n## Done \u2014 `program.camproj` saved, `program.nc` posted with the Haas post\n\n**Setup:** `demo_bracket` (120 \u00d7 80 \u00d7 20), stock 124 \u00d7 84 \u00d7 21 from `(-2,-2,0)`, WCS `G54` at `(0,0,0)`, G21 metric, Haas VF-2, flood coolant, AL6061.\n\n**Tool crib (cleaned up):** T1 face mill \u00d850, T2 \u00d810 3FL, T3 \u00d86 3FL, T4 \u00d86.6 drill, T5 \u00d85.0 drill, T7 \u00d810 90\u00b0 chamfer mill. The leftover unused duplicate \"T7 Chamfer Mill 10\" (T6) was removed; numbering stayed T1\u2013T5, T7.\n\n**Operations, in posted order (9):**\n\n| # | Operation | Tool | Depth reached |\n|---|---|---|---|\n| 1 | Face Top | T1 \u00d850 | Z20 (stock top Z21) |\n| 2 | Outer Profile, outside, 5mm steps, ramp entry | T2 \u00d810 | Z0 |\n| 3 | Closed Pocket 50\u00d730 R5, helical entry | T3 \u00d86 | Z12 |\n| 4 | Open Slot 25\u00d78, entering from open air | T3 \u00d86 | Z14 |\n| 5 | Through Holes 4\u00d7 \u00d86.6, G81 | T4 \u00d86.6 | Z-2.983 (breaks through) |\n| 6 | Blind Holes 2\u00d7 \u00d85.0, G81 | T5 \u00d85.0 | Z8 |\n| 7\u20139 | Chamfers X0 / Y0 / Y80, 1\u00d745\u00b0 | T7 \u00d810 90\u00b0 | Z19 |\n\n**Verification:** `verify` \u2192 `ok: true`, gate `ok`, zero findings, every operation `status: \"ok\"`. Notes (not failures): the open slot's entry helix can't fit at that level so it stands down to a ramp along the first cut \u2014 a valid ramp entry, not a plunge; and the \u00d86.6 drills break through to `Z-2.983`, so the part must sit on parallels/spoil board.\n\n**Post:** `program.nc` \u2014 1622 lines, 9 ops, `%` / `O00001 (DEMO BRACKET)` header, Haas-style blocks, `M30` at the end (the old `(VMC 3-AXIS)` gener",
+  "first_30_events": [
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "placeholder"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-6\n.git\\\ndemo_bracket.step\nopencode.json\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"active_setup\": null,\n  \"can_redo\": false,\n  \"can_undo\": false,\n  \"document\": null,\n  \"machine\": {\n    \"definition\": null,\n    \"path\": null\n  },\n  \"models\": [],\n  \"operations\": [],\n  \"profiles\": [],\n  \"setups\": [\n    {\n      \"model_refe"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  \"tools.camcraft.export_holders \u2014 Write the document's user holders (each holder in the component table that is not built in\",\n  \"tools.camcraft.export_tool_library \u2014 Write the document's tools to a CamCraft library (.camtools), a Tormac"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types",
+        "list_tool_catalog",
+        "list_posts"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"types\": {\n    \"kinds\": [\n      {\n        \"fields\": [\n          {\n            \"default\": null,\n            \"name\": \"blend_radius\",\n            \"optional\": true,\n            \"type\": \"number\"\n          },\n          {\n            \"default\""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"tools\": [\n    {\n      \"definition\": {\n        \"corner_r\": 0,\n        \"diameter\": 2,\n        \"feed\": 600,\n        \"flute_len\": 6,\n        \"flutes\": 2,\n        \"holder_d\": 44,\n        \"holder_len\": 35,\n        \"kind\": \"end_mill\",\n       "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"add_tool\": [\n    \"tools.camcraft.add_tool({\\n  /** A list_tool_catalog name to copy. */\\n  catalog?: string,\\n  /**\\n   * A full tool definition (get_job's tool shape). Optional catalog keys part_number, vendor, coating, helix_deg (0-9"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"changes\": {\n    \"chains\": {\n      \"added\": 0,\n      \"carried\": 1538,\n      \"missing\": 0\n    },\n    \"faces\": {\n      \"added\": 0,\n      \"carried\": 7487,\n      \"missing\": 0\n    },\n    \"patches\": {\n      \"added\": 0,\n      \"carried\": 7,\n   "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "detect_pockets"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"models\": [\n    {\n      \"bounds\": {\n        \"max\": [\n          120,\n          80,\n          20\n        ],\n        \"min\": [\n          0,\n          0,\n          0\n        ]\n      },\n      \"facets\": 11402,\n      \"fixture\": false,\n      \"na"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"list_features\": [\n    \"tools.camcraft.list_features({\\n  /**\\n   * Short rows (id, name and the facts a pick is chosen by; counts in place of loops and bounds) for a small context window (default false).\\n   */\\n  compact?: boolean,\\n "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"chains\": [\n    {\n      \"closed\": false,\n      \"edges\": 1,\n      \"id\": \"chain:0x01505e4b453a316e\",\n      \"length\": 25,\n      \"name\": \"Edge 46 of 'demo_bracket'\"\n    },\n    {\n      \"closed\": false,\n      \"edges\": 1,\n      \"id\": \"chain:0x"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_features"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"count\": 50,\n  \"sample\": {\n    \"bounds\": {\n      \"max\": [\n        120,\n        44,\n        20\n      ],\n      \"min\": [\n        95,\n        44,\n        20\n      ]\n    },\n    \"closed\": false,\n    \"edges\": 1,\n    \"end\": [\n      95,\n      44"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_holder_library"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"count\": 347,\n  \"entries\": [\n    {\n      \"clamp\": {\n        \"kind\": \"ER\",\n        \"max_shank\": 10,\n        \"min_shank\": 0.5,\n        \"nut_d\": 32,\n        \"nut_len\": 17.5\n      },\n      \"default_gauge_len\": 60,\n      \"max_gauge_len\": 500"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "load_machine"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"default_holder\": \"CAT40 ER32\",\n  \"machine\": \"HAAS VF-2\",\n  \"path\": \"built-in: Haas VF-2\",\n  \"post_offer\": null,\n  \"setup\": null,\n  \"spindle_mount\": \"CAT40\",\n  \"table\": {\n    \"max\": [\n      762,\n      406,\n      -508\n    ],\n    \"min\": ["
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_units",
+        "set_work_material",
+        "set_program",
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "set_units: invalid parameters: the document is already in Millimeters"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_work_material",
+        "set_program",
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "[\n  \"Error: set_work_material: invalid parameters: that workpiece material is already stated\",\n  {\n    \"comment\": \"DEMO BRACKET\",\n    \"number\": 1\n  },\n  {\n    \"failed\": \"T1 Face Mill 50\",\n    \"err\": \"Error: add_tool: bad tool definition: mi"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  {\n    \"failed\": \"T1 Face Mill 50\",\n    \"err\": \"Error: add_tool: an entity named 'T1 Face Mill 50' already exists\"\n  },\n  {\n    \"failed\": \"T2 End Mill 10\",\n    \"err\": \"Error: add_tool: an entity named 'T2 End Mill 10' already exists\"\n  }"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  {\n    \"definition\": {\n      \"corner_r\": 0,\n      \"diameter\": 50,\n      \"feed\": 2000,\n      \"flute_len\": 8,\n      \"flutes\": 4,\n      \"holder_d\": 60,\n      \"holder_len\": 40,\n      \"kind\": \"end_mill\",\n      \"material_group\": \"aluminum\",\n  "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "delete_tool",
+        "set_tool_number",
+        "edit_tool",
+        "edit_tool",
+        "edit_tool"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "[\n  \"Error: delete_tool: tool 'T7 Chamfer Mill 10 90' is used by operation Chamfer X0 (and 2 more) - give the operation another tool first (set_tool); nothing deleted\",\n  \"Error: set_tool_number: invalid parameters: tool number 7 is already"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"ops\": [\n    {\n      \"name\": \"Face Top\",\n      \"kind\": \"Face\",\n      \"tool\": \"T1 Face Mill 50\",\n      \"params\": {\n        \"face\": {\n          \"clearance_z\": {\n            \"offset\": 46,\n            \"reference\": \"fixed\"\n          },\n     "
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\trace.jsonl, lines 1-50\n1: {\"type\":\"step_start\",\"timestamp\":1796626445304,\"sessionID\":\"ses_db0b834fdffeROhhJDl5AwfXzV\",\"part\":{\"id\":\"prt_24f47f3f8001uTjIf59zEdgbDt\",\"sessionI"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"profiles\": [\n    {\n      \"bounds\": {\n        \"max\": [\n          60,\n          40\n        ],\n        \"min\": [\n          -60,\n          -40\n        ]\n      },\n      \"chains\": {\n        \"closed\": 1,\n        \"open\": 0,\n        \"rejected\": "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "ReferenceError: Unknown identifier 'setTimeout'. (line 2, col 22)"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"opsA\": 9,\n  \"opsB\": 9,\n  \"namesA\": [\n    \"Face Top\",\n    \"Outer Profile\",\n    \"Closed Pocket\",\n    \"Open Slot\",\n    \"Through Holes 6.6\",\n    \"Blind Holes 5.0\",\n    \"Chamfer X0\",\n    \"Chamfer Y0\",\n    \"Chamfer Y80\"\n  ],\n  \"namesB\": [\n  "
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read directory <workspace>, entries 1-8\n.git\\\ndemo_bracket.step\nopencode.json\nprogram.camproj\nprogram.nc\nspec.json\nstderr.log\ntrace.jsonl"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "verify"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"findings\": [],\n  \"gate\": {\n    \"ok\": true,\n    \"problems\": []\n  },\n  \"held_by\": [],\n  \"ok\": true,\n  \"operations\": [\n    {\n      \"key\": \"Face Top\",\n      \"kind\": \"Face\",\n      \"name\": \"Face Top\",\n      \"setup\": null,\n      \"status\": \"ok"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_operation_geometry"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"Face Top\": {\n    \"area\": {\n      \"containment\": null,\n      \"corner\": \"round\",\n      \"extension\": 0,\n      \"extra\": [],\n      \"offset\": 0,\n      \"open\": null,\n      \"outer_offset\": 0\n    },\n    \"area_applies\": true,\n    \"chain_override"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\program.nc, lines 1-60\n1: %\n2: (VMC 3-AXIS)\n3: G21\n4: (OPERATION: Face Top - FACE - G54)\n5: G17 G90 G94 G54 G40 G49 G80\n6: (T1 T1 Face Mill 50 - FLAT END MILL D50)\n7: T1 M6\n8"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"render_stock\": [\n    \"tools.camcraft.render_stock({\\n  /** Image height in pixels (default 480). @integer @minimum 16 @maximum 2048 */\\n  height?: number,\\n  /** Overlay every operation's moves: feed blue, plunge amber, rapid red (defa"
+    }
+  ]
+}

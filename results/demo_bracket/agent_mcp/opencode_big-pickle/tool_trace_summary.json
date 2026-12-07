@@ -1,0 +1,291 @@
+{
+  "turns": 26,
+  "cost_usd": 0.0,
+  "tokens": {
+    "input": 72344,
+    "output": 3818,
+    "reasoning": 7701,
+    "cache_read": 1033856,
+    "cache_write": 0
+  },
+  "total_tool_calls": 27,
+  "mcp_tool_calls": 43,
+  "mcp_tool_errors": 1,
+  "distinct_tools": 17,
+  "verify_calls": 0,
+  "post_calls": 0,
+  "tool_counts": {
+    "execute": 25,
+    "camcraft.add_tool": 9,
+    "camcraft.get_job": 8,
+    "camcraft.set_tool_number": 4,
+    "camcraft.add_operation": 3,
+    "camcraft.detect_pockets": 3,
+    "camcraft.add_hole_pattern": 2,
+    "camcraft.fit_stock": 2,
+    "camcraft.list_operation_types": 2,
+    "camcraft.list_tool_catalog": 2,
+    "camcraft.place_setup_origin": 2,
+    "camcraft.set_work_material": 2,
+    "camcraft.set_work_offset": 2,
+    "camcraft.add_setup": 1,
+    "camcraft.import_model": 1,
+    "glob": 1,
+    "read": 1
+  },
+  "last_verify_preview": null,
+  "errors": [],
+  "final_text": "I'll start by exploring the workspace and the CamCraft tool catalog.",
+  "first_30_events": [
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "start"
+    },
+    {
+      "tool": "read",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "Read file <workspace>\\spec.json, lines 1-107\n1: {\r\n2:   \"part_name\": \"demo_bracket\",\r\n3:   \"step_file\": \"parts/demo_bracket/demo_bracket.step\",\r\n4:   \"step_sha256\": \"a43fa46a282c9d81b2ba12d9459d43a056734f9c4a9c"
+    },
+    {
+      "tool": "glob",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "<workspace>\\trace.jsonl\n<workspace>\\stderr.log\n<workspace>\\spec.json\n<workspace>\\opencode.json\n<workspace>"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"items\": [\n    {\n      \"path\": \"tools.camcraft.activate_setup\",\n      \"description\": \"Make a declared setup the active one: where new operations, stock and WCS edits go.\",\n      \"signature\": \"tools.camcraft.activate_setup({\\n  /** A dec"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"get_job\": [\n    {\n      \"p\": \"tools.camcraft.get_job\",\n      \"d\": \"The whole document as JSON: setups (each with model_reference: a solid part, or the virtual reference of its placed DXF profiles), stock, work offsets, models (one impo"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "import_model"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"facets\": 11402,\n  \"model\": \"demo_bracket\",\n  \"notes\": [\n    \"length unit: mm (stated by the file)\"\n  ]\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\"active_setup\":null,\"can_redo\":false,\"can_undo\":true,\"document\":null,\"machine\":{\"definition\":null,\"path\":null},\"models\":[{\"bounds\":{\"max\":[120,80,20],\"min\":[0,0,0]},\"facets\":11402,\"fixture\":false,\"name\":\"demo_bracket\",\"source\":{\"path\":\"S:\\"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"set_stock\": [\n    \"tools.camcraft.set_raw_stock_only({\\n  /** true: the source model is raw stock only; false: judge it as the part (default). */\\n  on: boolean,\\n  /**\\n   * For a single upright setup on a model of previously cut stoc"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"a\": [\n    {\n      \"p\": \"tools.camcraft.set_stock\",\n      \"s\": \"tools.camcraft.set_stock({\\n  /** A custom turn in degrees instead of axis: {yaw, pitch, roll}, each 0 when absent. */\\n  angles_deg?: {\\n    pitch?: number,\\n    roll?: nu"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  \"tools.camcraft.fit_stock :: Fit the active setup's stock to its part models, as the Stock page's Fit to Models does: a box (`shape` \\\"box\\\", the defau\",\n  \"tools.camcraft.render_stock :: Render the program's simulated stock as a PNG (a"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"a\": \"tools.camcraft.fit_stock({\\n  /** Allowance in mm on every side (default 2). */\\n  margin?: number,\\n  /** The stock shape to fit (default box). */\\n  shape?: \\\"box\\\" | \\\"cylinder\\\",\\n  /** Per-side allowances in mm: [-X, +X, -Y, "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_setup",
+        "fit_stock",
+        "place_setup_origin",
+        "set_work_offset",
+        "set_work_material",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "fit_stock: stock fit refused: every side's allowance must be zero or more"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job",
+        "fit_stock",
+        "place_setup_origin",
+        "set_work_offset",
+        "set_work_material",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"setups0\": [\n    \"Setup1\"\n  ],\n  \"s\": {\n    \"stock\": {\n      \"box\": {\n        \"dx\": 124,\n        \"dy\": 84,\n        \"dz\": 21\n      }\n    }\n  },\n  \"o\": {\n    \"origin\": [\n      0,\n      0,\n      0\n    ],\n    \"rotation\": [\n      0,\n      0,"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\"kinds\":[{\"fields\":[{\"default\":null,\"name\":\"blend_radius\",\"optional\":true,\"type\":\"number\"},{\"default\":null,\"name\":\"blend_turns\",\"optional\":true,\"type\":\"boolean\"},{\"default\":{\"offset\":25,\"reference\":\"top_of_stock\"},\"name\":\"clearance_z\",\"typ"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_operation_types"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\"kinds\":[{\"fields\":[{\"default\":null,\"name\":\"bottom_z\",\"optional\":true,\"type\":\"any\"},{\"default\":null,\"name\":\"break_through\",\"optional\":true,\"type\":\"number\"},{\"default\":\"full_diameter\",\"name\":\"break_through_from\",\"type\":\"string\",\"values\":[\"f"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\"tools\":[{\"definition\":{\"corner_r\":0,\"diameter\":2,\"feed\":600,\"flute_len\":6,\"flutes\":2,\"holder_d\":44,\"holder_len\":35,\"kind\":\"end_mill\",\"material_group\":\"aluminum\",\"nose_radius\":0,\"pitch\":0,\"rpm\":18000,\"shank_d\":4,\"shank_len\":40,\"tip_angle\":"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "list_tool_catalog"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  \"EM-0200-2FL | end_mill d=2 tip=0 fl=2\",\n  \"EM-0300-2FL | end_mill d=3 tip=0 fl=2\",\n  \"EM-0400-2FL | end_mill d=4 tip=0 fl=2\",\n  \"EM-0600-4FL | end_mill d=6 tip=0 fl=4\",\n  \"EM-0800-4FL | end_mill d=8 tip=0 fl=4\",\n  \"EM-1000-4FL | end_mi"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "detect_pockets"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"count\": 4,\n  \"features\": [\n    {\n      \"area\": 19.603222395016004,\n      \"boundary\": [\n        [\n          27.458263421041433,\n          40.45490763103036\n        ],\n        [\n          27.403497395467582,\n          40.68789553711343\n "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool",
+        "add_tool",
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "add_tool: bad tool definition: missing field `holder_d`"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool",
+        "add_tool",
+        "add_tool"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"tu\": {\n    \"holder\": null,\n    \"holder_from\": null,\n    \"note\": null,\n    \"number\": 1,\n    \"posts_as\": 1,\n    \"tool\": \"T1 Face Mill 50\",\n    \"warning\": null\n  },\n  \"t2\": {\n    \"holder\": null,\n    \"holder_from\": null,\n    \"note\": null,\n"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_tool",
+        "add_tool",
+        "add_tool",
+        "set_tool_number",
+        "set_tool_number",
+        "set_tool_number",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": true,
+      "output_preview": "Invalid arguments for tool \"camcraft_set_tool_number\":\n- tool: Missing key\n\nArguments provided:\n{\n  \"number\": 4\n}\n\nUpdate the arguments and call the tool again."
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"s\": \"tools.camcraft.set_tool_number({\\n  /** The tool number, 1-99999. @integer */\\n  number: number,\\n  /** A document tool's name. */\\n  tool: string,\\n}): Promise<unknown>\",\n  \"tools\": [\n    {\n      \"name\": \"T1 Face Mill 50\",\n      "
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "set_tool_number"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"number\": 7,\n  \"posts_as\": 7,\n  \"tool\": \"T7 Chamfer Mill 10 90\"\n}"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation",
+        "detect_pockets"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"face\": {\n    \"kind\": \"Face\",\n    \"operation\": \"Face Top\",\n    \"status\": \"never\"\n  },\n  \"pocket\": {\n    \"count\": 4,\n    \"created\": {\n      \"feature\": 2,\n      \"kind\": \"2D Pocket\",\n      \"operation\": \"Pocket 50x30\",\n      \"status\": \"neve"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "detect_pockets",
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"slot\": {\n    \"feature\": 3,\n    \"kind\": \"2D Pocket\",\n    \"operation\": \"Slot Open 25x8\",\n    \"status\": \"never\"\n  },\n  \"ops\": [\n    {\n      \"name\": \"Face Top\",\n      \"kind\": \"Face\",\n      \"area\": \"stock\"\n    },\n    {\n      \"name\": \"Pocket"
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "get_job"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "[\n  {\n    \"name\": \"Face Top\",\n    \"kind\": \"Face\",\n    \"params\": {\n      \"face\": {\n        \"clearance_z\": {\n          \"offset\": 25,\n          \"reference\": \"top_of_stock\"\n        },\n        \"climb\": true,\n        \"cut_z\": {\n          \"offset\""
+    },
+    {
+      "tool": "execute",
+      "camcraft_methods": [
+        "add_operation",
+        "add_hole_pattern",
+        "add_hole_pattern",
+        "add_operation"
+      ],
+      "status": "completed",
+      "is_error": false,
+      "output_preview": "{\n  \"contour\": {\n    \"kind\": \"2D Contour\",\n    \"operation\": \"Outer Profile\",\n    \"status\": \"never\"\n  },\n  \"drill1\": {\n    \"holes\": 4,\n    \"operations\": [\n      \"Through Holes 6.6\"\n    ],\n    \"status\": \"never\",\n    \"top\": 20\n  },\n  \"drill2\":"
+    }
+  ]
+}
