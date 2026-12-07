@@ -1,0 +1,50 @@
+{
+  "schema": "cam-mcp-benchmark.agent-summary.v1",
+  "updated_utc": "2026-12-07T09:04:35Z",
+  "part": "parts/yup_step_block/yup_step_block.step",
+  "camcraft_cli": "0.29.0-fork-34c077d19",
+  "run_count": 1,
+  "runs": [
+    {
+      "schema": "cam-mcp-benchmark.agent-run.v1",
+      "timestamp_utc": "2026-12-07T08:55:58Z",
+      "part": "yup_step_block",
+      "model": "bolt/nemotron-3.5-bolt-e4b",
+      "slug": "bolt_nemotron-3.5-bolt-e4b",
+      "camcraft_cli_version": "0.29.0-fork-34c077d19",
+      "camcraft_cli_sha256": "07d4de00ccdf2cfd6d9f237e5cd498a0a1077227295870c19a3c8a9c0b9d9cb9",
+      "step_file": "parts/yup_step_block/yup_step_block.step",
+      "step_sha256": "845d0dbc13b959ddf71bfa9307715fd302584d0c84defd32976dce86bc98e602",
+      "prompt_file": "harnesses/agent_mcp_prompt_yup.md",
+      "prompt_sha256": "d23cd1b6707f7196760bd27972cd76beaf6488b0fb02c2e16b7f9f8cd00dacd8",
+      "wall_s": 722.54,
+      "returncode": -9,
+      "timed_out": true,
+      "turns": 41,
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 60765,
+        "output": 8094,
+        "reasoning": 0,
+        "cache_read": 602826,
+        "cache_write": 0
+      },
+      "mcp_tool_calls": 21,
+      "mcp_tool_errors": 5,
+      "distinct_tools": 17,
+      "verify_calls": 1,
+      "post_calls": 1,
+      "posted_nc": false,
+      "nc_bytes": 0,
+      "nc_sha256": null,
+      "saved_camproj": false,
+      "camproj_operations_count": 0,
+      "camproj_operations": [],
+      "tool_map_source": "none",
+      "score": null,
+      "entry_0_1mm": null,
+      "entry_0_05mm": null,
+      "errors": []
+    }
+  ]
+}

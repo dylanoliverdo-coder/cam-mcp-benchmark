@@ -1,0 +1,82 @@
+{
+  "nc_file": "program.nc",
+  "nc_sha256": "dce16e91748dfe5a2a8a7e7ef39ca967b7611a908407d48d60d29e3d6ecf68ea",
+  "cell_mm": 0.05,
+  "stock_bbox_mm": [
+    -2.0,
+    -2.0,
+    0.0,
+    102.0,
+    82.0,
+    31.0
+  ],
+  "stock_bite_threshold_mm": 0.01,
+  "excluded_machine_coordinate_blocks": 2,
+  "parse_warnings": [],
+  "unmapped_below_top_moves": [],
+  "operations": [
+    {
+      "operation": "T1",
+      "tool": 1,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T2",
+      "tool": 2,
+      "below_top_rapids": 3,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 213
+    },
+    {
+      "operation": "T2",
+      "tool": 2,
+      "below_top_rapids": 11,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 923
+    },
+    {
+      "operation": "T2",
+      "tool": 2,
+      "below_top_rapids": 11,
+      "milling_axial_descents": 4,
+      "descending_xy_feed_segments": 71
+    },
+    {
+      "operation": "T4",
+      "tool": 4,
+      "below_top_rapids": 16,
+      "milling_axial_descents": 0,
+      "descending_xy_feed_segments": 0
+    },
+    {
+      "operation": "T7",
+      "tool": 7,
+      "below_top_rapids": 1,
+      "milling_axial_descents": 1,
+      "descending_xy_feed_segments": 0
+    }
+  ],
+  "findings": [
+    {
+      "operation": "T7",
+      "tool": 7,
+      "segment": 3,
+      "kind": "axial",
+      "from_xyz_mm": [
+        100.0,
+        80.0,
+        56.0
+      ],
+      "to_xyz_mm": [
+        100.0,
+        80.0,
+        29.0
+      ],
+      "max_bite_mm": 0.9646,
+      "stock_mm3": 0.2618
+    }
+  ],
+  "ok": false
+}

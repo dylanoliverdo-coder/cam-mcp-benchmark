@@ -133,6 +133,10 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=600000, help="Number of B-rep samples (default: 600000)")
     ap.add_argument("--sweep-thread-mill", action="store_true", help="Also run physical T6 thread-mill sweep variant")
     ap.add_argument("--export-stl", action="store_true", help="Export closed machined STL via exact.mesh_nets")
+    ap.add_argument("--stock-min", type=float, nargs=3, default=STOCK_MIN_MM, metavar=("X", "Y", "Z"), help="Stock blank min corner in mm")
+    ap.add_argument("--stock-max", type=float, nargs=3, default=STOCK_MAX_MM, metavar=("X", "Y", "Z"), help="Stock blank max corner in mm")
+    ap.add_argument("--probe-cap-mm", type=float, default=20.0, help="Maximum probe distance in mm")
+    ap.add_argument("--no-default-blind-holes", action="store_true", help="Do not apply demo_bracket blind-hole expected mask")
     args = ap.parse_args()
     if args.setup is not None and args.sweep_thread_mill:
         ap.error("--sweep-thread-mill applies only to the default demo tool map")
@@ -162,8 +166,10 @@ def main() -> int:
         freecadcmd=args.freecad_cmd,
         millbill_src=mb_src,
     )
-    features = default_blind_hole_features()
-    stock_raw = box_mesh(STOCK_MIN_MM, STOCK_MAX_MM)
+    features = [] if args.no_default_blind_holes else default_blind_hole_features()
+    stock_min = list(args.stock_min)
+    stock_max = list(args.stock_max)
+    stock_raw = box_mesh(stock_min, stock_max)
     setup = json.loads(args.setup.read_text(encoding="utf-8")) if args.setup is not None else None
     frame = Frame(setup["up"], setup["translation_mm"]) if setup else Frame("+Z", [0.0, 0.0, 0.0])
     operations = setup["operations"] if setup else []
@@ -172,9 +178,9 @@ def main() -> int:
         t0 = time.perf_counter()
         tools = setup["tools"] if setup else default_demo_bracket_tools(sweep_thread_mill=sweep_thread)
         wp, per = E.workpiece(stock_raw, [(frame, args.nc, operations, tools)], rapids=True, arc_tol=E.ARC_TOL, cell=2.0)
-        sd = surface_metric(samples, wp.inside, args.tol_mm, features=features, max_probe=20.0)
+        sd = surface_metric(samples, wp.inside, args.tol_mm, features=features, max_probe=args.probe_cap_mm)
         P, N, w, face = samples["P"], samples["N"], samples["w"], samples["face"]
-        L = stl_eval.probe_ladder(args.tol_mm, 20.0)
+        L = stl_eval.probe_ladder(args.tol_mm, args.probe_cap_mm)
         ex = stl_eval._run_length(wp.inside, P, N, 1.0, L, True)
         gg = stl_eval._run_length(wp.inside, P, N, -1.0, L, False)
         win = (ex < args.tol_mm - 1e-9) & (gg < args.tol_mm - 1e-9)
@@ -204,7 +210,7 @@ def main() -> int:
         "nc_file": args.nc.name,
         "step_file": args.step.name,
         "setup_file": args.setup.name if args.setup is not None else None,
-        "stock_bbox_mm": [*STOCK_MIN_MM, *STOCK_MAX_MM],
+        "stock_bbox_mm": [*stock_min, *stock_max],
         "tol_mm": args.tol_mm,
         "samples": args.samples,
         "arc_tol_mm": E.ARC_TOL,

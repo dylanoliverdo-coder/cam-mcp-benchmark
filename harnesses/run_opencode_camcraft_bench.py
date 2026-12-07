@@ -36,6 +36,31 @@ PART_STEP = REPO_ROOT / "parts" / "demo_bracket" / "demo_bracket.step"
 PART_SPEC = REPO_ROOT / "parts" / "demo_bracket" / "spec.json"
 DEFAULT_RESULTS = REPO_ROOT / "results" / "demo_bracket" / "agent_mcp"
 
+PARTS_REGISTRY: dict[str, dict[str, Any]] = {
+    "demo_bracket": {
+        "prompt": HARNESS_DIR / "agent_mcp_prompt.md",
+        "input_step": REPO_ROOT / "parts" / "demo_bracket" / "demo_bracket.step",
+        "score_step": REPO_ROOT / "parts" / "demo_bracket" / "demo_bracket.step",
+        "spec": REPO_ROOT / "parts" / "demo_bracket" / "spec.json",
+        "stock_min": [-2.0, -2.0, 0.0],
+        "stock_max": [122.0, 82.0, 21.0],
+        "probe_cap_mm": 20.0,
+        "no_default_blind_holes": False,
+        "results_dir": REPO_ROOT / "results" / "demo_bracket" / "agent_mcp",
+    },
+    "yup_step_block": {
+        "prompt": HARNESS_DIR / "agent_mcp_prompt_yup.md",
+        "input_step": REPO_ROOT / "parts" / "yup_step_block" / "yup_step_block.step",
+        "score_step": REPO_ROOT / "parts" / "yup_step_block" / "yup_step_block_zup_ref.step",
+        "spec": REPO_ROOT / "parts" / "yup_step_block" / "spec.json",
+        "stock_min": [-2.0, -2.0, 0.0],
+        "stock_max": [102.0, 82.0, 31.0],
+        "probe_cap_mm": 30.0,
+        "no_default_blind_holes": True,
+        "results_dir": REPO_ROOT / "results" / "yup_step_block" / "agent_mcp",
+    },
+}
+
 DEFAULT_OPENCODE = Path(shutil.which("opencode") or "opencode")
 
 
@@ -353,6 +378,7 @@ def write_workspace_config(
 def run_one_model(
     model: str,
     *,
+    part_name: str,
     opencode_exe: Path,
     camcraft_cli: Path,
     millbill_python: Path,
@@ -365,8 +391,14 @@ def run_one_model(
     bolt_url: str,
     rescore_existing: bool = False,
 ) -> dict[str, Any]:
+    part_cfg = PARTS_REGISTRY[part_name]
+    input_step: Path = part_cfg["input_step"]
+    score_step: Path = part_cfg["score_step"]
+    part_spec: Path = part_cfg["spec"]
+    prompt_file: Path = part_cfg["prompt"]
+
     slug = slugify_model(model)
-    work_dir = work_root / slug
+    work_dir = work_root / part_name / slug
     if not rescore_existing:
         if work_dir.exists():
             shutil.rmtree(work_dir)
@@ -374,11 +406,11 @@ def run_one_model(
 
         # Minimal isolated git workspace with only the public part + spec
         subprocess.run(["git", "init", "-q"], cwd=str(work_dir), check=True)
-        shutil.copy2(PART_STEP, work_dir / "demo_bracket.step")
-        shutil.copy2(PART_SPEC, work_dir / "spec.json")
+        shutil.copy2(input_step, work_dir / input_step.name)
+        shutil.copy2(part_spec, work_dir / "spec.json")
         write_workspace_config(work_dir, camcraft_cli, model, bolt_url)
 
-    prompt = PROMPT_FILE.read_text(encoding="utf-8")
+    prompt = prompt_file.read_text(encoding="utf-8")
     trace_path = work_dir / "trace.jsonl"
     stderr_path = work_dir / "stderr.log"
 
@@ -496,12 +528,17 @@ def run_one_model(
             str(millbill_python),
             str(HARNESS_DIR / "score_nc_millbill_exact.py"),
             "--nc", str(dest_nc),
-            "--step", str(PART_STEP),
+            "--step", str(score_step),
             "--millbill-src", str(millbill_src),
             "--freecad-cmd", str(freecad_cmd),
             "--cache-dir", str(cache_dir),
             "--out-dir", str(score_tmp),
+            "--stock-min", *[str(x) for x in part_cfg["stock_min"]],
+            "--stock-max", *[str(x) for x in part_cfg["stock_max"]],
+            "--probe-cap-mm", str(part_cfg["probe_cap_mm"]),
         ]
+        if part_cfg["no_default_blind_holes"]:
+            score_cmd.append("--no-default-blind-holes")
         if setup_path is not None:
             score_cmd += ["--setup", str(setup_path)]
         print(f"    scoring {dest_nc.name} ({nc_bytes} B, tools={tool_map_source})...", flush=True)
@@ -543,6 +580,8 @@ def run_one_model(
                 "--nc", str(dest_nc),
                 "--millbill-src", str(millbill_src),
                 "--cell-mm", str(cell),
+                "--stock-min", *[str(x) for x in part_cfg["stock_min"]],
+                "--stock-max", *[str(x) for x in part_cfg["stock_max"]],
                 "--out", str(out_dir / fname),
             ]
             if setup_path is not None:
@@ -565,22 +604,27 @@ def run_one_model(
             else:
                 trace["errors"].append(f"entry_{cell}_failed rc={er.returncode}: {(er.stderr or er.stdout)[:200]}")
 
-    # Write clean trace summary (without giant raw blobs)
+    # Write clean trace summary (scrubbing local workspace paths for public reproducibility)
     trace_summary = {k: v for k, v in trace.items() if k != "trace_events"}
     trace_summary["first_30_events"] = trace["trace_events"][:30]
-    (out_dir / "tool_trace_summary.json").write_text(json.dumps(trace_summary, indent=2) + "\n", encoding="utf-8")
+    ts_json = json.dumps(trace_summary, indent=2) + "\n"
+    wd_fwd = str(work_dir.resolve()).replace("\\", "/")
+    wd_bck = str(work_dir.resolve()).replace("\\", "\\\\")
+    ts_json = ts_json.replace(wd_bck, "<workspace>").replace(wd_fwd, "<workspace>")
+    (out_dir / "tool_trace_summary.json").write_text(ts_json, encoding="utf-8")
 
     receipt = {
         "schema": "cam-mcp-benchmark.agent-run.v1",
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "part": part_name,
         "model": model,
         "slug": slug,
         "camcraft_cli_version": "0.29.0-fork-34c077d19",
         "camcraft_cli_sha256": sha256_file(camcraft_cli),
-        "step_file": "parts/demo_bracket/demo_bracket.step",
-        "step_sha256": sha256_file(PART_STEP),
-        "prompt_file": "harnesses/agent_mcp_prompt.md",
-        "prompt_sha256": sha256_file(PROMPT_FILE),
+        "step_file": str(input_step.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "step_sha256": sha256_file(input_step),
+        "prompt_file": str(prompt_file.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "prompt_sha256": sha256_file(prompt_file),
         "wall_s": wall_s,
         "returncode": rc,
         "timed_out": timed_out,
@@ -608,7 +652,7 @@ def run_one_model(
     return receipt
 
 
-def rebuild_summary(results_root: Path) -> None:
+def rebuild_summary(results_root: Path, part_name: str = "demo_bracket") -> None:
     runs = []
     for rec_path in sorted(results_root.glob("*/receipt.json")):
         runs.append(json.loads(rec_path.read_text(encoding="utf-8")))
@@ -618,10 +662,11 @@ def rebuild_summary(results_root: Path) -> None:
             r.get("wall_s") or 99999.0,
         )
     )
+    part_cfg = PARTS_REGISTRY[part_name]
     summary = {
         "schema": "cam-mcp-benchmark.agent-summary.v1",
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "part": "parts/demo_bracket/demo_bracket.step",
+        "part": str(part_cfg["input_step"].relative_to(REPO_ROOT)).replace("\\", "/"),
         "camcraft_cli": "0.29.0-fork-34c077d19",
         "run_count": len(runs),
         "runs": runs,
@@ -631,6 +676,7 @@ def rebuild_summary(results_root: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--part", choices=sorted(PARTS_REGISTRY.keys()), default="demo_bracket", help="Benchmark part to run")
     ap.add_argument("--models", nargs="+", required=True, help="OpenCode model IDs (e.g. opencode/deepseek-v4.1-flash-free)")
     ap.add_argument("--opencode-exe", type=Path, default=DEFAULT_OPENCODE, help="Path to opencode executable (default: from PATH)")
     ap.add_argument("--camcraft-cli", type=Path, required=True, help="Path to camcraft-cli executable")
@@ -639,20 +685,22 @@ def main() -> int:
     ap.add_argument("--freecad-cmd", type=Path, default=Path(os.environ.get("FREECADCMD", "FreeCADCmd")), help="Path to FreeCADCmd (or set FREECADCMD)")
     ap.add_argument("--cache-dir", type=Path, default=REPO_ROOT / "out" / "brep-samples")
     ap.add_argument("--work-root", type=Path, default=REPO_ROOT / "out" / "agent_runs")
-    ap.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    ap.add_argument("--results-dir", type=Path, default=None)
     ap.add_argument("--timeout-sec", type=int, default=720)
     ap.add_argument("--bolt-url", type=str, default="http://127.0.0.1:18081/v1")
     ap.add_argument("--skip-summary", action="store_true", help="Skip rewriting summary.json (useful when running models in parallel)")
     ap.add_argument("--rescore-existing", action="store_true", help="Re-parse and rescore an existing workspace without re-invoking OpenCode")
     args = ap.parse_args()
 
-    args.results_dir.mkdir(parents=True, exist_ok=True)
+    results_dir = args.results_dir or PARTS_REGISTRY[args.part]["results_dir"]
+    results_dir.mkdir(parents=True, exist_ok=True)
     args.cache_dir.mkdir(parents=True, exist_ok=True)
     args.work_root.mkdir(parents=True, exist_ok=True)
 
     for m in args.models:
         run_one_model(
             m,
+            part_name=args.part,
             opencode_exe=args.opencode_exe,
             camcraft_cli=args.camcraft_cli,
             millbill_python=args.millbill_python,
@@ -660,16 +708,16 @@ def main() -> int:
             freecad_cmd=args.freecad_cmd,
             cache_dir=args.cache_dir,
             work_root=args.work_root,
-            results_root=args.results_dir,
+            results_root=results_dir,
             timeout_sec=args.timeout_sec,
             bolt_url=args.bolt_url,
             rescore_existing=args.rescore_existing,
         )
         if not args.skip_summary:
-            rebuild_summary(args.results_dir)
+            rebuild_summary(results_dir, args.part)
 
     if not args.skip_summary:
-        print(f"\nUpdated {args.results_dir / 'summary.json'}")
+        print(f"\nUpdated {results_dir / 'summary.json'}")
     return 0
 
 

@@ -1,0 +1,94 @@
+{
+  "variant": "hybrid_hsm",
+  "wall_s": 67.45,
+  "memory_mib": {
+    "rss_mib": 73.29,
+    "peak_rss_mib": 133.09,
+    "private_mib": 39.84,
+    "peak_pagefile_mib": 129.08
+  },
+  "move_res": {
+    "model": "yup_step_block",
+    "origin": [
+      0.0,
+      80.0,
+      0.0
+    ],
+    "rotation": [
+      0.7071067811865476,
+      0.0,
+      0.0,
+      0.7071067811865476
+    ],
+    "stock": []
+  },
+  "stock_res": {
+    "stock": {
+      "box": {
+        "dx": 104.0,
+        "dy": 84.00000000000001,
+        "dz": 31.00000000000002
+      }
+    }
+  },
+  "verify_ok": true,
+  "verify_findings_count": 0,
+  "verify_findings": [],
+  "posted": true,
+  "nc_sha256": "ca19277f3a78f12025a2c7506745b8d4d068a694aecd7064dcc34f878af4646c",
+  "post_result": {
+    "lines": 12261,
+    "ops": 6,
+    "file": "program.nc"
+  },
+  "operations": [
+    {
+      "name": "OP1 FACE TOP",
+      "order": 0,
+      "tool": "T1 50MM FACE MILL",
+      "type": "face"
+    },
+    {
+      "name": "OP2 SHALLOW POCKET 0.3XD",
+      "order": 1,
+      "tool": "T2 10MM LONG 3FL ENDMILL",
+      "type": "pocket"
+    },
+    {
+      "name": "OP3 DEEP POCKET 2.0XD ADAPTIVE",
+      "order": 2,
+      "tool": "T2 10MM LONG 3FL ENDMILL",
+      "type": "adaptive2_d"
+    },
+    {
+      "name": "OP4 OUTER PROFILE",
+      "order": 3,
+      "tool": "T2 10MM LONG 3FL ENDMILL",
+      "type": "contour"
+    },
+    {
+      "name": "OP5 DRILL 4X 6.6MM THRU",
+      "order": 4,
+      "tool": "T4 6.6MM CARBIDE DRILL",
+      "type": "drill"
+    },
+    {
+      "name": "OP6 TOP CHAMFERS 1MM",
+      "order": 5,
+      "tool": "T7 10MM 90DEG CHAMFER MILL",
+      "type": "chamfer2_d"
+    }
+  ],
+  "score": {
+    "surface_within_tol_pct": 97.41,
+    "excess_cm3": 0.501,
+    "gouge_cm3": 0.0,
+    "gouge_area_pct": 0.0,
+    "cycle_time_min": 5.17
+  },
+  "entry_0_05mm": {
+    "ok": false,
+    "endmill_axial_contacts": 2,
+    "rapids_into_stock": 0
+  }
+}

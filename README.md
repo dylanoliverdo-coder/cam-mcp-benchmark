@@ -116,13 +116,20 @@ We ran **10 live models** (`9` free models via OpenCode at `$0.00` spend + local
 
 ---
 
-## 4. Where Development Goes Next
+## 4. Benchmark Suite & Where Development Goes Next
 
-This repo is evolving from a single-bracket experiment into an open benchmark for **headless CAM parity and autonomous CNC agents**. Next priorities:
+This repo is evolving from a single-bracket experiment into an open multi-part suite for **headless CAM parity and autonomous CNC agents**:
+
+- **Part 1 — `parts/demo_bracket/`** (MillBill `120 × 80 × 20 mm` bracket): 3-way CAM parity (`CamCraft` / `FreeCAD` / `Mastercam`), shop transfer proof, and the **10-model live OpenCode + CamCraft MCP leaderboard**.
+- **Part 2 — `parts/yup_step_block/` (NEW, synthetic Apache-2.0):** Sideways **`Y-up` orientation trap** + **shallow (`0.3×D`) vs. deep (`2.0×D`) pockets** + `30 mm` reach test ([full results & A/B receipts](results/yup_step_block/README.md)):
+  - Re-oriented CamCraft 0.29 `pocket` baseline hits **`100.00%`** within `±0.1 mm` (`0.001 cm³` excess, `4.26 min`, `11.3 s`, `0` native verify findings).
+  - CamCraft `hybrid_hsm` (`2D Adaptive` roughing alone on the `2.0×D` pocket) hits `97.41%` (`0.501 cm³` wall cusps, `5.17 min`), demonstrating live why adaptive roughing needs a wall finish pass and validating CamCraft's built-in VMC Z-feed limit gate.
+
+### Next Priorities
 
 1. **Close the CamCraft ↔ Mastercam feature gap:** Sync our CamCraft fork to upstream `v0.29+`, upstream engagement/verification fixes (`#5267`, `#5460`, `#5671`), add open-chain `G41/G42` wear comp with tangent leads, and replace conservative threading/pocket feeds with shop-calibrated cutting data.
 2. **Train small local models on real machining judgment:** Pair physics-backed strategy cards (`<0.5×D` pocket vs `>1×D` HSM adaptive) and `Y-up` orientation checks with verifiable RL/SFT rewards (`0 gouges` × `print conformance` × `cycle cost`).
-3. **Expand the public STEP suite:** Add synthetic multi-setup (flip), deep-pocket (`>2×D`), and orientation-trap benchmark parts with reference swept-volume and engagement baselines.
+3. **Add Part 3 (two-setup flip part):** Extend `harnesses/build_synthetic_parts.py` with a two-setup part testing datum transfer and in-process stock handoff, plus run more models on `yup_step_block`.
 4. **Calibrate cycle times to the real floor:** Tie benchmark cycle and cost models to anonymized shop timers and live machine telemetry (MTConnect / FOCAS) so scores reflect real spindle economics.
 
 → Detailed roadmap: [`docs/roadmap-and-weekend-findings.md`](docs/roadmap-and-weekend-findings.md)
@@ -180,7 +187,8 @@ For the matched outside-profile leads, FreeCAD wear-comp runs, and historical Ro
 | [`results/demo_bracket/comparison.md`](results/demo_bracket/comparison.md) | Full cross-phase scoreboard: Dec 3 shop transfer, 12 inch posts, original tooling, and Round 1 per-feature residuals. |
 | [`results/demo_bracket/profile_leads_inch/`](results/demo_bracket/profile_leads_inch/README.md) | Matched standard-inch programs, native projects, lead overlays, and LinuxCNC wear-comp checks. |
 | [`results/demo_bracket/mastercam_shop_2026-12-03/`](results/demo_bracket/mastercam_shop_2026-12-03/README.md) | Licensed shop Mastercam 2027 handback archive, stock export receipts, and independent lab replay. |
-| [`parts/demo_bracket/`](parts/demo_bracket/) | Original `demo_bracket.step`, blank geometry, tolerance, and feature spec. |
+| [`parts/demo_bracket/`](parts/demo_bracket/) · [`parts/yup_step_block/`](parts/yup_step_block/) | Public benchmark STEP parts: MillBill bracket + synthetic Y-up deep/shallow orientation-trap block. |
+| [`results/yup_step_block/`](results/yup_step_block/README.md) | Part 2 (`yup_step_block`) CamCraft 0.29 `100.00%` pocket vs. `97.41%` adaptive A/B + local Bolt run. |
 | [`harnesses/`](harnesses/) | Scoring, replay, thread/wear/lead checkers, CamCraft/FreeCAD runners, and chart generator. |
 | [`.agents/skills/mastercam-cutter-comp/`](.agents/skills/mastercam-cutter-comp/SKILL.md) | Reusable agent skill for orienting Mastercam chains and checking posted wear compensation. |
 | [`docs/`](docs/) | Deep technical notes: [18-step shop process plan](docs/camcraft-process-plan.md), [CamCraft fork notes](docs/camcraft-mcp-and-adaptations.md), [Mastercam 2027 .NET 10 SDK notes](docs/mastercam-2027-net10-sdk-notes.md), [FreeCAD LinuxCNC wear notes](docs/freecad-26-3-and-linuxcnc-wear-notes.md). |

@@ -32,13 +32,23 @@ def footprint(grid, move, radius):
     return None
 
 
-def replay_entry(raw_nc: bytes, nc_name: str, cell: float, setup: dict, *, check_thread_mill=False) -> dict:
+def replay_entry(
+    raw_nc: bytes,
+    nc_name: str,
+    cell: float,
+    setup: dict,
+    *,
+    check_thread_mill=False,
+    stock_min=None,
+    stock_max=None,
+) -> dict:
     from cam_agent.services import exact, gcode
     from cam_agent.services.cnc import code_body
     from cam_agent.services.dexel import DexelMap, shape_for
     from cam_agent.services.verify import ops_meta_for
 
-    lo, hi = STOCK_MIN_MM, STOCK_MAX_MM
+    lo = list(stock_min) if stock_min is not None else STOCK_MIN_MM
+    hi = list(stock_max) if stock_max is not None else STOCK_MAX_MM
     nx, ny = (ceil((hi[i] - lo[i]) / cell) for i in (0, 1))
     grid = SimpleNamespace(
         x0=lo[0] + cell / 2, y0=lo[1] + cell / 2, nx=nx, ny=ny, res=cell, shape=(ny, nx),
@@ -130,6 +140,8 @@ def main() -> int:
     parser.add_argument("--setup", type=Path, help="Optional tool and operation map for a saved MillBill run")
     parser.add_argument("--threaded", action="store_true", help="Check thread-mill entry against the tap-drilled bores")
     parser.add_argument("--cell-mm", type=float, choices=(0.1, 0.05), default=0.05)
+    parser.add_argument("--stock-min", type=float, nargs=3, default=STOCK_MIN_MM)
+    parser.add_argument("--stock-max", type=float, nargs=3, default=STOCK_MAX_MM)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.millbill_src is None or not (args.millbill_src / "cam_agent").is_dir():
@@ -137,7 +149,13 @@ def main() -> int:
     sys.path.insert(0, str(args.millbill_src.resolve()))
     setup = json.loads(args.setup.read_text(encoding="utf-8")) if args.setup else {}
     result = replay_entry(
-        args.nc.read_bytes(), args.nc.name, args.cell_mm, setup, check_thread_mill=args.threaded,
+        args.nc.read_bytes(),
+        args.nc.name,
+        args.cell_mm,
+        setup,
+        check_thread_mill=args.threaded,
+        stock_min=args.stock_min,
+        stock_max=args.stock_max,
     )
     if args.threaded:
         result["thread_mill_entry_check"] = "full cutter diameter; no thread stock removal credited"

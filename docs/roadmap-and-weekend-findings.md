@@ -59,11 +59,10 @@ We are reshaping this repository into an open, reproducible proving ground for *
 - **Train on a verifiable "Job-Ready Score":** Now that harness faults are at zero on CamCraft blind runs, train small local models (SFT + RL) directly against swept-volume conformance, zero-gouge safety, and realistic cycle cost.
 
 ### 3. Expand the Public Benchmark Beyond One Bracket
-- Publish a small, clean **synthetic STEP test suite** covering the real failure classes we hit in the lab:
-  - **Orientation-trap parts** (modeled Y-up or rotated off-axis)
-  - **Deep pockets (`>2×D`) & thin walls** (testing strategy selection and radial engagement)
-  - **Two-setup / flip parts** (testing datum transfer and in-process stock handoff)
-  - **Open-slot wear compensation & interrupted bores**
+- **Shipped (Part 2):** [`parts/yup_step_block/`](../parts/yup_step_block/) — synthetic Apache-2.0 **Y-up orientation-trap** block with both a shallow (`0.3×D`) and deep (`2.0×D`) pocket, `30 mm` reach through-holes, and verified CamCraft 0.29 pocket (`100.00%`, `4.26 min`) vs. adaptive (`97.41%`, `5.17 min`) baselines ([results](../results/yup_step_block/README.md)).
+- **Next synthetic parts:**
+  - **Two-setup / flip part** (testing datum transfer and in-process stock handoff)
+  - **Thin-wall & open-slot wear-comp part** (testing tangent arc leads and radial deflection limits)
 
 ### 4. Ground Cycle Time & Economics in Real Shop Data
 - Calibrate benchmark cycle times and programming/setup cost models against anonymized real-shop job timers and machine telemetry (MTConnect / FANUC FOCAS) so benchmark scores reflect real spindle economics — not just geometric overlap.
