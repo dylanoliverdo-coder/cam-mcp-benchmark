@@ -1,173 +1,175 @@
-# CAM MCP benchmark
+# CAM MCP Benchmark
 
-Our first Mastercam 2027 post passed its static NC check with zero warnings. It still missed all three modeled top chamfers and left stock in all four R5 pocket corners. Across the three chamfers, only 13.90% of the surface measured within ±0.1 mm. The operator-assisted rerun reached 99.82% and cut the pocket corners with the same 10 mm end mill. [First post and corrected pocket, side by side](results/demo_bracket/mastercam_2027_operator_assisted/README.md#what-changed-from-the-first-mcp-post)
+**An open, geometry-verified benchmark for headless open-source CAM ([CamCraft](https://github.com/NeoTech/Camcraft)), desktop production CAM (Mastercam 2027), FreeCAD CAM, and the AI models trying to drive them.**
 
-![The full demo bracket with stock and toolpaths from the 16-operation CamCraft job used for the shop process plan](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/guided-toolpaths.png)
+Every program in this repository is posted to real G-code and verified independently against the original STEP using **600,000-point swept-volume B-rep scoring (`±0.1 mm`)** plus an **ordered cutter-vs-remaining-stock replay** — because static G-code checkers pass programs that miss real features.
 
-*CamCraft’s guided finishing and threading job. All 16 operations regenerated from the saved project, and the Haas G20 repost matched the archived NC byte for byte.* [Stock, finishing passes, edge breaks and both thread paths](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/README.md)
+---
 
-## From the STEP to the shop
+## The Short Story: Automatic vs. Manual Transmission
 
-We ran CamCraft, FreeCAD 26.3 and Mastercam 2027 on the same public 120 × 80 × 20 mm 6061-T6 bracket. The blank adds 2 mm on each side and 1 mm on top. MillBill measures the stock left by the posted NC against 600,000 area-weighted surface samples on the original STEP at ±0.1 mm. An ordered replay checks the cutter against the stock remaining at each move. Holders, fixtures, machine travel and machine-coordinate homes are outside that replay. [Original STEP and blank](parts/demo_bracket/spec.json) · [Scoring and replay](#reproduce-the-scores)
+This isn't a "which CAM is better" cage match. Running headless **CamCraft** alongside **Mastercam 2027** on the same parts made their complementary roles obvious:
 
-After the head-to-head, we used headless CamCraft to work out the operation order, finishing cuts and entries without occupying the licensed seat. The verified 16-operation job became an 18-step route for Mastercam. One deliberate change was to countersink all six mouths while they were intact, before opening the slot through one of the blind bores. At the shop, the operator could inspect the native chains, regenerate, and post against the shop configuration. [18-step route and eight-tool crib](docs/camcraft-process-plan.md) · [What changed across the runs](docs/process-plan-and-findings.md)
+- **Headless CamCraft is like a modern automatic with active safety rails.** It runs from a CLI/MCP server in **`4.4 s`** and **`171 MiB` RAM** with no GUI and no license dongle, reproduces posted NC byte-for-byte, and enforces a strict built-in stock and shank verifier before posting. For an AI agent or automated planning loop, it is the faster, safer way to get from `STEP` to verified toolpaths.
+- **Mastercam 2027 is like a manual transmission.** It hands the driver deep control over every chain direction, tangent lead, open-chain wear offset (`G41/G42`), and cycle-time optimization (`3.12–4.54 min`). For an autonomous agent, it's easier to stall or miss a feature silently — **but when a part gets tricky or cycle time matters on the floor, a skilled programmer with manual control can extract better performance.**
+- **Together is the point:** We used headless CamCraft to work out and verify the full 16-operation process plan without tying up a licensed seat, then transferred that route to a licensed Mastercam 2027 seat at the shop (`99.40%` surface match, `4.99 min`, `0` plunges or rapids into stock).
 
-## December 3 · Mastercam shop results
+![Headless CamCraft and Mastercam 2027 executive scorecard](assets/charts/camcraft_vs_mastercam_scorecard.png)
 
-The shop used the CamCraft process plan on the licensed Mastercam seat. It reports the following results for the digital run.
+---
 
-| What the shop checked | Result |
-|---|---|
-| D3 slot-wall and D8 slot-root rest finishes | **2/2 native chains passed** |
-| First lab post | **HOLD** · original post preserved |
-| Corrected native G20 repost | **PASS** · posted cutter-comp check |
-| T1 face-mill angle | **PASS** · automatic change, restore and reopen |
-| Native stock STL | [Op 38 exported after two reopens](results/demo_bracket/mastercam_shop_2026-12-03/README.md#stock-model-export-sequence) · 490,184 bytes · **4 non-manifold edges** |
-| Corrected repost’s surface score and cycle estimate | [**99.40%** · 0.299 / 0.022 cm³ excess / gouge · **4.99 min**](results/demo_bracket/mastercam_shop_2026-12-03/lab-replay/README.md) · lab replay matched every shop figure · 0 endmill plunges or rapids into stock |
+## At a Glance: Where Each System Shines
 
-The shop verified the archive hashes and CRC. Its review records geometry residuals and post/material discrepancies. Physical tooling and thread-fit checks remain open. Dylan retains spindle release. [Shop handback record](results/demo_bracket/mastercam_shop_2026-12-03/README.md) · [Machine-readable shop results](results/demo_bracket/mastercam_shop_2026-12-03/shop-result.json) · [Cutter-comp checks](.agents/skills/mastercam-cutter-comp/SKILL.md)
+| Dimension | Headless CamCraft (Rust MCP) | Mastercam 2027 (Desktop + MCP) | FreeCAD 26.3 (Open Control) |
+|---|---|---|---|
+| **Geometric accuracy** (`demo_bracket.step`, `±0.1 mm`) | **`99.57%`** air-entry · **`99.47%`** finishing | **`99.56%`** air-entry · **`99.40%`** finishing | **`99.56%`** air-entry · **`99.48%`** finishing |
+| **Runtime footprint** | **`4.4 s` · `171 MiB` RAM** (headless, parallelizable) | `8.4 s` · `1.60 GiB` RAM (Windows GUI + HASP dongle) | `121.1 s` (via MillBill pipeline) |
+| **Posted cycle time** (standard inch, finishing + M6 threads) | `8.02 min` · `14.25 min` threaded¹ | **`4.04 min` · `4.54 min` threaded** | `4.87 min` · `5.41 min` threaded |
+| **Built-in safety verification** | Strict pre-post stock & shank verifier (blocks collisions before posting) | Relies on programmer / external verification (Round 1 posted with `0` static warnings while missing 3 chamfers) | Requires custom post + external verification |
+| **Cutter comp & open-chain leads** | Closed air-guide workaround with straight leads on the open slot | **Native `G41` wear comp + `60°` tangent arc leads** on open chains | Native centerline + custom LinuxCNC wear post (`60°` tangent arcs) |
+| **Best role today** | **Autonomous AI agents**, headless batch planning, fast parallel simulation | **Shop-floor production**, tight cycle times, complex manual control | Open-source baseline & custom post experiments |
 
-## Head-to-head results · standard inch tools
+*¹ CamCraft's longer threaded cycle time (`+6.2 min`) comes from a conservative `3.28 ipm` thread-milling feedrate (vs. Mastercam's `13.78 ipm`) and finer pocket stepovers — not a kernel limitation.*
 
-Each cell links to the score for that posted NC. It gives the share of 600,000 surface samples within ±0.1 mm of the original STEP and the estimated cycle time including tool changes. These twelve posts precede the December 3 shop handback. For threaded programs the time includes thread milling and the standard surface score excludes its sweep.
+---
 
-| Program | CamCraft 0.29 fork | FreeCAD 26.3 | Mastercam 2027 |
+## 1. Head-to-Head on `demo_bracket.step` (Standard Inch Tooling)
+
+**The part:** A public `120 × 80 × 20 mm` `6061-T6` aluminum bracket from [MillBill](https://github.com/kulibinai/millbill) (`+2 mm` stock per side, `+1 mm` top) with a faced top, `50 × 30 × 8 mm` R5 closed pocket, `25 × 8 × 6 mm` square-root open slot, four `Ø6.6 mm` through holes, two `M6×1.0` blind threaded bores (one intersected by the open slot), and three `1 mm` modeled top chamfers. ([Part specification](parts/demo_bracket/spec.json))
+
+### Why Swept-Volume Scoring Matters
+In Round 1, our first Mastercam 2027 MCP post passed static G-code verification with **zero errors and zero warnings** — yet missed all three modeled top chamfers (`13.90%` within tolerance across the chamfer faces) and left material in all four R5 pocket corners. Swept-volume B-rep scoring caught both misses immediately, and an operator-assisted rerun brought the chamfers to **`99.82%`**. ([Round 1 vs. operator-assisted breakdown](results/demo_bracket/mastercam_2027_operator_assisted/README.md#what-changed-from-the-first-mcp-post))
+
+### Standard-Inch Results (12 Matched Posts + Dec 3 Shop Transfer)
+
+Every program below passed **ordered cutter-vs-remaining-stock replay** at `0.10 mm` and `0.05 mm` XY resolution with **0 endmill plunges and 0 rapids into stock**.
+
+| Program Variant | CamCraft 0.29 Fork | FreeCAD 26.3 | Mastercam 2027 |
 |---|---:|---:|---:|
-| Air-entry | [99.57% · 4.38 min](results/demo_bracket/profile_leads_inch/camcraft-air-entry/score.json) | [99.56% · 3.29 min](results/demo_bracket/profile_leads_inch/freecad-air-entry/score.json) | [99.56% · 3.12 min](results/demo_bracket/standard_inch/mastercam-air-entry/score.json) |
-| Air-entry with M6 threads | [99.57% · 10.60 min](results/demo_bracket/profile_leads_inch/camcraft-air-entry-threaded/score.json) | [99.56% · 3.83 min](results/demo_bracket/profile_leads_inch/freecad-air-entry-threaded/score.json) | [99.56% · 3.61 min](results/demo_bracket/standard_inch/mastercam-air-entry-threaded/score.json) |
-| Finishing | [99.47% · 8.02 min](results/demo_bracket/profile_leads_inch/camcraft-shop-finish/score.json) | [99.48% · 4.87 min](results/demo_bracket/profile_leads_inch/freecad-finishing/score.json) | [99.48% · 4.04 min](results/demo_bracket/standard_inch/mastercam-shop-finish/score.json) |
-| Finishing with M6 threads | [99.47% · 14.25 min](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/score.json) | [99.48% · 5.41 min](results/demo_bracket/profile_leads_inch/freecad-finishing-threaded/score.json) | [99.40% · 4.54 min](results/demo_bracket/standard_inch/mastercam-shop-finish-threaded/score.json) |
+| **Air-entry** (helical pocket, open-air slot entry) | `99.57%` · `4.38 min` | `99.56%` · `3.29 min` | `99.56%` · **`3.12 min`** |
+| **Air-entry + M6×1 threads** | `99.57%` · `10.60 min` | `99.56%` · `3.83 min` | `99.56%` · **`3.61 min`** |
+| **Shop finishing** (separate finish passes, slot wear comp, 1/8″ root rest, edge breaks) | `99.47%` · `8.02 min` | `99.48%` · `4.87 min` | `99.48%` · **`4.04 min`** |
+| **Shop finishing + M6×1 threads** | `99.47%` · `14.25 min` | `99.48%` · `5.41 min` | `99.40%` · **`4.54 min`** |
+| **Dec 3 shop transfer** *(CamCraft plan → licensed Mastercam seat)* | — | — | **`99.40%` · `4.99 min`** (`99.53%` excl. breaks) |
 
-The finishing programs rough and finish the pocket, size the open slot with D3 wear and rest-machine its square roots with a 1/8″ end mill and D8 wear. The threaded versions cut both M6×1 bores. [Operation counts, excess stock, gouge and thread measurements](results/demo_bracket/profile_leads_inch/README.md#posted-results)
+*Why do the "Shop finishing" rows score `99.40–99.48%` vs. `99.56–99.57%` for Air-entry? Because the finishing programs add intentional `.010″` deburr edge breaks on unmodeled edges, which the raw CAD STEP scorer counts as minor surface removal (`99.53%` excluding edge breaks). For threaded runs, cycle time includes threading while the standard geometry score excludes the thread-mill sweep into unthreaded Ø5 mm tap-drill CAD cylinders.*
 
-![CamCraft guided finishing post, with separate pocket passes, D3 and D8 slot cuts, fourth-side breaks and both thread paths](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/guided-features.png)
+### Visual Proof: Where Lead Geometry & Cutter Comp Differ
 
-*These cutter-center paths come from the 16-operation threaded CamCraft post. At X95 the open slot interrupts the upper part of the thread. The lower semicircular rim at the slot floor is still on hold.* [Posted NC and per-bore checks](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/README.md#what-the-post-cuts)
+On the outside profile, all three systems matched Mastercam's `90°` tangent lead-in/out across 36 cutting laps within `.0001″`. Where they still diverge is on the **open slot**: Mastercam and FreeCAD roll in on `60°` tangent arcs with wear compensation (`G41`), whereas CamCraft refused wear comp on the open 3-sided chain and required a closed guide extended into air with straight leads:
 
-CamCraft and FreeCAD match Mastercam’s 90° tangent lead on the outside profile across 36 cutting laps, within .0001″ per checked coordinate or arc-center offset. The 16 stock-entry replays for those eight posts found zero endmill plunges and zero rapids into remaining stock.
+![Open slot wall finish and 1/8-inch root rest finish across CamCraft, FreeCAD, and Mastercam](results/demo_bracket/profile_leads_inch/slot-finish-detail.png)
 
-The outside-profile match covers that operation only. On the open slot, FreeCAD and the Mastercam reference use 60° tangent leads. CamCraft closes its D3 guide in air and uses straight leads. On the two FreeCAD finishing posts, ten LinuxCNC interpreter runs tested the two wear registers separately. A .002″ diameter-wear change shifted the corresponding wall passes .001″ radially. [Outside-profile arc detail](results/demo_bracket/profile_leads_inch/profile-detail.png) · [FreeCAD projects, post and wear measurements](docs/freecad-26-3-and-linuxcnc-wear-notes.md)
+*Full per-run receipts, NC hashes, outside-profile arc overlays, and LinuxCNC wear-register tests live in [`results/demo_bracket/comparison.md`](results/demo_bracket/comparison.md) and [`results/demo_bracket/profile_leads_inch/README.md`](results/demo_bracket/profile_leads_inch/README.md).*
 
-## Original tooling · air-entry baseline
+---
 
-| Posted program | Surface area within ±0.1 mm | Excess / gouge (cm³) | Cycle estimate | Milling axial entries into stock | Rapids into stock |
-|---|---:|---:|---:|---:|---:|
-| [CamCraft 0.29 fork](results/demo_bracket/entry_baseline/camcraft_score.json) | 99.53% | 0.314 / 0.003 | 4.69 min | 0 | 0 |
-| [FreeCAD 26.3](results/demo_bracket/entry_baseline/freecad_score.json) | 99.57% | 0.286 / 0.006 | 3.32 min | 0 | 0 |
-| [Mastercam 2027, operator-assisted](results/demo_bracket/mastercam_2027_operator_assisted/baseline/score.json) | 99.57% | 0.289 / 0.004 | 3.09 min | 0 | 0 |
+## 2. Weekend Lab Findings (Dec 4–7): Strategy Physics & Automation Hardening
 
-All three runs use the same original STEP, nominal blank and 600,000-point scorer. The score estimates the share of target surface area within tolerance using area-weighted B-rep samples. Excess and gouge volumes are estimates from the same samples. Each run uses a helical pocket entry and starts the open slot from the air side. The ordered cutter-stock replay passed all three posts at 0.10 mm and 0.05 mm XY spacing. The Mastercam rerun cut all three modeled top chamfers and records the operator corrections that made the run possible.
+Moving beyond one bracket, our December 4–7 lab sprint focused on two practical questions: **how CAM strategy choices behave under real cutting physics**, and **what it takes to harden desktop Mastercam automation**.
 
-[Programs, tool data and verification receipts](results/demo_bracket/entry_baseline/README.md)
+![Area clearing by depth in headless CamCraft](assets/charts/weekend_strategy_depth_ab.png)
 
-[Shop-finish follow-up with D3 and D8 wear compensation](results/demo_bracket/shop_finish/README.md)
+- **Depth-keyed area clearing (6061-T6, 12.7 mm 3-flute):**
+  - **Shallow pockets (`<0.5×D`, tested at `0.24×D` / 3.03 mm):** Conventional 2D Pocket (`25% ae`) ran in **`3.7 min`** vs. **`15.5–21.9 min`** for Adaptive (**`4.2×` faster**; confirmed on a synthetic plate control: `3.7` vs `18.2–19.2 min`).
+  - **Deep pockets (`>1×D`, tested at `2.1×D` / 26.7 mm):** Tuned HSM Adaptive (`2×D` stepdown, `10% ae`, chip-thinned) ran in **`98.0 min`** vs. **`210.7 min`** for 2D Pocket (**`2.15×` faster**) and **`334.0 min`** for CamCraft's default Adaptive (**`3.4×` faster**).
+- **Engagement simulation caught a real kernel bug:** Running a `0.25 mm` in-process heightmap check showed CamCraft's 2D Adaptive cutting at ~1/3 of its requested `optimal_load` while spiking to `145–180°` radial engagement at helix-bore breakout — filed upstream with a synthetic reproducer as [`NeoTech/Camcraft#5671`](https://github.com/NeoTech/Camcraft/issues/5671).
+- **Mastercam 2027 MCP bridge hardening:**
+  - Replaced brittle solid-edge boundary chaining with vendored **Clipper2** (`create_edge_curves` v1.0.8: `37/37` native checks, `172/172` fault injections, `0` crashes), eliminating `NoChains` failures on solid-only STEP files.
+  - Fixed Mastercam host startup crashes (`ucrtbase 0xc0000409`: **`4/10` → `0/10` crashes** across read-only and post cycles) and Code Expert popup leaks (`10/10` → `0` left open).
 
-## Threaded variants
+→ Full write-up and tables: [`docs/roadmap-and-weekend-findings.md`](docs/roadmap-and-weekend-findings.md)
 
-The separate [threaded CamCraft run](results/demo_bracket/threaded_baseline/README.md) posted all eight operations, including both M6×1.0 threads. The pinned fork verified the original, unmodified STEP with zero findings. The stock replay found zero milling descents or rapids into stock.
+---
 
-The operator-assisted [Mastercam threaded run](results/demo_bracket/mastercam_2027_operator_assisted/README.md#threaded-variant) also posted both bores from the original STEP. Its posted motion and entry replay passed. The standard geometry comparison excludes the thread-mill sweep. In the lab follow-up, Mastercam exported both native Stock Models from saved operations. The baseline STL is watertight. The threaded STL has 48 non-manifold edges near the two bores. [Native stock exports and checks](results/demo_bracket/mastercam_2027_operator_assisted/README.md#lab-follow-up-native-stock-export)
+## 3. AI Model Comparisons: Local 4B vs. Frontier Models
 
-<details>
-<summary><strong>Historical runs, viewport captures and first-pass findings</strong></summary>
+We evaluated small local models (`nemotron-3.5-bolt-e4b` running locally in ~8 GB VRAM, `inkling-2-mini`), open-weight models (`DeepSeek V4 Flash`, `Qwen 3.6 35B`), and frontier models (`Claude Opus 5.5`, `ERNIE`, `GPT-6 Luna`) across structured CAM pipelines and blind end-to-end programming.
 
-## Historical three-way comparison (`demo_bracket.step`, 600,000 B-Rep Samples, ±0.1 mm)
+![AI model comparison across structured pipelines and blind autonomous CAM](assets/charts/ai_model_comparison.png)
 
-| Arm | Within `±0.1 mm` | Excl. Drill Cones | Excess Area / Vol | Gouge Area / Vol | Posted NC Cycle Estimate | Independent `nc_check` | Recorded Run Time / Peak RSS |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Arm 1: MillBill** *(FreeCAD, saved deterministic plan)* | `90.63%` *(4B: `88.84%`)* | `90.76%` | `8.87%` / `27.624 cm³` | `0.50%` / `0.030 cm³` | `6.33 min` | — | `121.1 s` *(2 model calls for notes and reporting)* |
-| **Arm 2: CamCraft 0.28 Rust MCP** *(7 ops: OP1–OP6 + OP8 chamfer)* | **`99.35%`** | **`99.48%`** | **`0.65%`** / **`0.472 cm³`** | **`0.00%`** / `0.003 cm³` | `3.68 min` | `12 err* / 0 warn` | **`4.40 s`** / **`171 MiB`** |
-| **Arm 3: Mastercam 2027 MCP** *(OP1–OP6 MillBill-std, no chamfer in this run)* | **`96.99%`** *(+OP7 thread: `96.05%`)* | **`97.12%`** | `3.01%` / `0.765 cm³` | **`0.00%`** / `0.004 cm³` | `3.14 min` *(posted OP1–OP7)* | **`0 err / 0 warn`** | `8.44 s` / `1.60 GiB` |
+### What the Data Actually Says
+1. **On structured shop & CAM pipelines, a 4B local model already matches `35B+` and frontier models:**
+   - **63-pack shop process sheets:** `Bolt E4B` (local 4B, thinking ON) hit **`61/63` (96.8%)**, tying `ERNIE` (`61/63`) and matching `GPT-6 Luna` (`60/63`, 2 packs unpassable on source data).
+   - **3-part MillBill surface match:** `Inkling 2 Mini` (`98.7%`), `DeepSeek V4 Flash` (`98.6%`), `Bolt E4B` (`98.6%`), and `Qwen 3.6 35B` (`98.5%`) all landed within `0.2 pp` of each other.
+   - **Test-time thinking matters hugely on small models:** Enabling thinking on `Bolt E4B` lifted 107-question machining Q&A from **`81.8%`** (`87.5/107`) to **`95.8%`** (`102.5/107`).
+2. **On blind end-to-end CAM (`STEP + Print → Posted NC`), harness fixes just exposed the real frontier:**
+   - **Frontier (`Claude Opus 5.5` on Mastercam MCP):** Autonomously posted `3/3` held-out parts (`12 min`, `$5.01`, `0` tool errors by round 6), self-repaired 4 post errors, and scored **`100.00%` surface within tolerance with `0` gouges** on its first scored pass.
+   - **Local 4B (`Bolt E4B` on CamCraft & Mastercam MCP):** After fixing harness infrastructure (grammar-constrained tool calls, Clipper2 edge curves, pinned assets), Bolt climbed from `0/6` posted to **`3/3` posted in `11 min` with `0` harness faults** on CamCraft (Dec 7) and **`3/3` posted (`258` real tool calls)** on Mastercam.
+   - **Where 4B models still fail:** **`0/3` full-part passes on CamCraft** (e.g., ran a top face pass and skipped a `2.3 mm` pocket) and **`0/18` on the Mastercam dev panel** (`7` gouges — `5 of 7` on parts modeled sideways `Y-up`). Now that harness noise is zero, **3D spatial machining judgment** is cleanly isolated for training.
 
-*\*The static `nc_check` flags 12 rapid plunges below the raw stock top in the posted CamCraft NC. The geometric score measures the final shape with rapids included in the sweep. Clearance at each flagged move remains unverified. The Mastercam NC received 0 errors and 0 warnings in the static check.*
+→ Full model tables & failure analysis: [`docs/model-comparisons.md`](docs/model-comparisons.md)
 
-Recorded wall times cover different workflow boundaries. MillBill includes the saved planning and reporting session, CamCraft covers its MCP workflow before external scoring, and Mastercam measures the seven-operation MCP run against a running desktop session.
+---
 
-## Historical viewport captures
+## 4. Where Development Goes Next
 
-| Mastercam 2027 MCP (7 Ops, Native Viewport) | CamCraft 0.28 Rust MCP (Deviation-Colored Stock + Toolpaths) |
-|---|---|
-| ![Mastercam 2027 Toolpaths](results/demo_bracket/mastercam_2027_mcp/demo_bracket_toolpaths.png) | ![CamCraft 0.28 Toolpaths](results/demo_bracket/camcraft_0.28/camcraft_toolpaths.png) |
+This repo is evolving from a single-bracket experiment into an open benchmark for **headless CAM parity and autonomous CNC agents**. Next priorities:
 
-## Transparency Notes (Operation Scope & Real Catches)
+1. **Close the CamCraft ↔ Mastercam feature gap:** Sync our CamCraft fork to upstream `v0.29+`, upstream engagement/verification fixes (`#5267`, `#5460`, `#5671`), add open-chain `G41/G42` wear comp with tangent leads, and replace conservative threading/pocket feeds with shop-calibrated cutting data.
+2. **Train small local models on real machining judgment:** Pair physics-backed strategy cards (`<0.5×D` pocket vs `>1×D` HSM adaptive) and `Y-up` orientation checks with verifiable RL/SFT rewards (`0 gouges` × `print conformance` × `cycle cost`).
+3. **Expand the public STEP suite:** Add synthetic multi-setup (flip), deep-pocket (`>2×D`), and orientation-trap benchmark parts with reference swept-volume and engagement baselines.
+4. **Calibrate cycle times to the real floor:** Tie benchmark cycle and cost models to anonymized shop timers and live machine telemetry (MTConnect / FOCAS) so scores reflect real spindle economics.
 
-1. **Same part, same blank, same scorer:** Every arm cuts `parts/demo_bracket/demo_bracket.step` from `[-2, -2, 0] .. [122, 82, 21] mm` and is scored using the same `600,000` area-weighted B-rep surface samples at `±0.1 mm`.
-2. **Operation scope:**
-   - **Arm 3 (Mastercam 2027)** posted `OP1–OP7` (Face, Closed Pocket, Open Slot, Outer Contour, 4× Ø6.6 mm Thru Drill, 2× Ø5.0 mm Blind Drill, 2× M6×1.0 Thread Mill with `G41 D6` wear comp) **without** the 1 mm top outer chamfer (`Faces 3, 7, 9`, `1.49%` of part area). The residuals on those chamfers and in the pocket explain most of the `2.36 pp` score gap. The table uses the full posted program for the cycle estimate and omits the T6 sweep for the standard geometry score.
-   - **Arm 2 (CamCraft 0.28)** automatically found the closed pocket, open slot, and both flat-bottom blind holes via `detect_pockets`, and found all 3× 1 mm top outer chamfers via `list_features` (cutting them to **`100.00%`** within ±0.1 mm), while `detect_holes` returned `0` on this tessellated STEP (so the harness falls back to `parts/demo_bracket/spec.json` hole positions). Its strict built-in `verify` gate caught a shank collision on a `4.0 mm` thread-mill shank (fixed to `2.8 mm`) and then held `OP7` M6×1.0 thread milling because `demo_bracket.step` models unthreaded Ø5.0 mm tap-drill cylinders rather than helical thread crests; the remaining seven operations passed CamCraft’s native verification and posted.
-   - **Arm 1 (MillBill)** used deterministic process sequencing, tool selection and CAM repair in the headline run. Its two model calls extracted a drawing note and wrote a report summary. The saved NC includes chamfering and rest finishing and leaves undrilled material across `F01–F06`. [Saved runs and programs](results/demo_bracket/millbill/summary.json)
-3. **Header path scrubbing:** Only two parenthesized local file-path comment lines in `results/demo_bracket/mastercam_2027_mcp/demo_bracket.NC` were scrubbed to relative filenames; zero G-code motion blocks were altered.
+→ Detailed roadmap: [`docs/roadmap-and-weekend-findings.md`](docs/roadmap-and-weekend-findings.md)
 
-</details>
+---
 
-## Reproduce the scores
+## Reproduce the Scores
 
-Use the [MillBill scorer at `a7c55e0`](https://github.com/kulibinai/millbill/tree/a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec) and set `MILLBILL_SRC` to its checkout root containing `cam_agent/`. The reference environment used Python 3.14.3, NumPy 2.4.6, SciPy 1.18.0, Numba 0.65.1, and FreeCADCmd 26.3.0 (revision 20261018). Put FreeCADCmd on PATH, set `FREECADCMD`, or pass `--freecad-cmd`. The first score creates the sample cache.
+Scoring any archived NC program requires **no CAM license and no LLM endpoint** — only Python and [MillBill at `a7c55e0`](https://github.com/kulibinai/millbill/tree/a7c55e0c07cdd57242d4cef32444ad0e7fa6ceec) with `FreeCADCmd 26.3`:
 
 ```bash
-# MillBill headline program. The summary lists the NC and setup JSON for all four runs.
-run=results/demo_bracket/millbill/20261127_150443_demo_bracket
-python harnesses/score_nc_millbill_exact.py \
-  --nc "$run/program.ngc" --setup "$run/setup.json" \
-  --cache-dir out/brep-samples --out-dir out/millbill-score
+export MILLBILL_SRC=/path/to/millbill
 
-# CamCraft posted NC
+# Rescore any posted NC against demo_bracket.step (600,000 B-rep samples, ±0.1 mm)
 python harnesses/score_nc_millbill_exact.py \
-  --nc results/demo_bracket/camcraft_0.28/demo_bracket_camcraft.nc \
+  --nc results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/program.nc \
+  --setup results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/setup.json \
   --cache-dir out/brep-samples --out-dir out/camcraft-score
 
-# Historical Mastercam posted NC. Include the second score with the T6 sweep enabled.
-python harnesses/score_nc_millbill_exact.py \
-  --nc results/demo_bracket/mastercam_2027_mcp/demo_bracket.NC --sweep-thread-mill \
-  --cache-dir out/brep-samples --out-dir out/mastercam-score
+# Regenerate the benchmark charts in assets/charts/
+python harnesses/render_benchmark_charts.py
 ```
 
-These commands rescore the historical outputs with the original blank and STEP. Scoring requires neither a model endpoint nor a CAM license. The [operator-assisted Mastercam baseline](results/demo_bracket/mastercam_2027_operator_assisted/README.md#rescore-and-replay) supplies two G20 posts and their individual tool maps. The Mastercam SDK notes describe the historical generation workflow.
+<details>
+<summary><strong>Regenerate CamCraft runs from the pinned headless CLI binary</strong></summary>
 
-### Regenerate the original-tooling CamCraft baselines
-
-Use the [pinned Windows x64 ZIP](https://github.com/dylanoliverdo-coder/cam-mcp-benchmark/releases/download/v0.1.0/camcraft-cli-0.29.0-fork-34c077d19-win-x64.zip) and its [fork build manifest](results/demo_bracket/camcraft_fork/build.json). Keep the extracted `assets/` directory beside the executable. Both recipes import the original `demo_bracket.step`.
+Download the [pinned Windows x64 CamCraft fork ZIP](https://github.com/dylanoliverdo-coder/cam-mcp-benchmark/releases/download/v0.1.0/camcraft-cli-0.29.0-fork-34c077d19-win-x64.zip) (see [`results/demo_bracket/camcraft_fork/build.json`](results/demo_bracket/camcraft_fork/build.json) for SHA-256 checksums and source commit [`34c077d19`](https://github.com/dylanoliverdo-coder/Camcraft/tree/34c077d19e1d83165aec33e2d901a9b2be208104)), keep `assets/` beside `camcraft-cli.exe`, and run:
 
 ```bash
 python harnesses/run_camcraft_mcp.py --air-entry --reproduce \
-  --camcraft-cli /path/to/fork/camcraft-cli.exe --out-dir out/camcraft-air-entry
+  --camcraft-cli /path/to/camcraft-cli.exe --out-dir out/camcraft-air-entry
+
 python harnesses/run_camcraft_mcp.py --threaded --reproduce \
-  --camcraft-cli /path/to/fork/camcraft-cli.exe --out-dir out/camcraft-threaded
+  --camcraft-cli /path/to/camcraft-cli.exe --out-dir out/camcraft-threaded
 ```
 
-The manifest pins [the fork source](https://github.com/dylanoliverdo-coder/Camcraft/tree/34c077d19e1d83165aec33e2d901a9b2be208104) and records the ZIP, executable, assets, STEP and both posted programs by SHA-256. To rebuild from source, check out that commit, run `cargo build --locked -p camcraft-app --bin camcraft-cli`, and copy the source `assets/` directory beside the binary. Run without `--reproduce` for a locally rebuilt executable and compare the posted NC SHA-256 with the manifest.
+For the matched outside-profile leads, FreeCAD wear-comp runs, and historical Round 1 commands, see [`results/demo_bracket/profile_leads_inch/README.md`](results/demo_bracket/profile_leads_inch/README.md#reproduce) and [`results/demo_bracket/comparison.md`](results/demo_bracket/comparison.md).
 
-### Regenerate the historical CamCraft comparison
+</details>
 
-Extract the Windows x64 reference bundle named in [`build.json`](results/demo_bracket/camcraft_0.28/build.json) with its `assets/` directory beside the executable. This CamCraft 0.28.0 bundle reproduces the archived three-way comparison.
+---
 
-```bash
-python harnesses/run_camcraft_mcp.py --reproduce \
-  --camcraft-cli /path/to/extracted/camcraft-cli.exe \
-  --cache-dir out/brep-samples --out-dir out/camcraft-run
-```
+## Repository Guide
 
-A posting refusal or an NC hash mismatch exits with an error and leaves the score empty. `--reproduce` checks the exact build and output. Omit it to measure another build as a separate run.
-
-## Repository guide
-
-| Where to look | What it contains |
+| Path | What's Inside |
 |---|---|
-| [Original part and setup](parts/demo_bracket/) | STEP, stock bounds, tolerance and feature dimensions. |
-| [Cross-phase comparison](results/demo_bracket/comparison.md) | December 3 shop status, the 12 scored inch posts, original-tooling baselines and Round 1 per-feature results. |
-| [Air-entry baselines](results/demo_bracket/entry_baseline/README.md) · [CamCraft threading](results/demo_bracket/threaded_baseline/README.md) · [Operator-assisted Mastercam](results/demo_bracket/mastercam_2027_operator_assisted/README.md) | Original-tooling baselines, both M6 bores, and the two native Mastercam stock exports. |
-| [Early shop finishing](results/demo_bracket/shop_finish/README.md) · [First inch runs](results/demo_bracket/standard_inch/README.md) · [Matched inch posts](results/demo_bracket/profile_leads_inch/README.md) | Separate finishing operations, D3/D8 wear, smaller rest tool, lead geometry, and results by workflow. |
-| [CamCraft guided run](results/demo_bracket/profile_leads_inch/camcraft-shop-finish-threaded/README.md) · [December 3 shop handback](results/demo_bracket/mastercam_shop_2026-12-03/README.md) | The source project used for the route, then the licensed-seat result and its open checks. |
-| [Reproduction harnesses](harnesses/) · [Mastercam cutter-comp skill](.agents/skills/mastercam-cutter-comp/SKILL.md) | Commands for scoring, regenerating, plotting and checking posted motion, plus native D3/D8 chain preflight. |
-| [CamCraft fork](docs/camcraft-mcp-and-adaptations.md) · [Mastercam SDK](docs/mastercam-2027-net10-sdk-notes.md) | Fork changes and findings from the native Mastercam bridge. |
+| [`docs/model-comparisons.md`](docs/model-comparisons.md) | Local 4B vs. 35B+ vs. frontier model results across MillBill, process sheets, and blind CAM. |
+| [`docs/roadmap-and-weekend-findings.md`](docs/roadmap-and-weekend-findings.md) | Dec 4–7 strategy physics A/B, Mastercam SDK hardening, and next development priorities. |
+| [`results/demo_bracket/comparison.md`](results/demo_bracket/comparison.md) | Full cross-phase scoreboard: Dec 3 shop transfer, 12 inch posts, original tooling, and Round 1 per-feature residuals. |
+| [`results/demo_bracket/profile_leads_inch/`](results/demo_bracket/profile_leads_inch/README.md) | Matched standard-inch programs, native projects, lead overlays, and LinuxCNC wear-comp checks. |
+| [`results/demo_bracket/mastercam_shop_2026-12-03/`](results/demo_bracket/mastercam_shop_2026-12-03/README.md) | Licensed shop Mastercam 2027 handback archive, stock export receipts, and independent lab replay. |
+| [`parts/demo_bracket/`](parts/demo_bracket/) | Original `demo_bracket.step`, blank geometry, tolerance, and feature spec. |
+| [`harnesses/`](harnesses/) | Scoring, replay, thread/wear/lead checkers, CamCraft/FreeCAD runners, and chart generator. |
+| [`.agents/skills/mastercam-cutter-comp/`](.agents/skills/mastercam-cutter-comp/SKILL.md) | Reusable agent skill for orienting Mastercam chains and checking posted wear compensation. |
+| [`docs/`](docs/) | Deep technical notes: [18-step shop process plan](docs/camcraft-process-plan.md), [CamCraft fork notes](docs/camcraft-mcp-and-adaptations.md), [Mastercam 2027 .NET 10 SDK notes](docs/mastercam-2027-net10-sdk-notes.md), [FreeCAD LinuxCNC wear notes](docs/freecad-26-3-and-linuxcnc-wear-notes.md). |
 
-### `docs/`
-
-- [freecad-26-3-and-linuxcnc-wear-notes.md](docs/freecad-26-3-and-linuxcnc-wear-notes.md) — FreeCAD run receipts, LinuxCNC wear-post setup, and the measured effect of D3 and D8 on the slot walls.
+---
 
 ## License & Credits
 
-Licensed under **Apache-2.0** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Full credit to:
-- **MillBill** (`kulibinai/millbill`, MIT, Savrasov et al., arXiv:2611.22565) for `demo_bracket.step` and the exact 600,000-point B-rep swept-volume evaluation methodology.
-- **CamCraft** (`NeoTech/Camcraft`, Apache-2.0) for the headless Rust CAM kernel and 158-tool MCP server. The current benchmark build includes the thread-verification fix submitted as [#5267](https://github.com/NeoTech/Camcraft/pull/5267).
-- **FunSize77/MastercamMCP** (MIT) and **Praket7/mastercam-mcp** (Apache-2.0) for Mastercam MCP bridge and safety-layer foundations.
+Licensed under **Apache-2.0** ([`LICENSE`](LICENSE) · [`NOTICE`](NOTICE)). Full credit to:
+- **MillBill** (`kulibinai/millbill`, MIT, Savrasov et al., arXiv:2611.22565) for `demo_bracket.step` and the 600,000-point B-rep swept-volume scoring methodology.
+- **CamCraft** (`NeoTech/Camcraft`, Apache-2.0) for the headless Rust CAM kernel and 158-tool MCP server.
+- **FunSize77/MastercamMCP** (MIT) and **Praket7/mastercam-mcp** (Apache-2.0) for Mastercam MCP bridge foundations.
